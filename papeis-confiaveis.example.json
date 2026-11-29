@@ -1,0 +1,5 @@
+{
+  "_aviso": "Copie para papeis-confiaveis.json. Só quem estiver aqui recebe cargo admin/dev, mesmo que o banco diga outra coisa.",
+  "admins": ["login_do_admin"],
+  "devs": ["login_do_dev"]
+}

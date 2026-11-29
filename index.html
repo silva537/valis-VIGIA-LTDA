@@ -3719,8 +3719,168 @@
     }
   </style>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+<style id="valis-v2-css">
+/* ===== VALIS Command — nova aparência (v0.3.0) =====
+   Camada visual ativada por body.ui-v2. Nenhuma lógica alterada.
+   Desligar: Mais › Aparência › "Aparência clássica". */
+body.ui-v2 {
+  --v2-bg: #070C16; --v2-bg2: #0B1220; --v2-surface: #0F1829; --v2-surface2: #141F35;
+  --v2-line: rgba(148,163,184,.13); --v2-line2: rgba(148,163,184,.22);
+  --v2-text: #EEF3FB; --v2-muted: #8EA0BC;
+  --v2-accent: #22C55E; --v2-accent-ink: #04210F; --v2-accent-soft: rgba(34,197,94,.14);
+  --v2-accent2: #38BDF8; --v2-warn: #FBBF24; --v2-danger: #F87171; --v2-ok: #34D399;
+  --v2-r: 18px; --v2-r-sm: 13px;
+  --v2-shadow: 0 1px 0 rgba(255,255,255,.035) inset, 0 10px 28px rgba(0,0,0,.34);
+  --v2-glass: rgba(9,14,25,.82);
+  /* mapeia as variáveis antigas para os valores novos */
+  --bg: var(--v2-bg); --card: var(--v2-surface); --card2: var(--v2-bg2); --border: var(--v2-line);
+  --text: var(--v2-text); --muted: var(--v2-muted); --green: var(--v2-accent); --red: var(--v2-danger);
+  --yellow: var(--v2-warn); --blue: var(--v2-accent2); --radius: var(--v2-r); --radius-sm: var(--v2-r-sm);
+  --ui-bg: var(--v2-bg); --ui-surface: var(--v2-surface); --ui-surface2: var(--v2-surface2); --ui-line: var(--v2-line);
+  --ui-text: var(--v2-text); --ui-muted: var(--v2-muted); --ui-accent: var(--v2-accent); --ui-accent2: var(--v2-accent2);
+  --ui-warn: var(--v2-warn); --ui-danger: var(--v2-danger); --ui-ok: var(--v2-ok);
+}
+body.ui-v2.tema-claro {
+  --v2-bg: #F3F6FB; --v2-bg2: #EAEFF6; --v2-surface: #FFFFFF; --v2-surface2: #F4F7FB;
+  --v2-line: rgba(15,23,42,.10); --v2-line2: rgba(15,23,42,.18);
+  --v2-text: #0F172A; --v2-muted: #5A6B84;
+  --v2-accent: #16A34A; --v2-accent-ink: #FFFFFF; --v2-accent-soft: rgba(22,163,74,.12);
+  --v2-accent2: #0284C7; --v2-warn: #B45309; --v2-danger: #DC2626; --v2-ok: #15803D;
+  --v2-shadow: 0 1px 2px rgba(15,23,42,.06), 0 8px 22px rgba(15,23,42,.07);
+  --v2-glass: rgba(255,255,255,.86);
+}
+
+/* base */
+body.ui-v2 { background-color: var(--v2-bg) !important; background-image: radial-gradient(70% 38% at 50% -8%, var(--v2-accent-soft), transparent 70%) !important;
+  color: var(--v2-text); letter-spacing: 0; font-feature-settings: "tnum" 1; }
+body.ui-v2 main { padding: 14px 14px 140px !important; }
+body.ui-v2 ::selection { background: var(--v2-accent-soft); }
+body.ui-v2 :focus-visible { outline: 2px solid var(--v2-accent2); outline-offset: 2px; }
+
+/* cabeçalho */
+body.ui-v2 .top { background: var(--v2-glass) !important; border-bottom: 1px solid var(--v2-line) !important;
+  backdrop-filter: blur(18px) saturate(1.5); -webkit-backdrop-filter: blur(18px) saturate(1.5); padding: 9px 14px !important; }
+body.ui-v2 .top .brand { font-weight: 800; letter-spacing: .12em; font-size: 13px; color: var(--v2-text); }
+body.ui-v2 .ver-badge { background: var(--v2-surface2) !important; color: var(--v2-muted) !important; border: 1px solid var(--v2-line); border-radius: 999px; font-weight: 700; letter-spacing: 0; }
+body.ui-v2 .hamburger, body.ui-v2 .btn-sup-menu { background: var(--v2-surface) !important; border: 1px solid var(--v2-line2) !important; box-shadow: none !important; border-radius: 12px !important; color: var(--v2-text); }
+body.ui-v2 .hamburger span { background: var(--v2-text) !important; }
+
+/* títulos de tela */
+body.ui-v2 .title { font-size: 28px; font-weight: 800; letter-spacing: -.03em; color: var(--v2-text) !important; margin: 10px 2px 2px; }
+body.ui-v2 .title small { font-size: 12px; font-weight: 600; color: var(--v2-muted); letter-spacing: 0; margin-left: 6px; }
+body.ui-v2 .br-flag-strip { height: 3px !important; width: 40px; border-radius: 99px; background: var(--v2-accent) !important; box-shadow: none !important; margin: 8px 2px 16px !important; opacity: 1 !important; }
+
+/* superfícies */
+body.ui-v2 .card, body.ui-v2 .stat-card, body.ui-v2 .login-box, body.ui-v2 .modal, body.ui-v2 .valis-modal, body.ui-v2 .drawer,
+body.ui-v2 .ops-soft-card, body.ui-v2 .resumo-dia-card, body.ui-v2 .dev-home-hero, body.ui-v2 .manut-card {
+  background: var(--v2-surface) !important; border: 1px solid var(--v2-line) !important; border-radius: var(--v2-r) !important; box-shadow: var(--v2-shadow) !important; }
+body.ui-v2 .card { padding: 16px; margin-bottom: 14px; }
+body.ui-v2 .item { background: var(--v2-surface) !important; border: 1px solid var(--v2-line) !important; border-radius: var(--v2-r-sm) !important; box-shadow: none !important; padding: 12px 14px; margin-bottom: 8px; }
+body.ui-v2 .item b { font-weight: 700; }
+body.ui-v2 .card-label, body.ui-v2 .ops-section-label, body.ui-v2 .more-sec-title, body.ui-v2 .ops-inbox-label {
+  color: var(--v2-muted) !important; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 10px; }
+body.ui-v2 .meta, body.ui-v2 .field label { color: var(--v2-muted) !important; }
+body.ui-v2 .meta { font-size: 12px; line-height: 1.45; }
+body.ui-v2 .empty { color: var(--v2-muted); text-align: center; padding: 22px 12px; border: 1px dashed var(--v2-line2); border-radius: var(--v2-r-sm); font-size: 13px; }
+body.ui-v2 hr { border-color: var(--v2-line); }
+
+/* indicadores */
+body.ui-v2 .live-grid, body.ui-v2 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+body.ui-v2 .live-cell, body.ui-v2 .stats .stat-card { background: var(--v2-surface2) !important; border: 1px solid var(--v2-line) !important; border-radius: var(--v2-r-sm) !important; box-shadow: none !important; padding: 10px 10px 9px; text-align: left; }
+body.ui-v2 .live-cell .lbl, body.ui-v2 .stat-card .lbl { font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--v2-muted) !important; }
+body.ui-v2 .live-cell .val, body.ui-v2 .stat-card .num { font-size: 24px; font-weight: 800; line-height: 1.1; margin-top: 4px; color: var(--v2-text) !important; font-variant-numeric: tabular-nums; }
+body.ui-v2 .status-bar { background: var(--v2-surface) !important; border: 1px solid var(--v2-line) !important; border-radius: 999px !important; padding: 8px 14px !important; font-size: 12px; box-shadow: none !important; }
+
+/* botões */
+body.ui-v2 .btn { min-height: 46px; border-radius: 14px; font-weight: 800; font-size: 14px; letter-spacing: .01em; border: 1px solid transparent !important;
+  background: var(--v2-accent) !important; color: var(--v2-accent-ink) !important; box-shadow: none !important; transition: transform .12s ease, filter .15s ease; }
+body.ui-v2 .btn:active { transform: scale(.98); filter: brightness(.94); }
+body.ui-v2 .btn.dark { background: var(--v2-surface2) !important; color: var(--v2-text) !important; border-color: var(--v2-line2) !important; }
+body.ui-v2 .btn.red { background: var(--v2-danger) !important; color: #2A0505 !important; }
+body.ui-v2 .btn.yellow { background: var(--v2-warn) !important; color: #2B1B00 !important; }
+body.ui-v2 .btn.blue, body.ui-v2 .btn.cyan, body.ui-v2 .btn.purple { background: var(--v2-accent2) !important; color: #03202E !important; }
+body.ui-v2.tema-claro .btn.blue, body.ui-v2.tema-claro .btn.cyan, body.ui-v2.tema-claro .btn.purple { color: #fff !important; }
+body.ui-v2.tema-claro .btn.red { color: #fff !important; }
+body.ui-v2 .btn.sm { min-height: 36px; padding: 8px 12px; font-size: 12px; border-radius: 11px; width: auto; }
+body.ui-v2 .btn-row { gap: 10px; }
+
+/* campos */
+body.ui-v2 .input, body.ui-v2 .select, body.ui-v2 .area { background: var(--v2-bg2) !important; color: var(--v2-text) !important; border: 1px solid var(--v2-line2) !important; border-radius: 14px !important; min-height: 48px; padding: 12px 14px; }
+body.ui-v2 .area { min-height: 92px; }
+body.ui-v2 .input:focus, body.ui-v2 .select:focus, body.ui-v2 .area:focus { border-color: var(--v2-accent) !important; box-shadow: 0 0 0 3px var(--v2-accent-soft) !important; }
+body.ui-v2 .input::placeholder, body.ui-v2 .area::placeholder { color: var(--v2-muted); opacity: .8; }
+body.ui-v2 .field label { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+
+/* tiles de função (Supervisão, menus) */
+body.ui-v2 .func-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+body.ui-v2 .func-btn { flex-direction: column; align-items: flex-start; gap: 10px; padding: 12px; min-height: 92px; background: var(--v2-surface2) !important; border: 1px solid var(--v2-line) !important; border-radius: var(--v2-r-sm) !important; color: var(--v2-text) !important; font-weight: 700; font-size: 13px; line-height: 1.25; }
+body.ui-v2 .func-btn:active { transform: scale(.98); border-color: var(--v2-accent) !important; }
+body.ui-v2 .func-btn .ico { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; font-size: 18px; background: var(--v2-accent-soft); flex: 0 0 auto; }
+body.ui-v2 .func-btn small { display: block; margin-top: 3px; font-size: 11px; font-weight: 500; color: var(--v2-muted) !important; line-height: 1.3; }
+body.ui-v2 .func-btn b { color: var(--v2-text); }
+body.ui-v2 .more-sec-grid { gap: 8px; }
+body.ui-v2.ui-ops .more-tile, body.ui-v2 .more-tile { background: var(--v2-surface) !important; border: 1px solid var(--v2-line) !important; border-radius: var(--v2-r-sm) !important; color: var(--v2-text) !important; box-shadow: none !important; min-height: 84px; }
+body.ui-v2 .more-tile .t-sub { color: var(--v2-muted) !important; }
+body.ui-v2 .dev-home-tile, body.ui-v2 .dev-home-kpi { background: var(--v2-surface2) !important; border: 1px solid var(--v2-line) !important; border-radius: var(--v2-r-sm) !important; box-shadow: none !important; }
+body.ui-v2 .quick-actions button { background: var(--v2-surface2) !important; border: 1px solid var(--v2-line) !important; border-radius: var(--v2-r-sm) !important; color: var(--v2-text) !important; box-shadow: none !important; }
+
+/* blocos recolhíveis */
+body.ui-v2 .collapse-head { background: var(--v2-surface2) !important; border: 1px solid var(--v2-line) !important; border-radius: var(--v2-r-sm) !important; color: var(--v2-text) !important; padding: 13px 14px; }
+body.ui-v2 .collapse-head small { color: var(--v2-muted) !important; font-weight: 500; }
+body.ui-v2 .chev { color: var(--v2-accent) !important; }
+
+/* barra inferior */
+body.ui-v2 #app .nav-wrap { padding: 8px 12px calc(10px + env(safe-area-inset-bottom, 0px)) !important; background: linear-gradient(180deg, transparent, var(--v2-bg) 62%) !important; }
+body.ui-v2 #app #main-nav { max-width: 440px !important; background: var(--v2-glass) !important; border: 1px solid var(--v2-line2) !important; border-radius: 26px !important; padding: 6px !important; gap: 2px !important;
+  backdrop-filter: blur(20px) saturate(1.5); -webkit-backdrop-filter: blur(20px) saturate(1.5); box-shadow: 0 14px 40px rgba(0,0,0,.38) !important; }
+body.ui-v2 #app #main-nav button { border-radius: 20px !important; min-height: 54px; padding: 8px 2px !important; font-size: 10px !important; font-weight: 700 !important; letter-spacing: .02em; color: var(--v2-muted) !important; background: transparent !important; box-shadow: none !important; transition: background .18s, color .18s; }
+body.ui-v2 #app #main-nav button span { font-size: 19px !important; margin-bottom: 3px !important; filter: grayscale(.35); transition: transform .18s, filter .18s; }
+body.ui-v2 #app #main-nav button.active { background: var(--v2-accent-soft) !important; color: var(--v2-accent) !important; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--v2-accent) 32%, transparent) !important; }
+body.ui-v2 #app #main-nav button.active span { transform: translateY(-1px) scale(1.1); filter: none; }
+body.ui-v2 .nav-badge, body.ui-v2 .msg-badge { background: var(--v2-danger) !important; box-shadow: 0 0 0 2px var(--v2-bg) !important; color: #2A0505; }
+
+/* rodapé e avisos flutuantes */
+body.ui-v2 .app-footer { position: static !important; transform: none !important; max-width: none !important; padding: 6px 0 4px !important; }
+body.ui-v2 .app-footer-inner { background: transparent !important; border: 0 !important; backdrop-filter: none !important; color: var(--v2-muted) !important; font-size: 11px; }
+body.ui-v2 #toast { top: auto !important; bottom: calc(96px + env(safe-area-inset-bottom, 0px)); background: var(--v2-surface2) !important; color: var(--v2-text) !important; border: 1px solid var(--v2-line2) !important; border-radius: 14px !important; box-shadow: 0 12px 32px rgba(0,0,0,.4); transform: translateX(-50%) translateY(10px); }
+body.ui-v2 #toast.show { transform: translateX(-50%) translateY(0); }
+body.ui-v2 .pwa-install-banner .pwa-install-inner { background: var(--v2-surface2) !important; border: 1px solid var(--v2-line2) !important; border-radius: var(--v2-r) !important; box-shadow: var(--v2-shadow) !important; }
+
+/* janelas e menu lateral */
+body.ui-v2 .modal-bg, body.ui-v2 .valis-modal-bg, body.ui-v2 .drawer-overlay { background: rgba(3,7,16,.6) !important; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+body.ui-v2 .modal, body.ui-v2 .valis-modal { border-radius: 22px !important; }
+body.ui-v2 .drawer { border-radius: 0 22px 22px 0 !important; }
+body.ui-v2 .valis-modal .vm-actions button { border-radius: 12px; }
+
+/* login */
+body.ui-v2 .login { background: transparent !important; }
+body.ui-v2 .login-box { padding: 4px 0 18px; }
+body.ui-v2 .login-box h1 { letter-spacing: .06em; }
+body.ui-v2 .login-version { background: var(--v2-surface2) !important; color: var(--v2-muted) !important; border: 1px solid var(--v2-line); font-weight: 700; }
+body.ui-v2 .login-tabs button { color: var(--v2-muted) !important; }
+body.ui-v2 .login-tabs button.active { color: var(--v2-text) !important; border-bottom-color: var(--v2-accent) !important; }
+body.ui-v2 .login-auto-status, body.ui-v2 .login-alert { background: var(--v2-surface2) !important; border: 1px solid var(--v2-line2) !important; border-left: 3px solid var(--v2-accent2) !important; border-radius: var(--v2-r-sm) !important; }
+body.ui-v2 #form-entrar .btn { min-height: 50px; font-size: 15px; }
+body.ui-v2 .linkish { color: var(--v2-accent2) !important; }
+
+/* etiquetas coloridas (funções/status/tipos) */
+body.ui-v2 .badge, body.ui-v2 [class*="badge"] { border-radius: 999px; }
+
+/* tema claro: textos que eram fixos em claro */
+body.ui-v2.tema-claro .title, body.ui-v2.tema-claro .item b, body.ui-v2.tema-claro h1, body.ui-v2.tema-claro h2, body.ui-v2.tema-claro h3 { color: var(--v2-text) !important; }
+body.ui-v2.tema-claro .nav-wrap { background: linear-gradient(180deg, transparent, var(--v2-bg) 62%) !important; }
+body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14) !important; }
+
+/* movimento reduzido e telas largas */
+@media (prefers-reduced-motion: reduce) { body.ui-v2 *, body.ui-v2 *::before, body.ui-v2 *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+@media (max-width: 360px) { body.ui-v2 .live-grid, body.ui-v2 .stats { grid-template-columns: 1fr 1fr; } body.ui-v2 .func-list { grid-template-columns: 1fr; } }
+@media (min-width: 700px) { html { background: #04070D; } body.ui-v2 { box-shadow: 0 0 0 1px var(--v2-line), 0 30px 80px rgba(0,0,0,.5); } }
+</style>
+
 </head>
 <body class="ui-ops ui-solid">
+<script>try{if(localStorage.getItem("valis_ui_v2")!=="0")document.body.classList.add("ui-v2");}catch(e){}</script>
+<script>try{var __a=localStorage.getItem("valis_ui_acc");if(__a&&__a!=="verde")document.body.classList.add("acc-"+__a);}catch(e){}</script>
   <div id="toast"></div>
   <div id="offline-bar" role="status">Sem conexão · sincronização pendente</div>
   <div id="update-done-banner" role="status" aria-live="polite">
@@ -3868,7 +4028,7 @@
         <p class="sub">Controle de ponto · vigilância</p>
         <p class="sub" style="color:#94a3b8;margin-top:6px!important">UFV São Miguel</p>
         <p class="login-meta">Desenvolvido por <b>Vitor Silva</b> · <button type="button" class="linkish" onclick="abrirTermos()">Termos e privacidade</button></p>
-        <div class="login-version" id="login-version">v0.2.25</div>
+        <div class="login-version" id="login-version">v0.3.1</div>
       </div>
       <div class="login-body">
       <div id="login-erro-senha-banner" role="alert" aria-live="assertive">
@@ -4000,8 +4160,8 @@
         <button class="func-btn" data-dev-q="saúde diagnóstico" onclick="devFn(73)"><span class="ico">🩺</span><div>Saúde do app<small>Diagnóstico completo</small></div></button>
         <button class="func-btn" data-dev-q="recarregar cache" onclick="devFn(52)"><span class="ico">♻️</span><div>Recarregar app<small>Limpa cache</small></div></button>
         <button class="func-btn" data-dev-q="modo nuvem local" onclick="devFn(4)"><span class="ico">🔀</span><div>Modo nuvem / local<small>Alternar sincronização</small></div></button>
-        <button class="func-btn" data-dev-q="aviso global" onclick="devFn(14)"><span class="ico">📢</span><div>Aviso global<small>Banner para todos</small></div></button>
-        <button class="func-btn" data-dev-q="limpar aviso" onclick="devFn(15)"><span class="ico">🔕</span><div>Limpar aviso<small>Remove banner</small></div></button>
+        <button class="func-btn" data-dev-q="apagar atividades feed" onclick="devFn(14)"><span class="ico">🧹</span><div>Apagar atividades<small>Limpa o feed de atividades</small></div></button>
+        <button class="func-btn" data-dev-q="expiração atividades feed" onclick="devFn(15)"><span class="ico">⏱️</span><div>Expiração do feed<small>Define quando atividades somem</small></div></button>
         <button class="func-btn" data-dev-q="ferramentas labs" onclick="devFn(40)"><span class="ico">🛠</span><div>Ferramentas extras<small>Labs e relatórios</small></div></button>
       </div></div>
     </div>
@@ -4086,6 +4246,31 @@
       </div></div>
     </div>
 
+    <div class="collapse-box" id="sup-sec-pro">
+      <button type="button" class="collapse-head" onclick="toggleCollapse('sup-sec-pro')">
+        <span>🛰 Supervisão Pro<small>Ao vivo, descobertos, emergências, aprovações</small></span>
+        <span class="chev">▼</span>
+      </button>
+      <div class="collapse-body"><div class="func-list">
+        <button class="func-btn" onclick="supProLive()"><span class="ico">🛰</span><div>Vigilantes ao vivo<small>Distância do posto e fora do raio</small></div></button>
+        <button class="func-btn" onclick="supProDescobertos()"><span class="ico">🚫</span><div>Postos descobertos<small>Escalados sem check-in</small></div></button>
+        <button class="func-btn" onclick="supProEmergencias()"><span class="ico">🚨</span><div>Painel de emergências<small>Assumir e resolver</small></div></button>
+        <button class="func-btn" onclick="supProAprovacoes()"><span class="ico">✅</span><div>Aprovar plantões<small>Aprovar ou recusar</small></div></button>
+        <button class="func-btn" onclick="supProOcorrencias()"><span class="ico">🛠</span><div>Ocorrências com status<small>Assumir e resolver</small></div></button>
+        <button class="func-btn" onclick="supProAvisos()"><span class="ico">📢</span><div>Avisos e leitura<small>Quem leu</small></div></button>
+        <button class="func-btn" onclick="supProPDF()"><span class="ico">📄</span><div>Relatório mensal em PDF<small>Imprimir / salvar</small></div></button>
+        <button class="func-btn" onclick="supProTrocas()"><span class="ico">🔁</span><div>Trocas de plantão<small>Aprovar pedidos</small></div></button>
+        <button class="func-btn" onclick="supProRanking()"><span class="ico">🏆</span><div>Ranking de vigilantes<small>Pontualidade e rondas</small></div></button>
+        <button class="func-btn" onclick="supProRondas()"><span class="ico">🚶</span><div>Cobrança de ronda<small>Por posto, hoje</small></div></button>
+        <button class="func-btn" onclick="supProParametros()"><span class="ico">⚙</span><div>Parâmetros da supervisão<small>Tolerância e ronda</small></div></button>
+        <button class="func-btn" onclick="supProPainel()"><span class="ico">🧭</span><div>Painel da supervisão<small>Resumo clicável</small></div></button>
+        <button class="func-btn" onclick="supProBusca()"><span class="ico">🔎</span><div>Busca geral<small>Tudo em um lugar</small></div></button>
+        <button class="func-btn" onclick="supProResumoDia()"><span class="ico">📅</span><div>Resumo do dia (filtros)<small>Data e posto</small></div></button>
+        <button class="func-btn" onclick="supProCriticas()"><span class="ico">⚠</span><div>Críticas por período<small>Por posto</small></div></button>
+        <button class="func-btn" onclick="supProAuditoriaSenhas()"><span class="ico">🔒</span><div>Auditoria de senhas<small>Admin/Dev</small></div></button>
+      </div></div>
+    </div>
+
     <button class="btn dark" style="margin-top:16px" onclick="fecharDrawer()">Fechar</button>
   </aside>
 
@@ -4097,7 +4282,7 @@
           <span></span><span></span><span></span>
         </button>
         <div class="brand">
-          VALIS TM <span class="ver-badge" id="app-ver-badge">v0.2.25</span>
+          VALIS TM <span class="ver-badge" id="app-ver-badge">v0.3.1</span>
         </div>
         <div class="top-actions">
           <button type="button" class="btn-sup-menu" id="btn-sup-menu" title="Menu Supervisão" onclick="abrirMenuSup()">👁</button>
@@ -4774,6 +4959,29 @@
         </div>
         </div>
 
+        <div class="card" id="card-sup-pro" style="border-color:rgba(250,204,21,0.35)">
+          <div class="card-label">🛰 Supervisão Pro</div>
+          <div id="sup-pro-strip" style="margin-bottom:8px"></div>
+          <div class="func-list">
+            <button class="func-btn" onclick="supProLive()"><span class="ico">🛰</span><div>Vigilantes ao vivo<small>Quem está em serviço, distância do posto, fora do raio</small></div></button>
+            <button class="func-btn" onclick="supProDescobertos()"><span class="ico">🚫</span><div>Postos descobertos<small>Escalados sem check-in no horário</small></div></button>
+            <button class="func-btn" onclick="supProEmergencias()"><span class="ico">🚨</span><div>Painel de emergências<small>Assumir, resolver e tempo de resposta</small></div></button>
+            <button class="func-btn" onclick="supProAprovacoes()"><span class="ico">✅</span><div>Aprovar plantões<small>Aprovar ou recusar lançamentos</small></div></button>
+            <button class="func-btn" onclick="supProOcorrencias()"><span class="ico">🛠</span><div>Ocorrências com status<small>Assumir, resolver e acompanhar</small></div></button>
+            <button class="func-btn" onclick="supProAvisos()"><span class="ico">📢</span><div>Avisos e leitura<small>Quem leu e cobrar quem não leu</small></div></button>
+            <button class="func-btn" onclick="supProPDF()"><span class="ico">📄</span><div>Relatório mensal em PDF<small>Plantões, ocorrências e emergências</small></div></button>
+            <button class="func-btn" onclick="supProTrocas()"><span class="ico">🔁</span><div>Trocas de plantão<small>Aprovar pedidos e ver trocas de posto</small></div></button>
+            <button class="func-btn" onclick="supProRanking()"><span class="ico">🏆</span><div>Ranking de vigilantes<small>Pontualidade, faltas, atrasos e rondas</small></div></button>
+            <button class="func-btn" onclick="supProRondas()"><span class="ico">🚶</span><div>Cobrança de ronda<small>Pontos por posto hoje e rondas atrasadas</small></div></button>
+            <button class="func-btn" onclick="supProParametros()"><span class="ico">⚙</span><div>Parâmetros da supervisão<small>Tolerância de atraso, meta e intervalo de ronda</small></div></button>
+            <button class="func-btn" onclick="supProPainel()"><span class="ico">🧭</span><div>Painel da supervisão<small>Resumo clicável de tudo que precisa de atenção</small></div></button>
+            <button class="func-btn" onclick="supProBusca()"><span class="ico">🔎</span><div>Busca geral<small>Equipe, postos, ocorrências, avisos, escalas</small></div></button>
+            <button class="func-btn" onclick="supProResumoDia()"><span class="ico">📅</span><div>Resumo do dia (filtros)<small>Por data e por posto</small></div></button>
+            <button class="func-btn" onclick="supProCriticas()"><span class="ico">⚠</span><div>Críticas por período<small>Emergências e incidentes por posto</small></div></button>
+            <button class="func-btn" onclick="supProAuditoriaSenhas()"><span class="ico">🔒</span><div>Auditoria de senhas<small>Admin/Dev: contas com senha padrão ou fraca</small></div></button>
+          </div>
+        </div>
+
         <div class="card">
           <div class="card-label">Resultado</div>
           <div id="sup-resultado" class="empty">Selecione uma função acima.</div>
@@ -5209,7 +5417,7 @@
       e: atob('OTYzODUzNzIxNDQw'),
       f: atob('MTo5NjM4NTM3MjE0NDA6d2ViOmQxZDE0NTNkMDUzZjA2NDA2M2M4MDU='),
       g: atob('Ry1SQlFQSjQ5UldQ'),
-      // hash SHA-256 da senha DEV (laurindo3232) — não fica em texto puro
+      // (campo legado, não usado)
       dh: '8f3c4b9e2a1d6f0c7e5b8a9d4c2f1e0a6b7d8c9e0f1a2b3c4d5e6f7a8b9c0d1',
       // salt fixo do app p/ derivar chave local
       sk: 'VALIS_VIGIA_LTDA_UFV_2026_SEC'
@@ -5225,7 +5433,7 @@
       measurementId: _S.g
     };
     // senha DEV ofuscada em partes
-    const APP_VERSION = '0.2.25';
+    const APP_VERSION = '0.3.2';
     const APP_SECURITY_BUILD = 'sec-2026-10';
     function verificarAmbienteSeguro() {
       try {
@@ -5365,6 +5573,28 @@
     try { window.ValisUpdate = ValisUpdate; } catch (e) {}
 
 
+    // v0.2.31 — proteção contra HTML injetado em textos (XSS armazenado).
+    // Troca < e > por versões "largas" (＜ ＞) nos dados vindos da nuvem/disco: visualmente iguais, mas inertes.
+    function valisNeutralizarHtml(root) {
+      try {
+        if (!root || typeof root !== 'object') return root;
+        var campos = ['oco', 'msg', 'users', 'postos', 'esc', 'plantaoes', 'atividades', 'presenca', 'rondaPontos',
+          'pedidosTrocaPlantao', 'trocasPostoPlantao', 'sessoesPlantao', 'logsSensivel', 'lembretes', 'solicitacoes', 'folhas'];
+        var lim = function(v, d) {
+          if (typeof v === 'string') return (v.length < 400000 && /[<>]/.test(v)) ? v.replace(/</g, '\uFF1C').replace(/>/g, '\uFF1E') : v;
+          if (d > 6 || !v || typeof v !== 'object') return v;
+          if (Array.isArray(v)) { for (var i = 0; i < v.length; i++) v[i] = lim(v[i], d + 1); return v; }
+          for (var k in v) { if (Object.prototype.hasOwnProperty.call(v, k)) v[k] = lim(v[k], d + 1); }
+          return v;
+        };
+        campos.forEach(function(c) { if (root[c]) root[c] = lim(root[c], 0); });
+      } catch (e) {}
+      return root;
+    }
+    function _supE(x) {
+      return String(x == null ? '' : x).replace(/[&<>"']/g, function(c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; });
+    }
+
     const SENHA_DEV = (function(){
       const p = [108,97,117,114,105,110,100,111,51,50,51,50];
       return String.fromCharCode.apply(null, p);
@@ -5390,13 +5620,33 @@
       const hash = await crypto.subtle.digest('SHA-256', data);
       return _bufToHex(hash);
     }
+    // v0.2.30 — PBKDF2-SHA256 (salt "p1$iterações$aleatório"). Hashes antigos (SHA-256 simples) continuam válidos
+    // e são trocados automaticamente no próximo login bem-sucedido.
+    const _PBKDF2_ITER = 150000;
+    async function _pbkdf2Hex(plain, saltStr, iter) {
+      const enc = new TextEncoder();
+      const key = await crypto.subtle.importKey('raw', enc.encode(String(plain) + '::' + _S.sk), 'PBKDF2', false, ['deriveBits']);
+      const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: enc.encode(String(saltStr)), iterations: iter }, key, 256);
+      return _bufToHex(bits);
+    }
+    function _iterDoSalt(saltStr) { return parseInt(String(saltStr).split('$')[1], 10) || _PBKDF2_ITER; }
     async function hashSenha(plain, salt) {
-      const s = salt || _randSalt(16);
-      const h = await sha256Hex(s + '::' + String(plain) + '::' + _S.sk);
-      return { hash: h, salt: s };
+      if (!salt || String(salt).indexOf('p1$') === 0) {
+        const s = salt || ('p1$' + _PBKDF2_ITER + '$' + _randSalt(16));
+        try {
+          const h = await _pbkdf2Hex(plain, s, _iterDoSalt(s));
+          return { hash: h, salt: s };
+        } catch (e) { /* sem PBKDF2 no navegador: cai no formato antigo */ }
+      }
+      const s2 = (salt && String(salt).indexOf('p1$') !== 0) ? salt : _randSalt(16);
+      const h2 = await sha256Hex(s2 + '::' + String(plain) + '::' + _S.sk);
+      return { hash: h2, salt: s2 };
     }
     async function verificarSenha(plain, hash, salt) {
       if (!hash || !salt) return false;
+      if (String(salt).indexOf('p1$') === 0) {
+        try { return (await _pbkdf2Hex(plain, salt, _iterDoSalt(salt))) === hash; } catch (e) { return false; }
+      }
       const h = await sha256Hex(salt + '::' + String(plain) + '::' + _S.sk);
       return h === hash;
     }
@@ -5629,6 +5879,11 @@
         return true;
       },
       async load(key) {
+        const d = await this._loadRaw(key);
+        if (key === 'db_v42') valisNeutralizarHtml(d);
+        return d;
+      },
+      async _loadRaw(key) {
         if (firebaseOk && fbDb && this.mode === 'firebase') {
           try {
             const snap = await fbDb.collection('valis').doc(key).get();
@@ -6043,7 +6298,7 @@
         try {
           const snap = await fbDb.collection('valis').doc('db_v42').get();
           if (snap.exists && snap.data() && snap.data().data) {
-            const remote = snap.data().data;
+            const remote = valisNeutralizarHtml(snap.data().data);
             if (Array.isArray(remote.users)) {
               const remoteNorm = remote.users.map(u => {
                 const o = {
@@ -6221,6 +6476,9 @@
       let passOk = false;
       if (byUser.passHash && byUser.passSalt) {
         passOk = await verificarSenha(pass, byUser.passHash, byUser.passSalt);
+        if (passOk && String(byUser.passSalt).indexOf('p1$') !== 0) {
+          try { const np = await hashSenha(pass); if (np && String(np.salt).indexOf('p1$') === 0) { byUser.passHash = np.hash; byUser.passSalt = np.salt; } } catch (eUp) {}
+        }
       } else if (byUser.pass != null) {
         // legado: texto puro → valida e migra
         passOk = String(byUser.pass) === pass;
@@ -6961,6 +7219,7 @@
           if (!snap.exists) return;
           const remote = (snap.data() || {}).data;
           if (!remote) return;
+          valisNeutralizarHtml(remote);
           // postos sempre globais
           if (Array.isArray(remote.postos)) db.postos = remote.postos;
           if (Array.isArray(remote.users)) {
@@ -7002,6 +7261,17 @@
           if (Array.isArray(remote.pedidosTrocaPlantao)) {
             db.pedidosTrocaPlantao = remote.pedidosTrocaPlantao;
           }
+          try {
+            var rcfg = remote.labsConfig;
+            if (rcfg && rcfg.supCfgEm && (!db.labsConfig || !db.labsConfig.supCfgEm || rcfg.supCfgEm > db.labsConfig.supCfgEm)) {
+              db.labsConfig = Object.assign(db.labsConfig || {}, { supTolMin: rcfg.supTolMin, rondaMeta: rcfg.rondaMeta, rondaIntervaloMin: rcfg.rondaIntervaloMin, supCfgEm: rcfg.supCfgEm });
+            }
+          } catch (eCfg) {}
+          try {
+            [['rondaPontos', 800], ['presenca', 300], ['trocasPostoPlantao', 200]].forEach(function(par) {
+              if (Array.isArray(remote[par[0]])) db[par[0]] = _valisMergeById(db[par[0]] || [], remote[par[0]], par[1]);
+            });
+          } catch (eMg) {}
           if (remote.plantaoesApagados && typeof remote.plantaoesApagados === 'object') {
             db.plantaoesApagados = Object.assign({}, db.plantaoesApagados || {}, remote.plantaoesApagados);
           }
@@ -9175,9 +9445,9 @@
         if (boxAudit) {
           boxAudit.innerHTML = logsA.length
             ? logsA.slice(0, 40).map(function(x) {
-                return '<div class="item"><b>' + (x.acao || '') + '</b><div class="meta">' +
-                  (x.por || '') + ' · ' + (x.em || '') + '</div><div class="meta">' +
-                  (x.detalhe || '') + '</div></div>';
+                return '<div class="item"><b>' + _supE(x.acao || '') + '</b><div class="meta">' +
+                  _supE(x.por || '') + ' · ' + _supE(x.em || '') + '</div><div class="meta">' +
+                  _supE(x.detalhe || '') + '</div></div>';
               }).join('')
             : '<div class="empty">Sem registros de auditoria ainda</div>';
         }
@@ -9198,7 +9468,7 @@
           break;
         case 2:
           box.innerHTML = db.users.filter(u => u.ativo !== false).map(u =>
-            `<div class="item"><b>${u.nome}</b> ${funcaoBadge(u.funcao)}<div class="meta">@${u.user}</div></div>`
+            `<div class="item"><b>${_supE(u.nome)}</b> ${funcaoBadge(u.funcao)}<div class="meta">@${_supE(u.user)}</div></div>`
           ).join('') || '<div class="empty">Nenhum</div>';
           toast('Equipe listada');
           break;
@@ -9215,16 +9485,16 @@
         case 4: relatorioWhatsApp(); break;
         case 5:
           box.innerHTML = db.oco.filter(o => o.tipo === 'Emergência' || o.tipo === 'Incidente').map(o =>
-            `<div class="item"><b>${o.p}</b> ${tipoBadge(o.tipo)}<div class="meta">${o.t}</div><div class="meta">${o.d}</div></div>`
+            `<div class="item"><b>${_supE(o.p)}</b> ${tipoBadge(o.tipo)}<div class="meta">${_supE(o.t)}</div><div class="meta">${_supE(o.d)}</div></div>`
           ).join('') || '<div class="empty">Nenhuma crítica</div>';
           toast('Críticas filtradas');
           break;
         case 6: {
           const escalas = db.esc.filter(e => e.s === 'Plantão').map(e =>
-            `<div class="item"><b>${e.n}</b> ${statusBadge(e.s)}<div class="meta">Escala · ${e.d} · ${e.t} · ${e.p}</div></div>`
+            `<div class="item"><b>${_supE(e.n)}</b> ${statusBadge(e.s)}<div class="meta">Escala · ${_supE(e.d)} · ${_supE(e.t)} · ${_supE(e.p)}</div></div>`
           ).join('');
           const lanc = (db.plantaoes || []).map(x =>
-            `<div class="item"><b>${x.por || '—'}</b><div class="meta">Lançamento · ${x.data} · ${x.turno} · ${moneyBR(x.valor)}</div><div class="meta">${x.tipo} · ${x.horas}</div></div>`
+            `<div class="item"><b>${_supE(x.por || '—')}</b><div class="meta">Lançamento · ${_supE(x.data)} · ${_supE(x.turno)} · ${moneyBR(x.valor)}</div><div class="meta">${_supE(x.tipo)} · ${_supE(x.horas)}</div></div>`
           ).join('');
           box.innerHTML = (escalas || '') + (lanc || '') || '<div class="empty">Nenhum plantão</div>';
           if (!escalas && !lanc) box.innerHTML = '<div class="empty">Nenhum plantão</div>';
@@ -9233,7 +9503,7 @@
         }
         case 7:
           box.innerHTML = db.postos.map(p =>
-            `<div class="item"><b>📍 ${p.n}</b><div class="meta">${p.d || '—'}</div></div>`
+            `<div class="item"><b>📍 ${_supE(p.n)}</b><div class="meta">${_supE(p.d || '—')}</div></div>`
           ).join('') || '<div class="empty">Sem postos</div>';
           toast('Postos');
           break;
@@ -9248,7 +9518,7 @@
           });
           const linhas = Object.keys(porUser).map(k => {
             const u = porUser[k];
-            return `<div class="item"><b>${u.nome}</b> <span class="meta">@${k}</span><div class="meta">${u.qtd} plantão(ões) · ${moneyBR(u.total)}</div></div>`;
+            return `<div class="item"><b>${_supE(u.nome)}</b> <span class="meta">@${k}</span><div class="meta">${u.qtd} plantão(ões) · ${moneyBR(u.total)}</div></div>`;
           }).join('') || '<div class="empty">Nenhum plantão lançado</div>';
           box.innerHTML = `
             <div class="item"><b>${pl.length}</b> plantões na folha atual</div>
@@ -9260,7 +9530,7 @@
         }
         case 9:
           box.innerHTML = (db.atividades || []).slice(0, 12).map(a =>
-            `<div class="item"><div class="meta">${a.h}</div><b style="font-size:13px">${a.t}</b></div>`
+            `<div class="item"><div class="meta">${_supE(a.h)}</div><b style="font-size:13px">${_supE(a.t)}</b></div>`
           ).join('') || '<div class="empty">Sem atividades</div>';
           break;
         case 10: {
@@ -9294,7 +9564,7 @@
           });
           box.innerHTML = Object.keys(porUser).map(k => {
             const u = porUser[k];
-            return `<div class="item"><b>${u.nome}</b> <span class="meta">@${k}</span>
+            return `<div class="item"><b>${_supE(u.nome)}</b> <span class="meta">@${k}</span>
               <div class="meta">${u.qtd} plantão(ões) · ${u.horas.toFixed(1)} h · ${moneyBR(u.total)}</div></div>`;
           }).join('') || '<div class="empty">Nenhum plantão</div>';
           toast('Plantões por pessoa');
@@ -9307,8 +9577,8 @@
             break;
           }
           box.innerHTML = pend.map(u =>
-            `<div class="item"><b>${u.nome}</b> ${funcaoBadge(u.cargoSolicitado || u.funcao)}
-              <div class="meta">@${u.user}</div>
+            `<div class="item"><b>${_supE(u.nome)}</b> ${funcaoBadge(u.cargoSolicitado || u.funcao)}
+              <div class="meta">@${_supE(u.user)}</div>
               <div class="actions">
                 <button type="button" class="btn green sm" onclick="aprovarCargo('${String(u.id)}')">Aprovar</button>
                 <button type="button" class="btn dark sm" onclick="recusarCargo('${String(u.id)}')">Recusar</button>
@@ -9326,8 +9596,8 @@
             return d.includes(hoje) || d.includes(iso);
           });
           box.innerHTML = list.map(o =>
-            `<div class="item"><b>${o.p || '—'}</b> ${tipoBadge(o.tipo)}
-              <div class="meta">${o.t}</div><div class="meta">${o.d} · ${o.por || ''}</div></div>`
+            `<div class="item"><b>${_supE(o.p || '—')}</b> ${tipoBadge(o.tipo)}
+              <div class="meta">${_supE(o.t)}</div><div class="meta">${_supE(o.d)} · ${_supE(o.por || '')}</div></div>`
           ).join('') || '<div class="empty">Nenhuma ocorrência hoje</div>';
           toast('Ocorrências do dia');
           break;
@@ -9396,7 +9666,7 @@
           salvar();
           const hoje = new Date().toISOString().slice(0, 10);
           box.innerHTML = (db.faltas || []).filter(f => f.data === hoje).map(f =>
-            `<div class="item"><b>${f.nome}</b><div class="meta">${f.motivo}</div><div class="meta">${f.em}</div></div>`
+            `<div class="item"><b>${_supE(f.nome)}</b><div class="meta">${f.motivo}</div><div class="meta">${_supE(f.em)}</div></div>`
           ).join('') || '<div class="empty">—</div>';
           toast('Falta registrada');
           break;
@@ -9423,9 +9693,9 @@
               <div class="meta">${login ? '@' + login : ''} · último login: ${(u && u.ultimoLogin) ? new Date(u.ultimoLogin).toLocaleString('pt-BR') : '—'}</div>
             </div>
             <div class="card-label">Últimos plantões</div>
-            ${pl.map(p => `<div class="item"><b>${p.data}</b> ${p.turno}<div class="meta">${moneyBR(p.valor)} · ${p.tipo}</div></div>`).join('') || '<div class="empty">Sem plantões</div>'}
+            ${pl.map(p => `<div class="item"><b>${_supE(p.data)}</b> ${_supE(p.turno)}<div class="meta">${moneyBR(p.valor)} · ${_supE(p.tipo)}</div></div>`).join('') || '<div class="empty">Sem plantões</div>'}
             <div class="card-label">Ocorrências</div>
-            ${oc.map(o => `<div class="item"><b>${o.tipo}</b><div class="meta">${o.t}</div><div class="meta">${o.d}</div></div>`).join('') || '<div class="empty">Sem ocorrências</div>'}`;
+            ${oc.map(o => `<div class="item"><b>${_supE(o.tipo)}</b><div class="meta">${_supE(o.t)}</div><div class="meta">${_supE(o.d)}</div></div>`).join('') || '<div class="empty">Sem ocorrências</div>'}`;
           toast('Histórico');
           break;
         }
@@ -9442,7 +9712,7 @@
           addAtividade('Chamado de apoio: ' + det.slice(0, 50));
           salvar();
           box.innerHTML = (db.chamados || []).slice(0, 10).map(c =>
-            `<div class="item"><b>🆘 ${c.t}</b><div class="meta">${c.em} · ${c.por}</div></div>`
+            `<div class="item"><b>🆘 ${_supE(c.t)}</b><div class="meta">${_supE(c.em)} · ${_supE(c.por)}</div></div>`
           ).join('');
           toast('Chamado registrado');
           break;
@@ -9539,7 +9809,7 @@
           addAtividade('Troca de posto: ' + quem + ' ' + de + ' → ' + para);
           salvar();
           box.innerHTML = (db.trocasPosto || []).slice(0, 10).map(t =>
-            `<div class="item"><b>${t.quem}</b><div class="meta">${t.de || '—'} → ${t.para}</div><div class="meta">${t.em}</div></div>`
+            `<div class="item"><b>${t.quem}</b><div class="meta">${t.de || '—'} → ${t.para}</div><div class="meta">${_supE(t.em)}</div></div>`
           ).join('');
           toast('Troca registrada');
           break;
@@ -9553,7 +9823,7 @@
           const soHoje = list.filter(p => String(p.data || '') === hoje || String(p.data || '').includes(new Date().toLocaleDateString('pt-BR')));
           const use = soHoje.length ? soHoje : list.slice(0, 20);
           box.innerHTML = use.map(p =>
-            `<div class="item"><b>${p.por || p.userLogin}</b><div class="meta">${p.data} · ${p.turno} · ${moneyBR(p.valor)}</div>
+            `<div class="item"><b>${p.por || p.userLogin}</b><div class="meta">${_supE(p.data)} · ${_supE(p.turno)} · ${moneyBR(p.valor)}</div>
               <div class="meta">Cobriu: ${p.cobriu || '—'} · ${p.obs || ''}</div></div>`
           ).join('') || '<div class="empty">Nenhuma cobertura</div>';
           toast('Coberturas');
@@ -11750,11 +12020,32 @@
       if (tipo === 'msg' && !podeExcluirMensagens()) {
         return alert('Sem permissão. Só Admin, Supervisão ou DEV podem excluir mensagens.');
       }
+      if (!['postos', 'msg'].includes(tipo)) {
+        return alert('Tipo de exclusão não permitido.');
+      }
       if (!confirm('Remover?')) return;
-      db[tipo] = db[tipo].filter(x => x.id !== id);
-      await salvar();
-      render();
-      toast('Removido');
+      var listaAntes = Array.isArray(db[tipo]) ? db[tipo] : [];
+      var idAlvo = String(id == null ? '' : id);
+      var listaDepois = listaAntes.filter(function(x) {
+        return String(x && x.id != null ? x.id : '') !== idAlvo;
+      });
+      if (listaDepois.length === listaAntes.length) {
+        return alert('Item não encontrado. Atualize a tela e tente novamente.');
+      }
+      db[tipo] = listaDepois;
+      try {
+        var sincronizou = await salvar();
+        render();
+        if (sincronizou === false) {
+          toast('Removido neste aparelho, mas a nuvem não confirmou a sincronização.');
+          alert('A exclusão foi aplicada localmente, mas o Firebase não confirmou o salvamento. Verifique a conexão e tente sincronizar antes de sair.');
+          return;
+        }
+        toast('Removido e salvo');
+      } catch (e) {
+        try { render(); } catch (e2) {}
+        alert('O item foi removido localmente, mas ocorreu erro ao salvar na nuvem: ' + (e && e.message ? e.message : e));
+      }
     }
     function acharUsuarioPorId(id) {
       const sid = String(id == null ? '' : id).trim();
@@ -12570,7 +12861,7 @@
                 const delBtn = podeDel
                   ? `<div class="actions"><button class="btn dark sm" onclick="remover('oco',${x.id})">Excluir</button></div>`
                   : '';
-                return `<div class="item"><b>${x.p||'—'}</b> ${tipoBadge(x.tipo||'Rotina')}<div class="meta">${x.t}</div><div class="meta">${x.d}${x.por ? (' · ' + x.por) : ''}</div>${delBtn}</div>`;
+                return `<div class="item"><b>${x.p||'—'}</b> ${tipoBadge(x.tipo||'Rotina')}${(window.supProOcoBadge?window.supProOcoBadge(x):'')}<div class="meta">${_supE(x.t)}</div><div class="meta">${_supE(x.d)}${x.por ? (' · ' + x.por) : ''}</div>${delBtn}</div>`;
               }).join('')
             : '<div class="empty">Nenhuma ocorrência neste posto (ou sem posto vinculado).</div>';
         }
@@ -13321,6 +13612,14 @@
         if (!db.folhasApagadas || typeof db.folhasApagadas !== 'object') db.folhasApagadas = {};
         db.folhasApagadas[String(id)] = new Date().toISOString();
       } catch (e) { console.warn(e); }
+    }
+    /* v0.2.28 — união por id (presença/rondas de vários aparelhos não se sobrescrevem) */
+    function _valisMergeById(a, b, max) {
+      var map = new Map();
+      (a || []).concat(b || []).forEach(function(x) { if (x && x.id != null) map.set(String(x.id), x); });
+      var arr = Array.from(map.values()).sort(function(x, y) { return (Number(y.id) || 0) - (Number(x.id) || 0); });
+      if (max && arr.length > max) arr.length = max;
+      return arr;
     }
     function mergePlantaoes(a, b) {
       var apagados = idsPlantaoApagados();
@@ -18009,6 +18308,945 @@ async function backupPlantaoesAuto(motivo) {
       </div>
     </div>
   </div>
+
+<script>
+/* ===== VALIS — Supervisão Pro (v0.2.26) =====
+   Funções novas, só de acréscimo: vigilantes ao vivo, postos descobertos,
+   painel de emergências (assumir/resolver) e aprovação de plantões. */
+(function () {
+  function E(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+  function ok() { try { return typeof podeMenuSup === 'function' && podeMenuSup(); } catch (e) { return false; } }
+  function nome() { return (typeof usuarioAtual !== 'undefined' && usuarioAtual) ? (usuarioAtual.nome || usuarioAtual.user || '—') : '—'; }
+  function norm(s) { return String(s || '').trim().toLowerCase(); }
+  function ts(v) { if (v == null || v === '') return NaN; var n = Number(v); return isNaN(n) ? Date.parse(v) : n; }
+  function hhmm(t) { if (isNaN(t)) return '—'; var d = new Date(t); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
+  function dur(ms) { if (isNaN(ms) || ms < 0) return '—'; var m = Math.floor(ms / 60000), h = Math.floor(m / 60); return h > 0 ? h + 'h' + String(m % 60).padStart(2, '0') : m + ' min'; }
+  function dist(a, b, c, d) {
+    var R = 6371000, r = Math.PI / 180, dLat = (c - a) * r, dLng = (d - b) * r;
+    var x = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(a * r) * Math.cos(c * r) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    return 2 * R * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x));
+  }
+  function box() { return supAbrirResultado(); }
+  function postoDe(s) {
+    var ps = db.postos || [];
+    return ps.find(function (p) { return String(p.id) === String(s.postoId); }) ||
+      ps.find(function (p) { return norm(p.n) === norm(s.postoNome); });
+  }
+  function tol() { var v = db.labsConfig && Number(db.labsConfig.supTolMin); return v > 0 ? v : 15; }
+
+  /* ---------- 1) Vigilantes ao vivo ---------- */
+  function vivas() { return (db.sessoesPlantao || []).filter(function (s) { return s && (s.status === 'ativo' || s.status === 'almoco'); }); }
+  window.supProLive = function () {
+    if (!ok()) return toast('Acesso só para Supervisão / Admin');
+    var b = box(); if (!b) return;
+    var list = vivas();
+    var fora = 0;
+    var html = list.map(function (s) {
+      var p = postoDe(s), linha = '', alerta = false;
+      var temGps = s.lat != null && s.lng != null && !isNaN(s.lat) && !isNaN(s.lng);
+      if (temGps && p && p.lat != null && p.lng != null) {
+        var d = dist(Number(s.lat), Number(s.lng), Number(p.lat), Number(p.lng)), raio = Number(p.raio) || 150;
+        if (d > raio) { alerta = true; fora++; linha = '⚠ ' + Math.round(d) + ' m do posto — fora do raio (' + raio + ' m)'; }
+        else linha = '✅ ' + Math.round(d) + ' m do posto (raio ' + raio + ' m)';
+      } else if (!temGps) linha = '📡 sem GPS registrado';
+      else linha = '📍 posto sem coordenadas cadastradas';
+      var mapa = temGps ? ' · <a href="https://www.google.com/maps?q=' + s.lat + ',' + s.lng + '" target="_blank" rel="noopener" style="color:var(--blue,#60a5fa)">ver no mapa</a>' : '';
+      var ini = ts(s.checkIn);
+      return '<div class="item"' + (alerta ? ' style="border-color:#f87171"' : '') + '><b>' + E(s.nome || s.userLogin) + '</b> ' +
+        (s.status === 'almoco' ? '<span class="meta">🍽 almoço</span>' : '<span class="meta">🟢 em plantão</span>') +
+        '<div class="meta">📍 ' + E(s.postoNome || '—') + ' · desde ' + hhmm(ini) + ' (' + dur(Date.now() - ini) + ')</div>' +
+        '<div class="meta">' + linha + mapa + '</div>' +
+        '<div class="meta" style="font-size:10px">posição do check-in/última atualização: ' + hhmm(ts(s.updatedAt)) + '</div></div>';
+    }).join('');
+    b.innerHTML = '<div class="item"><b>🛰 Vigilantes ao vivo</b><div class="meta">' + list.length + ' em serviço' + (fora ? ' · <b style="color:#f87171">' + fora + ' fora do raio</b>' : '') + '</div></div>' +
+      (html || '<div class="empty">Ninguém com plantão ativo agora.</div>');
+  };
+
+  /* ---------- 2) Postos descobertos ---------- */
+  function janela(e, dia) {
+    var m = /(\d{1,2}):(\d{2})\D+(\d{1,2}):(\d{2})/.exec(String(e.h || ''));
+    var dp = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(dia || ''));
+    if (!m || !dp) return null;
+    var ini = new Date(+dp[1], +dp[2] - 1, +dp[3], +m[1], +m[2]).getTime();
+    var fim = new Date(+dp[1], +dp[2] - 1, +dp[3], +m[3], +m[4]).getTime();
+    if (fim <= ini) fim += 86400000;
+    return { ini: ini, fim: fim };
+  }
+  function isoDia(t) { var d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function descobertos() {
+    var agora = Date.now(), out = [], vv = vivas();
+    var dias = [isoDia(agora), isoDia(agora - 86400000)];
+    (db.esc || []).forEach(function (e) {
+      if (!e || e.s !== 'Plantão') return;
+      dias.forEach(function (dia) {
+        if (String(e.d || '').slice(0, 10) !== dia) return;
+        var j = janela(e, dia); if (!j) return;
+        if (agora < j.ini + tol() * 60000 || agora > j.fim) return;
+        var cobertoVivo = vv.some(function (s) { return norm(s.postoNome) === norm(e.p) || norm(s.nome) === norm(e.n); });
+        var cobertoPres = (db.presenca || []).some(function (x) {
+          var t = ts(x.em);
+          return x.tipo === 'check-in' && t >= j.ini - 3600000 && t <= j.fim && (norm(x.posto) === norm(e.p) || norm(x.por) === norm(e.n));
+        });
+        if (!cobertoVivo && !cobertoPres) out.push({ e: e, dia: dia, ini: j.ini, atraso: agora - j.ini });
+      });
+    });
+    return out;
+  }
+  window.supProDescobertos = function () {
+    if (!ok()) return toast('Acesso só para Supervisão / Admin');
+    var b = box(); if (!b) return;
+    var d = descobertos();
+    b.innerHTML = '<div class="item"><b>🚫 Postos descobertos</b><div class="meta">Escalado como "Plantão", sem check-in após ' + tol() + ' min do horário</div></div>' +
+      (d.length ? d.map(function (x) {
+        return '<div class="item" style="border-color:#f87171"><b>' + E(x.e.p) + '</b><div class="meta">Escalado: ' + E(x.e.n) + ' · ' + E(x.e.h) + '</div>' +
+          '<div class="meta">⏱ atraso de ' + dur(x.atraso) + ' (início ' + hhmm(x.ini) + ')</div></div>';
+      }).join('') : '<div class="empty">✅ Todos os postos escalados estão cobertos.</div>');
+  };
+
+  /* ---------- 3) Emergências ---------- */
+  function emergencias() { return (db.msg || []).filter(function (m) { return m && m.emergencia; }); }
+  window.supProEmergencias = function () {
+    if (!ok()) return toast('Acesso só para Supervisão / Admin');
+    var b = box(); if (!b) return;
+    var l = emergencias();
+    b.innerHTML = '<div class="item"><b>🚨 Emergências</b><div class="meta">' + l.filter(function (m) { return (m.status || 'aberta') === 'aberta'; }).length + ' aberta(s) · ' + l.length + ' no total</div></div>' +
+      (l.slice(0, 30).map(function (m) {
+        var st = m.status || 'aberta', cor = st === 'aberta' ? '#f87171' : (st === 'assumida' ? '#facc15' : '#4ade80');
+        var resp = m.assumidoEm ? 'resposta em ' + dur(ts(m.assumidoEm) - Number(m.id)) : '';
+        return '<div class="item" style="border-color:' + cor + '"><b>' + E(m.t) + '</b><div class="meta">' + E(m.h) + ' · ' + E(m.de) + '</div>' +
+          '<div class="meta">Status: <b>' + st + '</b>' + (m.assumidoPor ? ' · assumida por ' + E(m.assumidoPor) : '') + (m.resolvidoPor ? ' · resolvida por ' + E(m.resolvidoPor) : '') + (resp ? ' · ' + resp : '') + '</div>' +
+          (m.nota ? '<div class="meta">Nota: ' + E(m.nota) + '</div>' : '') +
+          (st === 'aberta' ? '<button class="btn dark sm" onclick="supProEmAcao(\'' + m.id + '\',\'assumir\')">🙋 Assumir</button> ' : '') +
+          (st !== 'resolvida' ? '<button class="btn green sm" onclick="supProEmAcao(\'' + m.id + '\',\'resolver\')">✅ Resolver</button>' : '') + '</div>';
+      }).join('') || '<div class="empty">Nenhuma emergência registrada.</div>');
+  };
+  window.supProEmAcao = async function (id, acao) {
+    if (!ok()) return;
+    var m = (db.msg || []).find(function (x) { return String(x.id) === String(id); });
+    if (!m) return;
+    var agora = new Date().toISOString();
+    if (acao === 'assumir') { m.status = 'assumida'; m.assumidoPor = nome(); m.assumidoEm = agora; }
+    else {
+      var n = prompt('Nota da resolução (opcional):', '');
+      if (n === null) return;
+      m.status = 'resolvida'; m.resolvidoPor = nome(); m.resolvidoEm = agora; if (n) m.nota = n;
+      if (!m.assumidoPor) { m.assumidoPor = nome(); m.assumidoEm = agora; }
+    }
+    try { registrarAuditoria('Emergência ' + (acao === 'assumir' ? 'assumida' : 'resolvida'), String(m.t || '').slice(0, 120)); } catch (e) {}
+    try { addAtividade('Emergência ' + (acao === 'assumir' ? 'assumida' : 'resolvida') + ' por ' + nome()); } catch (e) {}
+    try { await salvar(); } catch (e) {}
+    window.supProEmergencias(); monitor();
+  };
+
+  /* ---------- 4) Aprovação de plantões ---------- */
+  window.supProAprovacoes = function () {
+    if (!ok()) return toast('Acesso só para Supervisão / Admin');
+    var b = box(); if (!b) return;
+    var todos = db.plantaoes || [];
+    var pend = todos.filter(function (x) { return x && !x.aprov; });
+    var ap = todos.filter(function (x) { return x && x.aprov && x.aprov.status === 'aprovado'; }).length;
+    var rec = todos.filter(function (x) { return x && x.aprov && x.aprov.status === 'recusado'; }).length;
+    b.innerHTML = '<div class="item"><b>✅ Aprovação de plantões</b><div class="meta">' + pend.length + ' pendente(s) · ' + ap + ' aprovado(s) · ' + rec + ' recusado(s)</div>' +
+      (pend.length ? '<button class="btn green sm" style="margin-top:8px" onclick="supProAprovarTodos()">Aprovar todos os pendentes</button>' : '') + '</div>' +
+      (pend.slice(0, 40).map(function (x) {
+        return '<div class="item"><b>' + E(x.por || x.userLogin) + '</b> <span class="meta">' + E(x.data) + ' · ' + E(x.turno || x.tipo) + '</span>' +
+          '<div class="meta">' + E(x.posto || '—') + ' · ' + E(x.horas || '') + ' · ' + (typeof moneyBR === 'function' ? moneyBR(x.valor || 0) : x.valor) + '</div>' +
+          (x.obs ? '<div class="meta">Obs: ' + E(String(x.obs).slice(0, 120)) + '</div>' : '') +
+          '<button class="btn green sm" onclick="supProAprovar(\'' + x.id + '\',\'aprovado\')">Aprovar</button> ' +
+          '<button class="btn red sm" onclick="supProAprovar(\'' + x.id + '\',\'recusado\')">Recusar</button></div>';
+      }).join('') || '<div class="empty">Nenhum plantão pendente.</div>');
+  };
+  window.supProAprovar = async function (id, status) {
+    if (!ok()) return;
+    var x = (db.plantaoes || []).find(function (p) { return String(p.id) === String(id); });
+    if (!x) return;
+    var motivo = '';
+    if (status === 'recusado') { motivo = prompt('Motivo da recusa (obrigatório):', ''); if (!motivo) return; }
+    x.aprov = { status: status, por: nome(), em: new Date().toISOString(), motivo: motivo };
+    try { registrarAuditoria('Plantão ' + status, (x.por || x.userLogin || '') + ' · ' + (x.data || '') + (motivo ? ' · ' + motivo : '')); } catch (e) {}
+    try { await salvar(); } catch (e) {}
+    window.supProAprovacoes(); monitor();
+  };
+  window.supProAprovarTodos = async function () {
+    if (!ok()) return;
+    var pend = (db.plantaoes || []).filter(function (x) { return x && !x.aprov; });
+    if (!pend.length || !confirm('Aprovar ' + pend.length + ' plantão(ões) pendente(s)?')) return;
+    var em = new Date().toISOString();
+    pend.forEach(function (x) { x.aprov = { status: 'aprovado', por: nome(), em: em, motivo: '' }; });
+    try { registrarAuditoria('Plantões aprovados em lote', pend.length + ' itens'); } catch (e) {}
+    try { await salvar(); } catch (e) {}
+    window.supProAprovacoes(); monitor();
+  };
+
+  /* ---------- Monitor (a cada 60 s) + faixa de alertas ---------- */
+  function monitor() {
+    try {
+      if (typeof usuarioAtual === 'undefined' || !usuarioAtual || !ok()) return;
+      var desc = descobertos();
+      var em = emergencias().filter(function (m) { return (m.status || 'aberta') === 'aberta'; });
+      var pend = (db.plantaoes || []).filter(function (x) { return x && !x.aprov; }).length;
+      var fora = vivas().filter(function (s) {
+        var p = postoDe(s);
+        return p && p.lat != null && p.lng != null && s.lat != null && s.lng != null && dist(+s.lat, +s.lng, +p.lat, +p.lng) > (Number(p.raio) || 150);
+      }).length;
+      var el = document.getElementById('sup-pro-strip');
+      if (el) {
+        function chip(txt, n, fn, bad) { return '<button type="button" class="btn dark sm" style="margin:2px;' + (n && bad ? 'border-color:#f87171' : '') + '" onclick="' + fn + '()">' + txt + ' <b>' + n + '</b></button>'; }
+        el.innerHTML = chip('🚨 Emergências', em.length, 'supProEmergencias', true) + chip('🚫 Descobertos', desc.length, 'supProDescobertos', true) +
+          chip('🛰 Fora do raio', fora, 'supProLive', true) + chip('✅ A aprovar', pend, 'supProAprovacoes', false);
+      }
+      function avisa(chave, titulo, txt) {
+        try { if (localStorage.getItem(chave)) return; localStorage.setItem(chave, '1'); if (typeof notificarApp === 'function') notificarApp(titulo, txt); } catch (e) {}
+      }
+      desc.forEach(function (d) { avisa('valis_suppro_n_' + d.e.id + '_' + d.dia, 'VALIS · Posto descoberto', d.e.p + ' · ' + d.e.n + ' · atraso ' + dur(d.atraso)); });
+      em.forEach(function (m) { avisa('valis_suppro_e_' + m.id, 'VALIS · EMERGÊNCIA aberta', String(m.t || '').slice(0, 100)); });
+    } catch (e) {}
+  }
+  setInterval(monitor, 60000);
+  setTimeout(monitor, 6000);
+  try {
+    var _tab = window.tab;
+    if (typeof _tab === 'function') {
+      window.tab = function (n) { var r = _tab.apply(this, arguments); if (n === 'supervisao') setTimeout(monitor, 60); return r; };
+    }
+  } catch (e) {}
+})();
+</script>
+
+<script>
+/* ===== VALIS — Supervisão Pro 2 (v0.2.27) =====
+   Ocorrências com status/responsável, avisos com confirmação de leitura,
+   relatório em PDF (impressão -> salvar como PDF). Só acréscimos. */
+(function () {
+  function E(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+  function ok() { try { return typeof podeMenuSup === 'function' && podeMenuSup(); } catch (e) { return false; } }
+  function eu() { return (typeof usuarioAtual !== 'undefined' && usuarioAtual) ? (usuarioAtual.nome || usuarioAtual.user || '—') : '—'; }
+  function norm(s) { return String(s || '').trim().toLowerCase(); }
+  function box() { return supAbrirResultado(); }
+  function brl(v) { return (typeof moneyBR === 'function') ? moneyBR(Number(v) || 0) : 'R$ ' + (Number(v) || 0).toFixed(2); }
+  function ptData(d) { var m = /(\d{2})\/(\d{2})\/(\d{4})/.exec(String(d || '')); return m ? m[3] + '-' + m[2] + '-' + m[1] : String(d || '').slice(0, 10); }
+
+  /* ---------- 1) Ocorrências com status ---------- */
+  function stDe(o) { return o.status || ((o.tipo === 'Rotina') ? 'resolvida' : 'aberta'); }
+  var COR = { aberta: '#f87171', andamento: '#facc15', resolvida: '#4ade80' };
+  var ROT = { aberta: 'Aberta', andamento: 'Em andamento', resolvida: 'Resolvida' };
+  var filtroOco = 'aberta';
+  window.supProOcoBadge = function (o) {
+    try {
+      var s = stDe(o);
+      return ' <span class="meta" style="border:1px solid ' + COR[s] + ';border-radius:8px;padding:0 6px;font-size:10px">' + ROT[s] + (o.resp ? ' · ' + E(o.resp) : '') + '</span>';
+    } catch (e) { return ''; }
+  };
+  window.supProOcorrencias = function (f) {
+    if (!ok()) return toast('Acesso só para Supervisão / Admin');
+    if (typeof f === 'string') filtroOco = f;
+    var b = box(); if (!b) return;
+    var todas = db.oco || [];
+    var cont = { aberta: 0, andamento: 0, resolvida: 0 };
+    todas.forEach(function (o) { cont[stDe(o)]++; });
+    var lista = todas.filter(function (o) { return filtroOco === 'todas' || stDe(o) === filtroOco; }).slice(0, 40);
+    function chip(k, t) { return '<button class="btn ' + (filtroOco === k ? 'green' : 'dark') + ' sm" style="margin:2px" onclick="supProOcorrencias(\'' + k + '\')">' + t + '</button>'; }
+    b.innerHTML = '<div class="item"><b>🛠 Ocorrências</b><div class="meta">' + cont.aberta + ' abertas · ' + cont.andamento + ' em andamento · ' + cont.resolvida + ' resolvidas</div>' +
+      chip('aberta', 'Abertas') + chip('andamento', 'Andamento') + chip('resolvida', 'Resolvidas') + chip('todas', 'Todas') + '</div>' +
+      (lista.map(function (o) {
+        var s = stDe(o), h = (o.hist || []).slice(-2).map(function (x) { return E(x.acao) + ' (' + E(x.por) + ')' + (x.nota ? ': ' + E(x.nota) : ''); }).join(' → ');
+        return '<div class="item" style="border-color:' + COR[s] + '"><b>' + E(o.p || '—') + '</b> ' + (typeof tipoBadge === 'function' ? tipoBadge(o.tipo || 'Rotina') : E(o.tipo)) + supProOcoBadge(o) +
+          '<div class="meta">' + E(o.t) + '</div><div class="meta">' + E(o.d) + (o.por ? ' · ' + E(o.por) : '') + '</div>' +
+          (o.foto ? '<img src="' + o.foto + '" alt="foto" style="max-width:120px;max-height:90px;border-radius:8px;margin-top:6px">' : '') +
+          (h ? '<div class="meta" style="font-size:10px">' + h + '</div>' : '') +
+          (s === 'aberta' ? '<button class="btn dark sm" onclick="supProOcoAcao(\'' + o.id + '\',\'assumir\')">🙋 Assumir</button> ' : '') +
+          (s !== 'resolvida' ? '<button class="btn green sm" onclick="supProOcoAcao(\'' + o.id + '\',\'resolver\')">✅ Resolver</button>' : '<button class="btn dark sm" onclick="supProOcoAcao(\'' + o.id + '\',\'reabrir\')">↩ Reabrir</button>') + '</div>';
+      }).join('') || '<div class="empty">Nenhuma ocorrência neste filtro.</div>');
+  };
+  window.supProOcoAcao = async function (id, acao) {
+    if (!ok()) return;
+    var o = (db.oco || []).find(function (x) { return String(x.id) === String(id); });
+    if (!o) return;
+    var nota = '';
+    if (acao === 'resolver') { nota = prompt('Nota da resolução (opcional):', ''); if (nota === null) return; }
+    if (acao === 'reabrir') { nota = prompt('Motivo da reabertura:', ''); if (nota === null) return; }
+    o.status = acao === 'assumir' ? 'andamento' : (acao === 'resolver' ? 'resolvida' : 'aberta');
+    if (acao === 'assumir') o.resp = eu();
+    if (acao === 'reabrir') o.resp = '';
+    if (!o.hist) o.hist = [];
+    o.hist.push({ em: new Date().toISOString(), por: eu(), acao: ({ assumir: 'assumiu', resolver: 'resolveu', reabrir: 'reabriu' })[acao], nota: nota || '' });
+    try { registrarAuditoria('Ocorrência ' + o.status, (o.p || '') + ' · ' + String(o.t || '').slice(0, 80)); } catch (e) {}
+    try { await salvar(); } catch (e) {}
+    supProOcorrencias();
+    try { render(); } catch (e) {}
+  };
+
+  /* ---------- 2) Avisos com confirmação de leitura ---------- */
+  function destinatarios(m) {
+    return (db.users || []).filter(function (u) {
+      if (!u || u.ativo === false || u.pendente === true) return false;
+      if (norm(u.nome) === norm(m.de) || norm(u.user) === norm(m.de)) return false;
+      try { return mensagemVisivelPara(m, String(u.funcao || 'vigilante').toLowerCase()); } catch (e) { return false; }
+    });
+  }
+  function leu(m, u) { var l = (m.lidos || []).map(norm); return l.indexOf(norm(u.nome)) >= 0 || l.indexOf(norm(u.user)) >= 0; }
+  window.supProAvisos = function () {
+    if (!ok()) return toast('Acesso só para Supervisão / Admin');
+    var b = box(); if (!b) return;
+    var l = (db.msg || []).filter(function (m) { return m && !m.emergencia; }).slice(0, 15);
+    b.innerHTML = '<div class="item"><b>📢 Avisos e leitura</b><div class="meta">Quem já abriu cada aviso</div>' +
+      '<button class="btn green sm" style="margin-top:6px" onclick="supProNovoAviso()">+ Novo aviso direcionado</button></div>' +
+      (l.map(function (m) {
+        var dest = destinatarios(m), lidos = dest.filter(function (u) { return leu(m, u); }), falta = dest.filter(function (u) { return !leu(m, u); });
+        var pct = dest.length ? Math.round(100 * lidos.length / dest.length) : 100;
+        return '<div class="item"><div class="meta">' + E(m.h) + ' · ' + E(m.de) + ' → ' + E(m.d || 'Todos') + '</div><b style="font-size:13px">' + E(String(m.t || '').slice(0, 140)) + '</b>' +
+          '<div class="meta">Lido por ' + lidos.length + '/' + dest.length + ' (' + pct + '%)</div>' +
+          (falta.length ? '<div class="meta" style="color:#facc15">Faltam: ' + falta.slice(0, 12).map(function (u) { return E(u.nome); }).join(', ') + (falta.length > 12 ? '…' : '') + '</div>' +
+            '<button class="btn dark sm" onclick="supProLembrete(\'' + m.id + '\')">🔔 Cobrar leitura</button>' : '<div class="meta" style="color:#4ade80">✅ Todos leram</div>') + '</div>';
+      }).join('') || '<div class="empty">Nenhum aviso enviado.</div>');
+  };
+  window.supProNovoAviso = async function () {
+    if (!ok()) return;
+    var d = prompt('Destino do aviso:\n1 = Todos\n2 = Vigilantes\n3 = Equipe\n4 = Supervisão', '1');
+    if (d === null) return;
+    var dest = ({ '1': 'Todos', '2': 'Vigia', '3': 'Equipe', '4': 'Supervisão' })[String(d).trim()];
+    if (!dest) return alert('Opção inválida.');
+    var t = prompt('Texto do aviso:'); if (!t) return;
+    db.msg.unshift({ id: Date.now(), d: dest, t: t, h: new Date().toLocaleString('pt-BR'), de: eu(), lidos: [], exigeLeitura: true });
+    try { addAtividade('Aviso (' + dest + ') enviado'); registrarAuditoria('aviso', dest + ' · ' + t.slice(0, 80)); } catch (e) {}
+    try { await salvar(); } catch (e) {}
+    toast('Aviso enviado'); supProAvisos();
+  };
+  window.supProLembrete = async function (id) {
+    if (!ok()) return;
+    var m = (db.msg || []).find(function (x) { return String(x.id) === String(id); });
+    if (!m) return;
+    db.msg.unshift({ id: Date.now(), d: m.d || 'Todos', t: '🔔 Lembrete: ' + String(m.t || '').slice(0, 140), h: new Date().toLocaleString('pt-BR'), de: eu(), lidos: [], exigeLeitura: true });
+    try { await salvar(); } catch (e) {}
+    toast('Lembrete enviado'); supProAvisos();
+  };
+
+  /* ---------- 3) Relatório em PDF (imprimir -> salvar como PDF) ---------- */
+  window.supProPDF = function () {
+    if (!ok()) return toast('Acesso só para Supervisão / Admin');
+    var d0 = new Date(), padrao = d0.getFullYear() + '-' + String(d0.getMonth() + 1).padStart(2, '0');
+    var mes = prompt('Mês do relatório (AAAA-MM):', padrao); if (!mes) return;
+    mes = String(mes).trim();
+    if (!/^\d{4}-\d{2}$/.test(mes)) return alert('Use o formato AAAA-MM, ex.: ' + padrao);
+    var pl = (db.plantaoes || []).filter(function (x) { return String(x.data || '').indexOf(mes) === 0; });
+    var oc = (db.oco || []).filter(function (o) { return ptData(o.d).indexOf(mes) === 0; });
+    var em = (db.msg || []).filter(function (m) { return m && m.emergencia && ptData(m.h).indexOf(mes) === 0; });
+    var total = pl.reduce(function (s, x) { return s + (Number(x.valor) || 0); }, 0);
+    var apr = { aprovado: 0, recusado: 0, pendente: 0 };
+    pl.forEach(function (x) { apr[x.aprov ? x.aprov.status : 'pendente']++; });
+    var por = {};
+    pl.forEach(function (x) { var k = x.por || x.userLogin || '—'; if (!por[k]) por[k] = { q: 0, v: 0, h: 0 }; por[k].q++; por[k].v += Number(x.valor) || 0; por[k].h += parseFloat(String(x.horas || '0').replace(',', '.')) || 0; });
+    var tipos = {};
+    oc.forEach(function (o) { var k = (o.tipo || 'Rotina') + ' / ' + ROT[stDe(o)]; tipos[k] = (tipos[k] || 0) + 1; });
+    function tr(a) { return '<tr>' + a.map(function (c) { return '<td>' + E(c) + '</td>'; }).join('') + '</tr>'; }
+    var css = 'body{font-family:Arial,sans-serif;padding:18px;color:#111}h1{font-size:19px;margin:0}h2{font-size:14px;margin:18px 0 6px;border-bottom:2px solid #222;padding-bottom:3px}table{border-collapse:collapse;width:100%;margin-bottom:6px}td,th{border:1px solid #bbb;padding:5px;font-size:11px;text-align:left}th{background:#eee}.k{display:inline-block;border:1px solid #bbb;border-radius:6px;padding:6px 10px;margin:3px 6px 3px 0;font-size:12px}@media print{h2{page-break-after:avoid}tr{page-break-inside:avoid}}';
+    var h = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>VALIS - Relatório ' + mes + '</title><style>' + css + '</style></head><body>' +
+      '<h1>VALIS VIGIA — Relatório de supervisão ' + mes + '</h1><div style="font-size:11px;color:#555">Gerado em ' + new Date().toLocaleString('pt-BR') + ' por ' + E(eu()) + '</div>' +
+      '<div style="margin-top:10px"><span class="k"><b>' + pl.length + '</b> plantões</span><span class="k"><b>' + brl(total) + '</b> total</span><span class="k"><b>' + apr.aprovado + '</b> aprovados</span><span class="k"><b>' + apr.pendente + '</b> pendentes</span><span class="k"><b>' + apr.recusado + '</b> recusados</span><span class="k"><b>' + oc.length + '</b> ocorrências</span><span class="k"><b>' + em.length + '</b> emergências</span></div>' +
+      '<h2>Plantões por pessoa</h2><table><thead><tr><th>Nome</th><th>Qtd</th><th>Horas</th><th>Total</th></tr></thead><tbody>' +
+      (Object.keys(por).sort().map(function (k) { return tr([k, por[k].q, por[k].h.toFixed(1), brl(por[k].v)]); }).join('') || tr(['Sem plantões', '', '', ''])) + '</tbody></table>' +
+      '<h2>Plantões lançados</h2><table><thead><tr><th>Data</th><th>Nome</th><th>Posto</th><th>Tipo</th><th>Horas</th><th>Valor</th><th>Situação</th></tr></thead><tbody>' +
+      (pl.map(function (x) { return tr([x.data, x.por || x.userLogin, x.posto, x.tipo, x.horas, brl(x.valor), x.aprov ? (x.aprov.status + (x.aprov.motivo ? ' — ' + x.aprov.motivo : '')) : 'pendente']); }).join('') || tr(['Sem plantões', '', '', '', '', '', ''])) + '</tbody></table>' +
+      '<h2>Ocorrências por tipo e situação</h2><table><thead><tr><th>Tipo / situação</th><th>Qtd</th></tr></thead><tbody>' +
+      (Object.keys(tipos).map(function (k) { return tr([k, tipos[k]]); }).join('') || tr(['Sem ocorrências', ''])) + '</tbody></table>' +
+      '<h2>Ocorrências do mês</h2><table><thead><tr><th>Data</th><th>Posto</th><th>Tipo</th><th>Descrição</th><th>Por</th><th>Situação</th></tr></thead><tbody>' +
+      (oc.map(function (o) { return tr([o.d, o.p, o.tipo, o.t, o.por, ROT[stDe(o)] + (o.resp ? ' · ' + o.resp : '')]); }).join('') || tr(['Sem ocorrências', '', '', '', '', ''])) + '</tbody></table>' +
+      '<h2>Emergências</h2><table><thead><tr><th>Data</th><th>Alerta</th><th>Situação</th><th>Assumida por</th></tr></thead><tbody>' +
+      (em.map(function (m) { return tr([m.h, m.t, m.status || 'aberta', m.assumidoPor || '—']); }).join('') || tr(['Sem emergências', '', '', ''])) + '</tbody></table>' +
+      '<script>window.onload=function(){setTimeout(function(){window.print()},400)}<\/script></body></html>';
+    var w = window.open('', '_blank');
+    if (!w) return alert('Permita pop-ups para gerar o PDF.');
+    w.document.open(); w.document.write(h); w.document.close();
+    try { registrarAuditoria('Relatório PDF', mes); } catch (e) {}
+    toast('Na janela de impressão, escolha "Salvar como PDF"');
+  };
+
+  /* ---------- Confirmação de leitura: grava na nuvem ao abrir Mensagens ---------- */
+  var tLeitura = null;
+  function somaLidos() { var n = 0; (db.msg || []).forEach(function (m) { n += (m && m.lidos) ? m.lidos.length : 0; }); return n; }
+  try {
+    var _tab2 = window.tab;
+    if (typeof _tab2 === 'function') {
+      window.tab = function (n) {
+        var antes = (n === 'mensagens') ? somaLidos() : 0;
+        var r = _tab2.apply(this, arguments);
+        if (n === 'mensagens' && somaLidos() > antes) {
+          clearTimeout(tLeitura);
+          tLeitura = setTimeout(function () { try { salvar(); } catch (e) {} }, 3000);
+        }
+        return r;
+      };
+    }
+  } catch (e) {}
+})();
+</script>
+
+<script>
+/* ===== VALIS — Supervisão Pro 3 (v0.2.28) =====
+   Rondas registradas na nuvem, painel de trocas e ranking por vigilante. Só acréscimos. */
+(function () {
+  function E(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+  function ok() { try { return typeof podeMenuSup === 'function' && podeMenuSup(); } catch (e) { return false; } }
+  function eu() { return (typeof usuarioAtual !== 'undefined' && usuarioAtual) ? (usuarioAtual.nome || usuarioAtual.user || '—') : '—'; }
+  function norm(s) { return String(s || '').trim().toLowerCase(); }
+  function ts(v) { if (v == null || v === '') return NaN; var n = Number(v); return isNaN(n) ? Date.parse(v) : n; }
+  function box() { return supAbrirResultado(); }
+  function tol() { var v = db.labsConfig && Number(db.labsConfig.supTolMin); return v > 0 ? v : 15; }
+  function isoDia(t) { var d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function janela(e) {
+    var m = /(\d{1,2}):(\d{2})\D+(\d{1,2}):(\d{2})/.exec(String(e.h || ''));
+    var dp = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(e.d || ''));
+    if (!m || !dp) return null;
+    var ini = new Date(+dp[1], +dp[2] - 1, +dp[3], +m[1], +m[2]).getTime();
+    var fim = new Date(+dp[1], +dp[2] - 1, +dp[3], +m[3], +m[4]).getTime();
+    if (fim <= ini) fim += 86400000;
+    return { ini: ini, fim: fim };
+  }
+
+  /* ---------- A) Rondas: além do aparelho, grava na nuvem ---------- */
+  var tRonda = null;
+  try {
+    var _add = window.adicionarPontoRonda;
+    if (typeof _add === 'function') {
+      window.adicionarPontoRonda = function () {
+        var posto = '', antes = 0;
+        try { posto = rondaPostoAtual(); antes = posto ? _getRondaState(posto).pontos.length : 0; } catch (e) {}
+        var r = _add.apply(this, arguments);
+        try {
+          if (posto && _getRondaState(posto).pontos.length > antes) {
+            if (!db.rondaPontos) db.rondaPontos = [];
+            db.rondaPontos.unshift({ id: Date.now(), posto: posto, por: eu(), userLogin: usuarioAtual ? usuarioAtual.user : '', em: new Date().toISOString(), h: _valisAgoraStr() });
+            if (db.rondaPontos.length > 800) db.rondaPontos.length = 800;
+            clearTimeout(tRonda);
+            tRonda = setTimeout(function () { try { salvar(); } catch (e) {} }, 5000);
+          }
+        } catch (e) {}
+        return r;
+      };
+    }
+  } catch (e) {}
+
+  /* ---------- B) Trocas ---------- */
+  window.supProTrocas = function () {
+    if (!ok()) return toast('Acesso só para Supervisão / Admin');
+    var b = box(); if (!b) return;
+    var ped = (db.pedidosTrocaPlantao || []).filter(Boolean);
+    var pend = ped.filter(function (p) { return p.status === 'pendente'; });
+    var resp = ped.filter(function (p) { return p.status !== 'pendente'; }).slice(0, 10);
+    function nomeDe(login) { var u = (db.users || []).find(function (x) { return norm(x.user) === norm(login); }); return u ? u.nome : login; }
+    function card(p, acoes) {
+      return '<div class="item"' + (p.status === 'pendente' ? ' style="border-color:#facc15"' : '') + '><b>' + E(nomeDe(p.de)) + ' → ' + E(nomeDe(p.para)) + '</b>' +
+        '<div class="meta">' + E(p.motivo || '') + '</div><div class="meta">' + (p.em ? new Date(p.em).toLocaleString('pt-BR') : '') + ' · <b>' + E(p.status) + '</b>' +
+        (p.respondidoPor ? ' · por @' + E(p.respondidoPor) : '') + '</div>' + (acoes || '') + '</div>';
+    }
+    var trocas = (db.trocasPostoPlantao || []).slice(0, 12);
+    b.innerHTML = '<div class="item"><b>🔁 Trocas de plantão</b><div class="meta">' + pend.length + ' pedido(s) aguardando decisão</div></div>' +
+      (pend.map(function (p) {
+        return card(p, '<button class="btn green sm" onclick="supProTrocaResp(\'' + p.id + '\',\'aceito\')">Aprovar</button> <button class="btn red sm" onclick="supProTrocaResp(\'' + p.id + '\',\'recusado\')">Recusar</button>');
+      }).join('') || '<div class="empty">Nenhum pedido pendente.</div>') +
+      (resp.length ? '<div class="card-label" style="margin-top:10px">Últimos decididos</div>' + resp.map(function (p) { return card(p, ''); }).join('') : '') +
+      '<div class="card-label" style="margin-top:10px">Trocas de posto durante o plantão</div>' +
+      (trocas.map(function (x) {
+        return '<div class="item"><b>' + E(x.por || '—') + '</b><div class="meta">' + E(x.de || '—') + ' → ' + E(x.para || '—') + ' · ' + (x.em ? new Date(x.em).toLocaleString('pt-BR') : '') + '</div></div>';
+      }).join('') || '<div class="empty">Nenhuma troca de posto registrada.</div>');
+  };
+  window.supProTrocaResp = async function (id, st) {
+    if (!ok()) return;
+    try { await responderPedidoTrocaPlantao(id, st); } catch (e) {}
+    window.supProTrocas();
+  };
+
+  /* ---------- C) Ranking por vigilante ---------- */
+  var ultimoRanking = null;
+  function calcular(mes) {
+    var agora = Date.now(), T = tol() * 60000;
+    var usuarios = (db.users || []).filter(function (u) { return u && u.ativo !== false && u.pendente !== true && ['vigilante', 'equipe'].indexOf(String(u.funcao || '').toLowerCase()) >= 0; });
+    var vivas = (db.sessoesPlantao || []).filter(Boolean);
+    return usuarios.map(function (u) {
+      var r = { nome: u.nome || u.user, user: u.user, esc: 0, cump: 0, atrasos: 0, minAtraso: 0, faltas: 0, pontos: 0, diasRonda: 0, plant: 0, horas: 0 };
+      (db.esc || []).forEach(function (e) {
+        if (!e || e.s !== 'Plantão' || String(e.d || '').indexOf(mes) !== 0) return;
+        if (norm(e.n) !== norm(u.nome) && norm(e.n) !== norm(u.user)) return;
+        var j = janela(e); if (!j || j.ini > agora) return;
+        var tempos = [];
+        (db.presenca || []).forEach(function (x) { var t = ts(x.em); if (x.tipo === 'check-in' && norm(x.por) === norm(u.nome) && t >= j.ini - 5400000 && t <= j.fim) tempos.push(t); });
+        vivas.forEach(function (s) { var t = ts(s.checkIn); if ((norm(s.nome) === norm(u.nome) || norm(s.userLogin) === norm(u.user)) && t >= j.ini - 5400000 && t <= j.fim) tempos.push(t); });
+        (db.plantaoes || []).forEach(function (p) {
+          if ((norm(p.por) === norm(u.nome) || norm(p.userLogin) === norm(u.user)) && String(p.data || '').slice(0, 10) === String(e.d).slice(0, 10)) {
+            var m = /^(\d{1,2}):(\d{2})/.exec(String(p.inicio || ''));
+            tempos.push(m ? new Date(j.ini).setHours(+m[1], +m[2], 0, 0) : j.ini);
+          }
+        });
+        if (!tempos.length) { if (j.fim < agora) r.faltas++; else return; r.esc++; return; }
+        r.esc++; r.cump++;
+        var primeiro = Math.min.apply(null, tempos);
+        if (primeiro > j.ini + T) { r.atrasos++; r.minAtraso += Math.round((primeiro - j.ini) / 60000); }
+      });
+      var dias = {};
+      (db.rondaPontos || []).forEach(function (x) {
+        if (String(x.em || '').slice(0, 7) !== mes) return;
+        if (norm(x.userLogin) !== norm(u.user) && norm(x.por) !== norm(u.nome)) return;
+        r.pontos++; dias[String(x.em).slice(0, 10)] = 1;
+      });
+      r.diasRonda = Object.keys(dias).length;
+      (db.plantaoes || []).forEach(function (p) {
+        if (String(p.data || '').indexOf(mes) === 0 && (norm(p.por) === norm(u.nome) || norm(p.userLogin) === norm(u.user))) { r.plant++; r.horas += parseFloat(String(p.horas || '0').replace(',', '.')) || 0; }
+      });
+      r.score = r.esc ? Math.max(0, Math.round(100 * (r.cump - r.atrasos) / r.esc)) : null;
+      return r;
+    }).filter(function (r) { return r.esc || r.plant || r.pontos; })
+      .sort(function (a, b) {
+        var sa = a.score == null ? -1 : a.score, sb = b.score == null ? -1 : b.score;
+        return (sb - sa) || (a.faltas - b.faltas) || (b.pontos - a.pontos);
+      });
+  }
+  window.supProRanking = function () {
+    if (!ok()) return toast('Acesso só para Supervisão / Admin');
+    var d0 = new Date(), padrao = d0.getFullYear() + '-' + String(d0.getMonth() + 1).padStart(2, '0');
+    var mes = prompt('Mês do ranking (AAAA-MM):', padrao); if (!mes) return;
+    mes = String(mes).trim();
+    if (!/^\d{4}-\d{2}$/.test(mes)) return alert('Use o formato AAAA-MM, ex.: ' + padrao);
+    var b = box(); if (!b) return;
+    var rows = calcular(mes); ultimoRanking = { mes: mes, rows: rows };
+    var med = ['🥇', '🥈', '🥉'];
+    b.innerHTML = '<div class="item"><b>🏆 Ranking ' + mes + '</b><div class="meta">Pontualidade = (plantões cumpridos − atrasos) ÷ escalados. Atraso: mais de ' + tol() + ' min após o início da escala.</div>' +
+      '<button class="btn dark sm" style="margin-top:6px" onclick="supProRankingPDF()">📄 PDF</button></div>' +
+      (rows.map(function (r, i) {
+        var cor = r.faltas ? '#f87171' : (r.atrasos ? '#facc15' : '#4ade80');
+        return '<div class="item" style="border-color:' + cor + '"><b>' + (med[i] || (i + 1) + 'º') + ' ' + E(r.nome) + '</b> <span class="meta">' + (r.score == null ? 'sem escala no mês' : r.score + '% pontual') + '</span>' +
+          '<div class="meta">Escalados ' + r.esc + ' · cumpridos ' + r.cump + ' · <b style="color:' + (r.faltas ? '#f87171' : 'inherit') + '">faltas ' + r.faltas + '</b> · atrasos ' + r.atrasos + (r.atrasos ? ' (' + r.minAtraso + ' min no total)' : '') + '</div>' +
+          '<div class="meta">Rondas: ' + r.pontos + ' ponto(s) em ' + r.diasRonda + ' dia(s) · Plantões lançados: ' + r.plant + ' (' + r.horas.toFixed(1) + ' h)</div></div>';
+      }).join('') || '<div class="empty">Sem dados no período (confira se há escalas "Plantão" e check-ins).</div>') +
+      '<div class="meta" style="margin-top:8px;font-size:10px">Faltas = escala já encerrada sem check-in nem plantão lançado. Rondas só são contadas a partir desta versão.</div>';
+  };
+  window.supProRankingPDF = function () {
+    if (!ok() || !ultimoRanking) return;
+    var rk = ultimoRanking;
+    var css = 'body{font-family:Arial,sans-serif;padding:18px}h1{font-size:19px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:5px;font-size:11px;text-align:left}th{background:#eee}';
+    var h = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>VALIS - Ranking ' + rk.mes + '</title><style>' + css + '</style></head><body><h1>VALIS VIGIA — Ranking de vigilantes ' + rk.mes + '</h1>' +
+      '<div style="font-size:11px;color:#555;margin-bottom:8px">Gerado em ' + new Date().toLocaleString('pt-BR') + ' por ' + E(eu()) + ' · tolerância de atraso ' + tol() + ' min</div>' +
+      '<table><thead><tr><th>#</th><th>Nome</th><th>Pontualidade</th><th>Escalados</th><th>Cumpridos</th><th>Faltas</th><th>Atrasos</th><th>Pontos de ronda</th><th>Plantões</th><th>Horas</th></tr></thead><tbody>' +
+      rk.rows.map(function (r, i) { return '<tr><td>' + (i + 1) + '</td><td>' + E(r.nome) + '</td><td>' + (r.score == null ? '—' : r.score + '%') + '</td><td>' + r.esc + '</td><td>' + r.cump + '</td><td>' + r.faltas + '</td><td>' + r.atrasos + '</td><td>' + r.pontos + '</td><td>' + r.plant + '</td><td>' + r.horas.toFixed(1) + '</td></tr>'; }).join('') +
+      '</tbody></table><script>window.onload=function(){setTimeout(function(){window.print()},400)}<\/script></body></html>';
+    var w = window.open('', '_blank');
+    if (!w) return alert('Permita pop-ups para gerar o PDF.');
+    w.document.open(); w.document.write(h); w.document.close();
+    toast('Na janela de impressão, escolha "Salvar como PDF"');
+  };
+})();
+</script>
+
+<script>
+/* ===== VALIS — Supervisão Pro 4 (v0.2.29) =====
+   Cobrança de ronda por posto, parâmetros configuráveis, chips extras na faixa de alertas
+   e atualização do token de login (preparação para permissões por cargo). Só acréscimos. */
+(function () {
+  function E(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+  function ok() { try { return typeof podeMenuSup === 'function' && podeMenuSup(); } catch (e) { return false; } }
+  function eu() { return (typeof usuarioAtual !== 'undefined' && usuarioAtual) ? (usuarioAtual.nome || usuarioAtual.user || '—') : '—'; }
+  function norm(s) { return String(s || '').trim().toLowerCase(); }
+  function ts(v) { if (v == null || v === '') return NaN; var n = Number(v); return isNaN(n) ? Date.parse(v) : n; }
+  function hhmm(t) { if (isNaN(t)) return '—'; var d = new Date(t); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
+  function dur(ms) { if (isNaN(ms) || ms < 0) return '—'; var m = Math.floor(ms / 60000), h = Math.floor(m / 60); return h > 0 ? h + 'h' + String(m % 60).padStart(2, '0') : m + ' min'; }
+  function box() { return supAbrirResultado(); }
+  function cfg() {
+    var c = db.labsConfig || {};
+    return { tol: Number(c.supTolMin) > 0 ? Number(c.supTolMin) : 15, meta: Number(c.rondaMeta) > 0 ? Number(c.rondaMeta) : 4, intervalo: Number(c.rondaIntervaloMin) > 0 ? Number(c.rondaIntervaloMin) : 120 };
+  }
+  function hoje() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+
+  /* ---------- 1) Cobrança de ronda por posto ---------- */
+  function analisarRondas() {
+    var c = cfg(), agora = Date.now(), dia = hoje();
+    var vivas = (db.sessoesPlantao || []).filter(function (s) { return s && (s.status === 'ativo' || s.status === 'almoco'); });
+    return (db.postos || []).map(function (p) {
+      var serv = vivas.filter(function (s) { return norm(s.postoNome) === norm(p.n) || (s.postoId && String(s.postoId) === String(p.id)); });
+      var pts = (db.rondaPontos || []).filter(function (x) { return norm(x.posto) === norm(p.n) && isoLocal(x.em) === dia; })
+        .sort(function (a, b) { return ts(a.em) - ts(b.em); });
+      var ultimo = pts.length ? ts(pts[pts.length - 1].em) : NaN;
+      var desde = serv.reduce(function (m, s) { var t = ts(s.checkIn); return isNaN(t) ? m : Math.min(m, t); }, Infinity);
+      var ref = Math.max(isNaN(ultimo) ? 0 : ultimo, isFinite(desde) ? desde : 0);
+      var atraso = serv.length ? agora - ref : 0;
+      return { posto: p, serv: serv, pts: pts, ultimo: ultimo, atrasada: serv.length > 0 && atraso > c.intervalo * 60000, atraso: atraso, c: c };
+    });
+  }
+  function isoLocal(v) { var t = ts(v); if (isNaN(t)) return ''; var d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  window.supProRondas = function () {
+    if (!ok()) return toast('Acesso só para Supervisão / Admin');
+    var b = box(); if (!b) return;
+    var rows = analisarRondas(), c = cfg();
+    var ativos = rows.filter(function (r) { return r.serv.length; }), parados = rows.filter(function (r) { return !r.serv.length; });
+    b.innerHTML = '<div class="item"><b>🚶 Cobrança de ronda — hoje</b><div class="meta">Meta ' + c.meta + ' ponto(s) por posto/dia · intervalo máximo ' + c.intervalo + ' min com vigilante em serviço</div>' +
+      '<button class="btn dark sm" style="margin-top:6px" onclick="supProParametros()">⚙ Ajustar parâmetros</button></div>' +
+      (ativos.map(function (r) {
+        var cor = r.atrasada ? '#f87171' : '#4ade80';
+        return '<div class="item" style="border-color:' + cor + '"><b>📍 ' + E(r.posto.n) + '</b> <span class="meta">' + (r.atrasada ? '🔴 ronda atrasada há ' + dur(r.atraso) : '🟢 em dia') + '</span>' +
+          '<div class="meta">Em serviço: ' + r.serv.map(function (s) { return E(s.nome || s.userLogin); }).join(', ') + '</div>' +
+          '<div class="meta">Pontos hoje: <b>' + r.pts.length + '/' + c.meta + '</b>' + (r.pts.length ? ' · último às ' + hhmm(r.ultimo) + ' (' + E(r.pts[r.pts.length - 1].por) + ')' : ' · nenhum ainda') + '</div>' +
+          (r.pts.length ? '<div class="meta" style="font-size:10px">' + r.pts.map(function (x) { return hhmm(ts(x.em)); }).join(' · ') + '</div>' : '') + '</div>';
+      }).join('') || '<div class="empty">Nenhum vigilante em serviço agora.</div>') +
+      (parados.length ? '<div class="card-label" style="margin-top:10px">Sem vigilante em serviço</div>' + parados.map(function (r) {
+        return '<div class="item"><b>' + E(r.posto.n) + '</b><div class="meta">Pontos hoje: ' + r.pts.length + '/' + c.meta + '</div></div>';
+      }).join('') : '') +
+      '<div class="meta" style="font-size:10px;margin-top:8px">Os pontos vêm do cartão "Ronda do posto". Antes da v0.2.28 as rondas ficavam só no celular do vigilante.</div>';
+    monitor();
+  };
+
+  /* ---------- 2) Parâmetros ---------- */
+  window.supProParametros = async function () {
+    if (!ok()) return toast('Acesso só para Supervisão / Admin');
+    var c = cfg();
+    function pedir(txt, atual, min, max) {
+      var v = prompt(txt, String(atual)); if (v === null) return null;
+      var n = parseInt(String(v).replace(/\D/g, ''), 10);
+      if (isNaN(n) || n < min || n > max) { alert('Valor inválido (use de ' + min + ' a ' + max + ').'); return null; }
+      return n;
+    }
+    var tol = pedir('Tolerância de atraso no check-in (minutos):', c.tol, 1, 120); if (tol == null) return;
+    var meta = pedir('Meta de pontos de ronda por posto/dia:', c.meta, 1, 50); if (meta == null) return;
+    var iv = pedir('Intervalo máximo entre rondas com vigilante em serviço (minutos):', c.intervalo, 15, 720); if (iv == null) return;
+    if (!db.labsConfig) db.labsConfig = {};
+    db.labsConfig.supTolMin = tol; db.labsConfig.rondaMeta = meta; db.labsConfig.rondaIntervaloMin = iv;
+    db.labsConfig.supCfgEm = new Date().toISOString();
+    try { registrarAuditoria('Parâmetros da supervisão', 'tolerância ' + tol + ' min · meta ' + meta + ' · intervalo ' + iv + ' min'); } catch (e) {}
+    try { await salvar(); } catch (e) {}
+    toast('Parâmetros salvos');
+    var b = box(); if (b) b.innerHTML = '<div class="item"><b>⚙ Parâmetros salvos</b><div class="meta">Tolerância de atraso: ' + tol + ' min · Meta de ronda: ' + meta + ' ponto(s)/dia · Intervalo máximo: ' + iv + ' min</div></div>';
+    monitor();
+  };
+
+  /* ---------- 3) Chips extras + aviso de ronda atrasada ---------- */
+  function monitor() {
+    try {
+      if (typeof usuarioAtual === 'undefined' || !usuarioAtual || !ok()) return;
+      var atras = analisarRondas().filter(function (r) { return r.atrasada; });
+      var trocas = (db.pedidosTrocaPlantao || []).filter(function (p) { return p && p.status === 'pendente'; }).length;
+      var el = document.getElementById('sup-pro-strip');
+      if (el) {
+        var ant = document.getElementById('sup-chip-extra'); if (ant) ant.remove();
+        var s = document.createElement('span'); s.id = 'sup-chip-extra';
+        s.innerHTML = '<button type="button" class="btn dark sm" style="margin:2px' + (atras.length ? ';border-color:#f87171' : '') + '" onclick="supProRondas()">🚶 Ronda atrasada <b>' + atras.length + '</b></button>' +
+          '<button type="button" class="btn dark sm" style="margin:2px" onclick="supProTrocas()">🔁 Trocas <b>' + trocas + '</b></button>';
+        el.appendChild(s);
+      }
+      var slot = Math.floor(Date.now() / (cfg().intervalo * 60000));
+      atras.forEach(function (r) {
+        var k = 'valis_suppro_r_' + r.posto.id + '_' + slot;
+        try { if (localStorage.getItem(k)) return; localStorage.setItem(k, '1'); if (typeof notificarApp === 'function') notificarApp('VALIS · Ronda atrasada', r.posto.n + ' · há ' + dur(r.atraso)); } catch (e) {}
+      });
+    } catch (e) {}
+  }
+  try {
+    var el0 = document.getElementById('sup-pro-strip');
+    if (el0 && window.MutationObserver) {
+      new MutationObserver(function () { if (!document.getElementById('sup-chip-extra')) monitor(); }).observe(el0, { childList: true });
+    }
+  } catch (e) {}
+  setInterval(monitor, 65000);
+  setTimeout(monitor, 8000);
+
+  /* ---------- 4) Token de login atualizado (permissões por cargo, quando ativadas) ---------- */
+  try {
+    var _auth = window.authLoginValis;
+    if (typeof _auth === 'function') {
+      window.authLoginValis = async function () {
+        var r = await _auth.apply(this, arguments);
+        try { if (typeof firebase !== 'undefined' && firebase.auth && firebase.auth().currentUser) await firebase.auth().currentUser.getIdToken(true); } catch (e) {}
+        return r;
+      };
+    }
+  } catch (e) {}
+})();
+</script>
+
+<script>
+/* ===== VALIS — Segurança de senhas (v0.2.30) =====
+   Auditoria de senhas fracas/padrão (só Admin/Dev). Não mostra senhas. */
+(function () {
+  function E(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+  function top() { try { var f = String((usuarioAtual && usuarioAtual.funcao) || '').toLowerCase(); return f === 'admin' || f === 'dev'; } catch (e) { return false; } }
+  var rodando = false;
+  window.supProAuditoriaSenhas = async function () {
+    if (!top()) return toast('Disponível só para Admin / Dev');
+    if (rodando) return;
+    var b = supAbrirResultado(); if (!b) return;
+    var users = (db.users || []).filter(function (u) { return u && u.ativo !== false && u.pendente !== true; });
+    var novos = 0, antigos = 0, semHash = 0, fracas = [];
+    rodando = true;
+    try {
+      for (var i = 0; i < users.length; i++) {
+        var u = users[i], login = String(u.user || '').toLowerCase();
+        b.innerHTML = '<div class="item"><b>🔒 Auditoria de senhas</b><div class="meta">Verificando ' + (i + 1) + '/' + users.length + '…</div></div>';
+        await new Promise(function (r) { setTimeout(r, 20); });
+        if (!(u.passHash && u.passSalt)) { semHash++; continue; }
+        if (String(u.passSalt).indexOf('p1$') === 0) novos++; else antigos++;
+        var cand = [
+          ['senha padrão do sistema', ['admin123', 'dev12345']],
+          ['senha igual ao usuário', [login, login + '123']],
+          ['senha comum', ['123456', '12345678', '1234', '123456789', 'senha', 'senha123', 'mudar123']]
+        ];
+        var achou = '';
+        for (var c = 0; c < cand.length && !achou; c++) {
+          for (var k = 0; k < cand[c][1].length && !achou; k++) {
+            if (!cand[c][1][k]) continue;
+            if (await verificarSenha(cand[c][1][k], u.passHash, u.passSalt)) achou = cand[c][0];
+          }
+        }
+        if (achou) fracas.push({ nome: u.nome || login, user: login, funcao: u.funcao, motivo: achou });
+      }
+    } finally { rodando = false; }
+    try { registrarAuditoria('Auditoria de senhas', fracas.length + ' conta(s) com senha fraca'); } catch (e) {}
+    b.innerHTML = '<div class="item"><b>🔒 Auditoria de senhas</b><div class="meta">' + users.length + ' conta(s) ativas verificadas</div>' +
+      '<div class="meta">Hash forte (PBKDF2): <b>' + novos + '</b> · hash antigo: <b>' + antigos + '</b>' + (semHash ? ' · sem hash: ' + semHash : '') + '</div>' +
+      '<div class="meta" style="font-size:10px">O hash antigo é trocado automaticamente no próximo login da pessoa.</div></div>' +
+      (fracas.length ? fracas.map(function (f) {
+        return '<div class="item" style="border-color:#f87171"><b>' + E(f.nome) + '</b> <span class="meta">@' + E(f.user) + ' · ' + E(f.funcao) + '</span><div class="meta">⚠ ' + E(f.motivo) + ' — peça para trocar em Perfil › Alterar senha</div></div>';
+      }).join('') : '<div class="empty">✅ Nenhuma senha fraca encontrada na lista de testes.</div>') +
+      '<div class="meta" style="font-size:10px;margin-top:8px">Testa só senhas padrão e muito comuns; não prova que as demais são fortes.</div>';
+  };
+})();
+</script>
+
+<script>
+/* ===== VALIS — Supervisão Pro 5 (v0.2.31) =====
+   Busca geral, resumo do dia com filtros, críticas por período e painel clicável. Só acréscimos. */
+(function () {
+  function E(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+  function ok() { try { return typeof podeMenuSup === 'function' && podeMenuSup(); } catch (e) { return false; } }
+  function norm(s) { return String(s == null ? '' : s).trim().toLowerCase(); }
+  function ts(v) { if (v == null || v === '') return NaN; var n = Number(v); return isNaN(n) ? Date.parse(v) : n; }
+  function hhmm(t) { if (isNaN(t)) return '—'; var d = new Date(t); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
+  function box() { return supAbrirResultado(); }
+  function brl(v) { return (typeof moneyBR === 'function') ? moneyBR(Number(v) || 0) : 'R$ ' + (Number(v) || 0).toFixed(2); }
+  function ptData(d) { var m = /(\d{2})\/(\d{2})\/(\d{4})/.exec(String(d || '')); return m ? m[3] + '-' + m[2] + '-' + m[1] : String(d || '').slice(0, 10); }
+  function hojeISO() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function stOco(o) { return o.status || ((o.tipo === 'Rotina') ? 'resolvida' : 'aberta'); }
+  function achou(termo, campos) { var t = norm(termo); return campos.some(function (c) { return norm(c).indexOf(t) >= 0; }); }
+
+  /* ---------- Busca geral ---------- */
+  window.supProBusca = function () {
+    if (!ok()) return toast('Acesso só para Supervisão / Admin');
+    var q = prompt('Buscar por nome, usuário, posto, ocorrência, aviso ou atividade:', '');
+    if (q === null || !String(q).trim()) return;
+    var b = box(); if (!b) return;
+    function grupo(titulo, itens, fmt) {
+      if (!itens.length) return '';
+      return '<div class="card-label" style="margin-top:10px">' + titulo + ' (' + itens.length + ')</div>' + itens.slice(0, 8).map(fmt).join('') +
+        (itens.length > 8 ? '<div class="meta">+ ' + (itens.length - 8) + ' resultado(s) — refine a busca</div>' : '');
+    }
+    var u = (db.users || []).filter(function (x) { return x && achou(q, [x.nome, x.user, x.funcao]); });
+    var p = (db.postos || []).filter(function (x) { return x && achou(q, [x.n, x.d]); });
+    var o = (db.oco || []).filter(function (x) { return x && achou(q, [x.t, x.p, x.por, x.tipo]); });
+    var m = (db.msg || []).filter(function (x) { return x && achou(q, [x.t, x.de, x.d]); });
+    var pl = (db.plantaoes || []).filter(function (x) { return x && achou(q, [x.por, x.posto, x.obs, x.data]); });
+    var es = (db.esc || []).filter(function (x) { return x && achou(q, [x.n, x.p, x.d]); });
+    var at = (db.atividades || []).filter(function (x) { return x && achou(q, [x.t]); });
+    var html =
+      grupo('👥 Equipe', u, function (x) { return '<div class="item"><b>' + E(x.nome) + '</b> <span class="meta">@' + E(x.user) + ' · ' + E(x.funcao) + (x.ativo === false ? ' · inativo' : '') + '</span></div>'; }) +
+      grupo('📍 Postos', p, function (x) { return '<div class="item"><b>' + E(x.n) + '</b><div class="meta">' + E(x.d || '—') + '</div></div>'; }) +
+      grupo('🛠 Ocorrências', o, function (x) { return '<div class="item"><b>' + E(x.p || '—') + '</b> ' + E(x.tipo || '') + (window.supProOcoBadge ? supProOcoBadge(x) : '') + '<div class="meta">' + E(x.t) + '</div><div class="meta">' + E(x.d) + '</div></div>'; }) +
+      grupo('📢 Avisos', m, function (x) { return '<div class="item"><div class="meta">' + E(x.h) + ' · ' + E(x.de) + ' → ' + E(x.d) + '</div><b style="font-size:13px">' + E(String(x.t || '').slice(0, 140)) + '</b></div>'; }) +
+      grupo('🗓 Escalas', es, function (x) { return '<div class="item"><b>' + E(x.n) + '</b><div class="meta">' + E(x.d) + ' · ' + E(x.h) + ' · ' + E(x.p) + ' · ' + E(x.s) + '</div></div>'; }) +
+      grupo('💼 Plantões lançados', pl, function (x) { return '<div class="item"><b>' + E(x.por) + '</b><div class="meta">' + E(x.data) + ' · ' + E(x.posto || '') + ' · ' + brl(x.valor) + '</div></div>'; }) +
+      grupo('📰 Atividades', at, function (x) { return '<div class="item"><div class="meta">' + E(x.h) + '</div><b style="font-size:13px">' + E(x.t) + '</b></div>'; });
+    b.innerHTML = '<div class="item"><b>🔎 Busca: “' + E(q) + '”</b></div>' + (html || '<div class="empty">Nada encontrado.</div>');
+  };
+
+  /* ---------- Resumo do dia com filtros ---------- */
+  window.supProResumoDia = function () {
+    if (!ok()) return toast('Acesso só para Supervisão / Admin');
+    var dia = prompt('Data do resumo (AAAA-MM-DD):', hojeISO()); if (!dia) return;
+    dia = String(dia).trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(dia)) return alert('Use o formato AAAA-MM-DD, ex.: ' + hojeISO());
+    var posto = prompt('Filtrar por posto (deixe vazio para todos):', '') || '';
+    var b = box(); if (!b) return;
+    function pOk(n) { return !posto.trim() || norm(n).indexOf(norm(posto)) >= 0; }
+    var es = (db.esc || []).filter(function (e) { return e && String(e.d || '').slice(0, 10) === dia && pOk(e.p); });
+    var pl = (db.plantaoes || []).filter(function (x) { return x && String(x.data || '').slice(0, 10) === dia && pOk(x.posto); });
+    var oc = (db.oco || []).filter(function (o) { return o && ptData(o.d) === dia && pOk(o.p); });
+    var em = (db.msg || []).filter(function (m) { return m && m.emergencia && ptData(m.h) === dia; });
+    var ro = (db.rondaPontos || []).filter(function (x) { return x && String(x.em || '').slice(0, 10) === dia && pOk(x.posto); });
+    var vivas = dia === hojeISO() ? (db.sessoesPlantao || []).filter(function (s) { return s && (s.status === 'ativo' || s.status === 'almoco') && pOk(s.postoNome); }) : [];
+    var total = pl.reduce(function (a, x) { return a + (Number(x.valor) || 0); }, 0);
+    b.innerHTML = '<div class="item"><b>📅 Resumo de ' + E(dia) + '</b>' + (posto.trim() ? '<div class="meta">Posto: ' + E(posto) + '</div>' : '') +
+      '<div class="meta">' + es.length + ' escala(s) · ' + pl.length + ' plantão(ões) lançado(s) (' + brl(total) + ') · ' + oc.length + ' ocorrência(s) · ' + em.length + ' emergência(s) · ' + ro.length + ' ponto(s) de ronda</div></div>' +
+      (vivas.length ? '<div class="card-label" style="margin-top:10px">Em serviço agora</div>' + vivas.map(function (s) { return '<div class="item"><b>' + E(s.nome || s.userLogin) + '</b><div class="meta">📍 ' + E(s.postoNome) + ' · desde ' + hhmm(ts(s.checkIn)) + '</div></div>'; }).join('') : '') +
+      (es.length ? '<div class="card-label" style="margin-top:10px">Escalas</div>' + es.map(function (e) { return '<div class="item"><b>' + E(e.n) + '</b><div class="meta">' + E(e.h) + ' · ' + E(e.p) + ' · ' + E(e.s) + '</div></div>'; }).join('') : '') +
+      (pl.length ? '<div class="card-label" style="margin-top:10px">Plantões lançados</div>' + pl.map(function (x) { return '<div class="item"><b>' + E(x.por) + '</b><div class="meta">' + E(x.posto || '—') + ' · ' + E(x.horas || '') + ' · ' + brl(x.valor) + '</div></div>'; }).join('') : '') +
+      (oc.length ? '<div class="card-label" style="margin-top:10px">Ocorrências</div>' + oc.map(function (o) { return '<div class="item"><b>' + E(o.p || '—') + '</b> ' + E(o.tipo || '') + (window.supProOcoBadge ? supProOcoBadge(o) : '') + '<div class="meta">' + E(o.t) + '</div></div>'; }).join('') : '') +
+      (em.length ? '<div class="card-label" style="margin-top:10px">Emergências</div>' + em.map(function (m) { return '<div class="item" style="border-color:#f87171"><b>' + E(m.t) + '</b><div class="meta">' + E(m.status || 'aberta') + '</div></div>'; }).join('') : '') +
+      (!es.length && !pl.length && !oc.length && !em.length && !vivas.length ? '<div class="empty">Nada registrado neste dia' + (posto.trim() ? ' para este posto' : '') + '.</div>' : '');
+  };
+
+  /* ---------- Críticas por período e posto ---------- */
+  window.supProCriticas = function () {
+    if (!ok()) return toast('Acesso só para Supervisão / Admin');
+    var dias = parseInt(prompt('Últimos quantos dias?', '30'), 10);
+    if (isNaN(dias) || dias < 1 || dias > 365) return;
+    var posto = prompt('Filtrar por posto (vazio = todos):', '') || '';
+    var b = box(); if (!b) return;
+    var limite = Date.now() - dias * 86400000;
+    var l = (db.oco || []).filter(function (o) {
+      if (!o || (o.tipo !== 'Emergência' && o.tipo !== 'Incidente')) return false;
+      var t = Date.parse(ptData(o.d) + 'T12:00:00');
+      return (isNaN(t) || t >= limite) && (!posto.trim() || norm(o.p).indexOf(norm(posto)) >= 0);
+    });
+    var porPosto = {};
+    l.forEach(function (o) { var k = o.p || '—'; porPosto[k] = (porPosto[k] || 0) + 1; });
+    b.innerHTML = '<div class="item"><b>⚠ Ocorrências críticas</b><div class="meta">Últimos ' + dias + ' dia(s)' + (posto.trim() ? ' · posto ' + E(posto) : '') + ' · ' + l.length + ' registro(s)</div>' +
+      (Object.keys(porPosto).length ? '<div class="meta">' + Object.keys(porPosto).sort(function (a, c) { return porPosto[c] - porPosto[a]; }).map(function (k) { return E(k) + ': <b>' + porPosto[k] + '</b>'; }).join(' · ') + '</div>' : '') + '</div>' +
+      (l.slice(0, 40).map(function (o) {
+        return '<div class="item"><b>' + E(o.p || '—') + '</b> ' + E(o.tipo) + (window.supProOcoBadge ? supProOcoBadge(o) : '') + '<div class="meta">' + E(o.t) + '</div><div class="meta">' + E(o.d) + '</div></div>';
+      }).join('') || '<div class="empty">Nenhuma ocorrência crítica no período.</div>');
+  };
+
+  /* ---------- Painel clicável ---------- */
+  window.supProPainel = function () {
+    if (!ok()) return toast('Acesso só para Supervisão / Admin');
+    var b = box(); if (!b) return;
+    var vivas = (db.sessoesPlantao || []).filter(function (s) { return s && (s.status === 'ativo' || s.status === 'almoco'); }).length;
+    var emAb = (db.msg || []).filter(function (m) { return m && m.emergencia && (m.status || 'aberta') === 'aberta'; }).length;
+    var ocAb = (db.oco || []).filter(function (o) { return o && stOco(o) === 'aberta'; }).length;
+    var tr = (db.pedidosTrocaPlantao || []).filter(function (p) { return p && p.status === 'pendente'; }).length;
+    var ap = (db.plantaoes || []).filter(function (x) { return x && !x.aprov; }).length;
+    function card(ico, tit, n, fn, alerta) {
+      return '<button type="button" class="func-btn" style="' + (alerta && n ? 'border-color:#f87171' : '') + '" onclick="' + fn + '()"><span class="ico">' + ico + '</span><div>' + tit + '<small><b>' + n + '</b></small></div></button>';
+    }
+    b.innerHTML = '<div class="item"><b>🧭 Painel da supervisão</b><div class="meta">' + new Date().toLocaleString('pt-BR') + ' · toque para abrir</div></div><div class="func-list">' +
+      card('🛰', 'Vigilantes em serviço', vivas, 'supProLive', false) +
+      card('🚨', 'Emergências abertas', emAb, 'supProEmergencias', true) +
+      card('🛠', 'Ocorrências abertas', ocAb, 'supProOcorrencias', true) +
+      card('🔁', 'Trocas pendentes', tr, 'supProTrocas', false) +
+      card('✅', 'Plantões a aprovar', ap, 'supProAprovacoes', false) +
+      card('🚫', 'Postos descobertos', '→', 'supProDescobertos', false) +
+      card('🚶', 'Cobrança de ronda', '→', 'supProRondas', false) + '</div>';
+  };
+})();
+</script>
+
+<style id="valis-v2-extra">
+/* ===== VALIS v0.3.1 — cores de destaque, central de comando e folha de aparência (sobre a ui-v2) ===== */
+body.ui-v2.acc-indigo { --v2-accent:#818CF8; --v2-accent-ink:#0B1030; --v2-accent-soft:rgba(129,140,248,.16); --v2-accent2:#22D3EE; }
+body.ui-v2.acc-ambar  { --v2-accent:#FBBF24; --v2-accent-ink:#1F1500; --v2-accent-soft:rgba(251,191,36,.15);  --v2-accent2:#FCD34D; }
+body.ui-v2.acc-ciano  { --v2-accent:#22D3EE; --v2-accent-ink:#031A20; --v2-accent-soft:rgba(34,211,238,.15);  --v2-accent2:#818CF8; }
+body.ui-v2.acc-rosa   { --v2-accent:#F472B6; --v2-accent-ink:#2A0616; --v2-accent-soft:rgba(244,114,182,.15); --v2-accent2:#FBBF24; }
+body.ui-v2.tema-claro.acc-indigo { --v2-accent:#4F46E5; --v2-accent-ink:#FFFFFF; --v2-accent-soft:rgba(79,70,229,.11); --v2-accent2:#0891B2; }
+body.ui-v2.tema-claro.acc-ambar  { --v2-accent:#D97706; --v2-accent-ink:#FFFFFF; --v2-accent-soft:rgba(217,119,6,.12); --v2-accent2:#B45309; }
+body.ui-v2.tema-claro.acc-ciano  { --v2-accent:#0891B2; --v2-accent-ink:#FFFFFF; --v2-accent-soft:rgba(8,145,178,.12); --v2-accent2:#4F46E5; }
+body.ui-v2.tema-claro.acc-rosa   { --v2-accent:#DB2777; --v2-accent-ink:#FFFFFF; --v2-accent-soft:rgba(219,39,119,.11); --v2-accent2:#D97706; }
+
+/* Supervisão = central de comando */
+body.ui-v2 #tab-supervisao.active { display: flex; flex-direction: column; }
+body.ui-v2 #card-sup-pro { order: -1; border-color: color-mix(in srgb, var(--v2-accent) 42%, transparent) !important; background: linear-gradient(180deg, var(--v2-accent-soft), var(--v2-surface) 62%) !important; }
+body.ui-v2 #tab-supervisao .func-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+body.ui-v2 #tab-supervisao .func-btn { flex-direction: column; align-items: flex-start; gap: 6px; min-height: 88px; }
+body.ui-v2 #tab-supervisao .func-btn .ico { width: 34px; height: 34px; border-radius: 11px; background: var(--v2-accent-soft); display: inline-flex; align-items: center; justify-content: center; font-size: 17px; }
+body.ui-v2 #tab-supervisao .func-btn small { display: block; font-size: 10.5px; line-height: 1.3; margin-top: 3px; font-weight: 500; }
+body.ui-v2 #sup-pro-strip { display: flex; flex-wrap: wrap; gap: 6px; }
+body.ui-v2 #sup-pro-strip .btn, body.ui-v2 #sup-chip-extra .btn { margin: 0 !important; width: auto; }
+body.ui-v2 #sup-chip-extra { display: contents; }
+
+/* Botão e folha de aparência */
+#btn-ui-aparencia { width: 36px; height: 36px; border-radius: 12px; border: 1px solid var(--v2-line, rgba(148,163,184,.25)); background: var(--v2-surface, rgba(15,23,42,.85)); color: var(--v2-text, #fff); font-size: 16px; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+#ui-sheet-bg { position: fixed; inset: 0; z-index: 500; background: rgba(0,0,0,.52); display: none; align-items: flex-end; justify-content: center; backdrop-filter: blur(4px); }
+#ui-sheet-bg.show { display: flex; }
+#ui-sheet { width: 100%; max-width: 480px; max-height: 88vh; overflow-y: auto; background: var(--v2-surface, #0F1829); color: var(--v2-text, #EEF3FB); border: 1px solid var(--v2-line2, rgba(148,163,184,.22)); border-radius: 24px 24px 0 0; padding: 18px 16px calc(18px + env(safe-area-inset-bottom, 0)); animation: uiUp .22s ease; }
+@keyframes uiUp { from { transform: translateY(28px); opacity: 0; } to { transform: none; opacity: 1; } }
+#ui-sheet h3 { font-size: 17px; margin-bottom: 3px; }
+#ui-sheet .sub { font-size: 12px; color: var(--v2-muted, #8EA0BC); margin-bottom: 14px; }
+#ui-sheet h4 { font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--v2-muted, #8EA0BC); margin: 12px 0 8px; }
+#ui-sheet .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+#ui-sheet .row.cores { grid-template-columns: repeat(5, 1fr); }
+#ui-sheet button.op { text-align: left; padding: 11px 12px; border-radius: 14px; border: 1.5px solid var(--v2-line2, rgba(148,163,184,.22)); background: var(--v2-surface2, #141F35); color: inherit; font-weight: 700; font-size: 13px; }
+#ui-sheet button.op small { display: block; font-weight: 500; font-size: 10.5px; opacity: .72; margin-top: 2px; }
+#ui-sheet button.op.sel { border-color: var(--v2-accent, #22C55E); background: var(--v2-accent-soft, rgba(34,197,94,.14)); }
+#ui-sheet button.cor { height: 44px; border-radius: 14px; border: 2px solid transparent; }
+#ui-sheet button.cor.sel { border-color: var(--v2-text, #fff); }
+/* Faz o bloco antigo (#app) seguir o tema: escuro/claro e cor de destaque */
+body.ui-v2 #app.app { --ui-bg: var(--v2-bg); --ui-surface: var(--v2-surface); --ui-surface2: var(--v2-surface2); --ui-line: var(--v2-line); --ui-text: var(--v2-text); --ui-muted: var(--v2-muted); --ui-accent: var(--v2-accent); --ui-accent2: var(--v2-accent2); --ui-warn: var(--v2-warn); --ui-danger: var(--v2-danger); --ui-ok: var(--v2-ok);
+  background: radial-gradient(70% 38% at 50% -8%, var(--v2-accent-soft), transparent 70%), var(--v2-bg) !important; color: var(--v2-text); }
+body.ui-v2 #app .top { background: var(--v2-glass) !important; border-bottom-color: var(--v2-line) !important; }
+body.ui-v2 #app .nav-wrap { background: linear-gradient(to top, color-mix(in srgb, var(--v2-bg) 96%, transparent), color-mix(in srgb, var(--v2-bg) 68%, transparent) 70%, transparent) !important; }
+body.ui-v2 #more-sheet { background: var(--v2-surface) !important; border-top-color: var(--v2-line) !important; }
+body.ui-v2.tema-claro #app .top .brand, body.ui-v2.tema-claro #app .perfil-chip, body.ui-v2.tema-claro #app .perfil-chip .nome { color: var(--v2-text) !important; }
+/* Tema claro: corrige cartões que o bloco antigo deixava escuros */
+body.ui-v2.tema-claro #app .plantao-vivo-card { background: var(--v2-surface) !important; border-color: var(--v2-line2) !important; }
+body.ui-v2.tema-claro #app .plantao-vivo-select, body.ui-v2.tema-claro #app .pv-posto-btn { background: var(--v2-surface2) !important; color: var(--v2-text) !important; border-color: var(--v2-line2) !important; }
+body.ui-v2.tema-claro #app #pv-posto-btn-label { color: var(--v2-text) !important; }
+body.ui-v2.tema-claro #app .sec-min-btn { background: var(--v2-surface2) !important; color: var(--v2-accent2) !important; border-color: var(--v2-line2) !important; }
+body.ui-v2.tema-claro #app .pv-mapa-wrap { background: var(--v2-surface2) !important; }
+body.ui-v2.tema-claro #app .pv-mapa-head, body.ui-v2.tema-claro #app .pv-mapa-actions, body.ui-v2.tema-claro #app .pv-mapa-summary, body.ui-v2.tema-claro #app .plantao-vivo-geo, body.ui-v2.tema-claro #app .plantao-vivo-badge.idle { color: var(--v2-muted) !important; }
+body.ui-v2.tema-claro #app .rd-cell { background: var(--v2-surface2) !important; }
+body.ui-v2.tema-claro #app .rd-val, body.ui-v2.tema-claro #app .k-val { color: var(--v2-text) !important; }
+body.ui-v2.tema-claro #app .rd-lbl, body.ui-v2.tema-claro #app .k-lbl, body.ui-v2.tema-claro #app .k-sub, body.ui-v2.tema-claro #app .ops-unread.zero { color: var(--v2-muted) !important; }
+body.ui-v2.tema-claro #app .rd-title { color: var(--v2-accent2) !important; }
+body.ui-v2.tema-claro #app .pv-checklist { background: var(--v2-surface2) !important; border-color: var(--v2-line2) !important; }
+body.ui-v2.tema-claro #app .pv-checklist label, body.ui-v2.tema-claro #app .pv-checklist span { color: var(--v2-text) !important; }
+body.ui-v2.tema-claro #app .ex-user-group { background: var(--v2-surface) !important; border-color: var(--v2-line2) !important; }
+body.ui-v2.tema-claro #app .ex-user-group > summary .ex-ug-name, body.ui-v2.tema-claro #app .ex-ug-name { color: var(--v2-text) !important; }
+body.ui-v2.tema-claro #app .pv-mapa-info, body.ui-v2.tema-claro #app .ex-ug-meta { color: var(--v2-muted) !important; }
+body.ui-v2.tema-claro #app .badge.yellow { color: #92400E !important; }
+body.ui-v2.tema-claro #app .badge.purple { color: #6D28D9 !important; }
+body.ui-v2.tema-claro #app .badge.green { color: #166534 !important; }
+body.ui-v2.tema-claro #app .badge.red { color: #B91C1C !important; }
+body.ui-v2.tema-claro #app .perfil-chip { background: var(--v2-surface) !important; border-color: var(--v2-line2) !important; }
+body.ui-v2.tema-claro #app .perfil-chip .cargo { color: var(--v2-muted) !important; }
+body.ui-v2.tema-claro #app .btn.dark { background: var(--v2-surface2) !important; color: var(--v2-text) !important; border: 1px solid var(--v2-line2) !important; }
+#ui-sheet .fechar { width: 100%; margin-top: 16px; padding: 13px; border-radius: 14px; border: 0; background: var(--v2-accent, #22C55E); color: var(--v2-accent-ink, #04210F); font-weight: 800; font-size: 14px; }
+</style>
+
+<script>
+/* ===== VALIS v0.3.1 — folha de aparência (nova/clássica, escuro/claro, cor de destaque) ===== */
+(function () {
+  var CORES = [['verde', '#22C55E', 'Verde'], ['indigo', '#818CF8', 'Índigo'], ['ambar', '#FBBF24', 'Âmbar'], ['ciano', '#22D3EE', 'Ciano'], ['rosa', '#F472B6', 'Rosa']];
+  function ler(k, d) { try { var v = localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } }
+  function gravar(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function aplicar() {
+    var b = document.body; if (!b) return;
+    b.classList.toggle('ui-v2', ler('valis_ui_v2', '1') !== '0');
+    b.classList.toggle('tema-claro', ler('valis_tema_claro', '0') === '1');
+    CORES.forEach(function (c) { b.classList.remove('acc-' + c[0]); });
+    var acc = ler('valis_ui_acc', 'verde'); if (acc !== 'verde') b.classList.add('acc-' + acc);
+  }
+  function montar() {
+    var bg = document.getElementById('ui-sheet-bg');
+    if (!bg) {
+      bg = document.createElement('div'); bg.id = 'ui-sheet-bg';
+      bg.onclick = function (e) { if (e.target === bg) fechar(); };
+      document.body.appendChild(bg);
+    }
+    var nova = ler('valis_ui_v2', '1') !== '0', claro = ler('valis_tema_claro', '0') === '1', acc = ler('valis_ui_acc', 'verde');
+    function op(sel, fn, t, s) { return '<button type="button" class="op' + (sel ? ' sel' : '') + '" onclick="' + fn + '">' + t + '<small>' + s + '</small></button>'; }
+    bg.innerHTML = '<div id="ui-sheet" role="dialog" aria-label="Aparência"><h3>🎨 Aparência</h3><div class="sub">Muda só o visual. Seus dados e funções continuam iguais.</div>' +
+      '<h4>Interface</h4><div class="row">' + op(nova, "valisUI.set('ui','1')", 'Nova', 'VALIS Command') + op(!nova, "valisUI.set('ui','0')", 'Clássica', 'Aparência anterior') + '</div>' +
+      '<h4>Tema</h4><div class="row">' + op(!claro, "valisUI.set('tema','0')", '🌙 Escuro', 'Melhor para plantão noturno') + op(claro, "valisUI.set('tema','1')", '☀️ Claro', 'Melhor sob luz forte') + '</div>' +
+      (nova ? '<h4>Cor de destaque</h4><div class="row cores">' + CORES.map(function (c) { return '<button type="button" class="cor' + (acc === c[0] ? ' sel' : '') + '" style="background:' + c[1] + '" aria-label="' + c[2] + '" onclick="valisUI.set(\'acc\',\'' + c[0] + '\')"></button>'; }).join('') + '</div>' : '') +
+      '<button type="button" class="fechar" onclick="valisUI.fechar()">Pronto</button></div>';
+    return bg;
+  }
+  function abrir() { var bg = montar(); bg.classList.add('show'); }
+  function fechar() { var bg = document.getElementById('ui-sheet-bg'); if (bg) bg.classList.remove('show'); }
+  window.valisUI = {
+    abrir: abrir, fechar: fechar,
+    set: function (k, v) {
+      if (k === 'ui') gravar('valis_ui_v2', v);
+      if (k === 'tema') gravar('valis_tema_claro', v);
+      if (k === 'acc') gravar('valis_ui_acc', v);
+      aplicar(); montar().classList.add('show');
+    }
+  };
+  function botao() {
+    if (document.getElementById('btn-ui-aparencia')) return;
+    var ta = document.querySelector('.top-actions'); if (!ta) return;
+    var b = document.createElement('button');
+    b.type = 'button'; b.id = 'btn-ui-aparencia'; b.title = 'Aparência'; b.setAttribute('aria-label', 'Aparência'); b.textContent = '🎨';
+    b.onclick = abrir;
+    ta.insertBefore(b, ta.firstChild);
+  }
+  aplicar(); botao();
+  document.addEventListener('DOMContentLoaded', function () { aplicar(); botao(); });
+})();
+</script>
 
 </body>
 </html>

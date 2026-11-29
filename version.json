@@ -1,5 +1,5 @@
 {
-  "v": "0.2.25",
+  "v": "0.3.2",
   "forceReload": true,
-  "msg": "Banner instalar PWA (some se ja instalado)"
+  "msg": "Correção da exclusão de mensagens/postos e rótulos do menu DEV"
 }
