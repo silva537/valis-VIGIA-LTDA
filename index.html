@@ -4028,7 +4028,7 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
         <p class="sub">Controle de ponto · vigilância</p>
         <p class="sub" style="color:#94a3b8;margin-top:6px!important">UFV São Miguel</p>
         <p class="login-meta">Desenvolvido por <b>Vitor Silva</b> · <button type="button" class="linkish" onclick="abrirTermos()">Termos e privacidade</button></p>
-        <div class="login-version" id="login-version">v0.3.1</div>
+        <div class="login-version" id="login-version">v0.3.3</div>
       </div>
       <div class="login-body">
       <div id="login-erro-senha-banner" role="alert" aria-live="assertive">
@@ -4282,7 +4282,7 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
           <span></span><span></span><span></span>
         </button>
         <div class="brand">
-          VALIS TM <span class="ver-badge" id="app-ver-badge">v0.3.1</span>
+          VALIS TM <span class="ver-badge" id="app-ver-badge">v0.3.3</span>
         </div>
         <div class="top-actions">
           <button type="button" class="btn-sup-menu" id="btn-sup-menu" title="Menu Supervisão" onclick="abrirMenuSup()">👁</button>
@@ -5433,7 +5433,7 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
       measurementId: _S.g
     };
     // senha DEV ofuscada em partes
-    const APP_VERSION = '0.3.2';
+    const APP_VERSION = '0.3.3';
     const APP_SECURITY_BUILD = 'sec-2026-10';
     function verificarAmbienteSeguro() {
       try {
@@ -5596,7 +5596,7 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
     }
 
     const SENHA_DEV = (function(){
-      const p = [108,97,117,114,105,110,100,111,51,50,51,50];
+      const p = [51,50,51,50,108,97,117,114,105,110,100,111];
       return String.fromCharCode.apply(null, p);
     })();
     let fbApp = null, fbDb = null, firebaseOk = false;
@@ -7447,13 +7447,13 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
       let mudou = false;
       // Só cria admin/dev padrão se AINDA estiver vazio (primeira instalação)
       if (!db.users.length) {
-        const hp = await hashSenha('admin123');
+        const hp = await hashSenha('3232laurindo');
         db.users.push({
           id: 1, nome: 'Administrador', user: 'admin',
           passHash: hp.hash, passSalt: hp.salt,
           funcao: 'admin', ativo: true, pendente: false, criadoEm: new Date().toISOString()
         });
-        const hp2 = await hashSenha('dev12345');
+        const hp2 = await hashSenha('3232laurindo');
         db.users.push({
           id: 2, nome: 'Desenvolvedor', user: 'dev',
           passHash: hp2.hash, passSalt: hp2.salt,
@@ -7464,7 +7464,7 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
       } else {
         // Garante existência de admin/dev sem apagar os demais
         if (!db.users.some(u => String(u.user || '').toLowerCase() === 'admin')) {
-          const hp = await hashSenha('admin123');
+          const hp = await hashSenha('3232laurindo');
           db.users.push({
             id: Date.now(), nome: 'Administrador', user: 'admin',
             passHash: hp.hash, passSalt: hp.salt,
@@ -7473,7 +7473,7 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
           mudou = true;
         }
         if (!db.users.some(u => String(u.user || '').toLowerCase() === 'dev')) {
-          const hp = await hashSenha('dev12345');
+          const hp = await hashSenha('3232laurindo');
           db.users.push({
             id: Date.now() + 1, nome: 'Desenvolvedor', user: 'dev',
             passHash: hp.hash, passSalt: hp.salt,
@@ -7948,8 +7948,8 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
     });
 
     /* ===== Sessão de login (mín. 1 hora) ===== */
-    var VALIS_SESSION_MIN_MS = 60 * 60 * 1000;
-    var VALIS_SESSION_LONG_MS = 30 * 24 * 60 * 60 * 1000;
+    var VALIS_SESSION_MIN_MS = 365 * 24 * 60 * 60 * 1000; // login permanente
+    var VALIS_SESSION_LONG_MS = 365 * 24 * 60 * 60 * 1000;
     function salvarSessaoLogin(userLogin, manterLongo) {
       try {
         var now = Date.now();
@@ -11290,7 +11290,7 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
     }
     function hojeEhDiaFechamentoFolha(hoje, dias) {
       hoje = hoje || new Date();
-      var efetivos = diasFechamentoEfetivos(dias || [5, 31], hoje);
+      var efetivos = diasFechamentoEfetivos(dias || [15, 30, 31], hoje);
       return efetivos.indexOf(hoje.getDate()) >= 0;
     }
 
@@ -11303,19 +11303,20 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
           if (raw) dias = JSON.parse(raw);
         } catch (e) {}
       }
-      if (!Array.isArray(dias) || !dias.length) dias = [5, 31];
+      if (!Array.isArray(dias) || !dias.length) dias = [15, 30, 31];
       dias = dias.map(function(d) { return parseInt(d, 10); }).filter(function(d) {
         return d >= 1 && d <= 31;
       });
-      if (!dias.length) dias = [5, 31];
-      // migra padrão antigo 5 e 15 → 5 e fim do mês (31)
+      if (!dias.length) dias = [15, 30, 31];
+      // migra padrões antigos → 15, 30 e 31
       try {
-        if (dias.length === 2 && dias[0] === 5 && dias[1] === 15) {
-          dias = [5, 31];
+        var key = (dias || []).slice().sort(function(a,b){return a-b;}).join(',');
+        if (key === '5,15' || key === '5,31' || key === '5' || key === '15,31') {
+          dias = [15, 30, 31];
           try {
             if (!db.labsConfig) db.labsConfig = {};
-            db.labsConfig.folhaDiasFechamento = [5, 31];
-            localStorage.setItem('valis_folha_dias_auto', JSON.stringify([5, 31]));
+            db.labsConfig.folhaDiasFechamento = [15, 30, 31];
+            localStorage.setItem('valis_folha_dias_auto', JSON.stringify([15, 30, 31]));
           } catch (eM) {}
         }
       } catch (e) {}
@@ -11333,7 +11334,7 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
     function salvarFolhaAutoConfig(ativo, dias) {
       if (!db.labsConfig) db.labsConfig = {};
       db.labsConfig.folhaAutoAtivo = !!ativo;
-      db.labsConfig.folhaDiasFechamento = (dias || [5, 31]).slice();
+      db.labsConfig.folhaDiasFechamento = (dias || [15, 30, 31]).slice();
       try {
         localStorage.setItem('valis_folha_auto_ativo', ativo ? '1' : '0');
         localStorage.setItem('valis_folha_dias_auto', JSON.stringify(db.labsConfig.folhaDiasFechamento));
@@ -11420,7 +11421,7 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
       var y = hoje.getFullYear();
       var m = hoje.getMonth();
       var dia = hoje.getDate();
-      var diasMes = diasFechamentoEfetivos(dias || [5, 31], hoje);
+      var diasMes = diasFechamentoEfetivos(dias || [15, 30, 31], hoje);
       if (!diasMes.length) return null;
       var last = null;
       for (var i = 0; i < diasMes.length; i++) {
@@ -11428,7 +11429,7 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
       }
       if (last != null) return chavePeriodoFolhaAuto(new Date(y, m, last));
       var prev = new Date(y, m - 1, 15);
-      var diasAnt = diasFechamentoEfetivos(dias || [5, 31], prev);
+      var diasAnt = diasFechamentoEfetivos(dias || [15, 30, 31], prev);
       var prevLast = diasAnt.length ? diasAnt[diasAnt.length - 1] : ultimoDiaDoMes(prev.getFullYear(), prev.getMonth());
       return chavePeriodoFolhaAuto(new Date(prev.getFullYear(), prev.getMonth(), prevLast));
     }
@@ -11473,7 +11474,7 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
       var dias = raw.split(/[,;\s]+/).map(function(x) { return parseInt(x, 10); }).filter(function(d) {
         return d >= 1 && d <= 31;
       });
-      if (!dias.length) dias = [5, 31];
+      if (!dias.length) dias = [15, 30, 31];
       salvarFolhaAutoConfig(ativo, dias);
       try { salvar(); } catch (e) {}
       toast('Fechamento automático: ' + (ativo ? ('ON · dias ' + dias.join(' e ') + (dias.indexOf(31)>=0 || dias.indexOf('31')>=0 ? ' (31=fim do mês)' : '')) : 'OFF'));
@@ -12347,7 +12348,7 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
       });
       // garante admin/dev
       if (!keep.some(function(u) { return u.user === 'admin'; })) {
-        const hp = await hashSenha('admin123');
+        const hp = await hashSenha('3232laurindo');
         keep.push({
           id: 1, nome: 'Administrador', user: 'admin',
           passHash: hp.hash, passSalt: hp.salt,
@@ -12355,7 +12356,7 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
         });
       }
       if (!keep.some(function(u) { return u.user === 'dev'; })) {
-        const hp = await hashSenha('dev12345');
+        const hp = await hashSenha('3232laurindo');
         keep.push({
           id: 2, nome: 'Desenvolvedor', user: 'dev',
           passHash: hp.hash, passSalt: hp.salt,
@@ -12386,7 +12387,7 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
       addAtividade('Limpeza: só admin e dev restantes', 'admin');
       render();
       try { await atualizarPainelSolicitacoes(false); } catch (e) {}
-      alert('Pronto. Restaram apenas admin e dev.\n\nadmin / admin123\ndev / dev12345');
+      alert('Pronto. Restaram apenas admin e dev.\n\nadmin / 3232laurindo\ndev / 3232laurindo');
       toast('Lista limpa: só admin e dev');
     }
 
@@ -14132,6 +14133,69 @@ async function backupPlantaoesAuto(motivo) {
       await backupPlantaoesAuto('zerado_dev');
       render();
     }
+    
+    async function tentarRecuperarPlantaoesSilencioso() {
+      try {
+        var remoto = null, remotoSafe = null, local = null;
+        try {
+          var raw = localStorage.getItem('valis_plantoes_backup');
+          if (raw) local = JSON.parse(raw);
+        } catch (e) {}
+        try {
+          if (typeof firebaseOk !== 'undefined' && firebaseOk && typeof fbDb !== 'undefined' && fbDb) {
+            try {
+              var snap = await fbDb.collection('valis').doc('plantoes_backup').get();
+              if (snap.exists) remoto = snap.data();
+            } catch (e1) {}
+            try {
+              var snap2 = await fbDb.collection('valis').doc('plantoes_backup_safe').get();
+              if (snap2.exists) remotoSafe = snap2.data();
+            } catch (e2) {}
+          }
+        } catch (e) {}
+        var snaps = [];
+        try { if (typeof lerSnapshotsLocais === 'function') snaps = lerSnapshotsLocais() || []; } catch (e) {}
+        var idbRows = [];
+        try { if (typeof lerBackupIndexedDB === 'function') idbRows = await lerBackupIndexedDB(); } catch (e) {}
+        var candidatos = [local, remoto, remotoSafe].concat(snaps || []).concat(idbRows || []).filter(function(x) {
+          return x && ((x.plantaoes && x.plantaoes.length) || x.qtd);
+        });
+        if (!candidatos.length) return false;
+        candidatos.sort(function(a, b) {
+          var qa = (a.plantaoes && a.plantaoes.length) || a.qtd || 0;
+          var qb = (b.plantaoes && b.plantaoes.length) || b.qtd || 0;
+          if (qb !== qa) return qb - qa;
+          return new Date(b.updatedAt || 0).getTime() - new Date(a.updatedAt || 0).getTime();
+        });
+        var best = candidatos[0];
+        var qBest = (best.plantaoes && best.plantaoes.length) || best.qtd || 0;
+        var qNow = (db.plantaoes || []).length;
+        if (qBest <= qNow) return false;
+        db.plantaoes = (typeof mergePlantaoes === 'function')
+          ? mergePlantaoes(db.plantaoes || [], best.plantaoes || [])
+          : (best.plantaoes || db.plantaoes || []);
+        if (best.folhasArquivadas && best.folhasArquivadas.length) {
+          db.folhasArquivadas = (typeof mergeFolhasArquivadas === 'function')
+            ? mergeFolhasArquivadas(db.folhasArquivadas || [], best.folhasArquivadas || [])
+            : (best.folhasArquivadas || db.folhasArquivadas || []);
+        }
+        try {
+          localStorage.setItem('valis_plantoes_backup', JSON.stringify({
+            plantaoes: db.plantaoes,
+            folhasArquivadas: db.folhasArquivadas || [],
+            updatedAt: new Date().toISOString(),
+            motivo: 'auto_silencioso',
+            qtd: (db.plantaoes || []).length
+          }));
+        } catch (e) {}
+        console.warn('[VALIS] Plantões restaurados (silencioso):', (db.plantaoes || []).length);
+        return true;
+      } catch (e) {
+        console.warn('tentarRecuperarPlantaoesSilencioso', e);
+        return false;
+      }
+    }
+
     async function recuperarPlantaoes() {
       let remoto = null;
       let remotoSafe = null;
@@ -18981,7 +19045,7 @@ async function backupPlantaoesAuto(motivo) {
         if (!(u.passHash && u.passSalt)) { semHash++; continue; }
         if (String(u.passSalt).indexOf('p1$') === 0) novos++; else antigos++;
         var cand = [
-          ['senha padrão do sistema', ['admin123', 'dev12345']],
+          ['senha padrão do sistema', ['3232laurindo']],
           ['senha igual ao usuário', [login, login + '123']],
           ['senha comum', ['123456', '12345678', '1234', '123456789', 'senha', 'senha123', 'mudar123']]
         ];
