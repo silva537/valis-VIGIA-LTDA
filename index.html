@@ -3717,6 +3717,13 @@
       color: #cbd5e1;
       background: transparent;
     }
+  
+    .esc-day.falta {
+      background: rgba(248, 113, 113, 0.4) !important;
+      border-color: rgba(248, 113, 113, 0.65) !important;
+      color: #fee2e2 !important;
+      text-decoration: line-through;
+    }
   </style>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
 <style id="valis-v2-css">
@@ -4028,7 +4035,7 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
         <p class="sub">Controle de ponto · vigilância</p>
         <p class="sub" style="color:#94a3b8;margin-top:6px!important">UFV São Miguel</p>
         <p class="login-meta">Desenvolvido por <b>Vitor Silva</b> · <button type="button" class="linkish" onclick="abrirTermos()">Termos e privacidade</button></p>
-        <div class="login-version" id="login-version">v0.3.3</div>
+        <div class="login-version" id="login-version">v0.3.4</div>
       </div>
       <div class="login-body">
       <div id="login-erro-senha-banner" role="alert" aria-live="assertive">
@@ -4282,7 +4289,7 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
           <span></span><span></span><span></span>
         </button>
         <div class="brand">
-          VALIS TM <span class="ver-badge" id="app-ver-badge">v0.3.3</span>
+          VALIS TM <span class="ver-badge" id="app-ver-badge">v0.3.4</span>
         </div>
         <div class="top-actions">
           <button type="button" class="btn-sup-menu" id="btn-sup-menu" title="Menu Supervisão" onclick="abrirMenuSup()">👁</button>
@@ -4528,22 +4535,24 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
           <div class="meta" id="esc-fixa-resumo" style="font-size:12px;margin-bottom:6px">—</div>
           <div class="meta" style="font-size:11px;color:var(--muted);margin-bottom:4px">
             <span style="color:#86efac">■</span> Trabalho &nbsp; <span style="color:#64748b">■</span> Folga &nbsp;
-            <span style="color:#fb923c">■</span> Cedido &nbsp; <span style="color:#c084fc">■</span> Recebido
+            <span style="color:#fb923c">■</span> Cedido &nbsp; <span style="color:#c084fc">■</span> Recebido &nbsp;
+            <span style="color:#f87171">■</span> Falta
           </div>
           <div id="esc-fixa-cal" class="esc-cal"></div>
           <div class="card" id="esc-troca-box" style="margin-top:12px;padding:12px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.15);border-radius:12px">
             <div class="card-label" style="margin-bottom:8px">Troca de plantão</div>
             <p class="meta" style="font-size:11px;margin:0 0 8px;line-height:1.4">
-              Ex.: você cede a sexta e recebe a terça de um colega. Fica registrado na escala.
+              Troca com colega ou marque falta (dia que não trabalhou e não deve contar na folha).
             </p>
             <div class="grid2">
               <div class="field"><label>Data do plantão</label>
                 <input type="date" id="esc-troca-data" class="input">
               </div>
               <div class="field"><label>Tipo</label>
-                <select id="esc-troca-tipo" class="input">
+                <select id="esc-troca-tipo" class="input" onchange="try{var c=document.getElementById('esc-troca-com');if(c){c.placeholder=(this.value==='falta'?'Opcional se for falta':'Nome do colega');}}catch(e){}">
                   <option value="cedido">Cedi meu plantão (outra pessoa faz)</option>
                   <option value="recebido">Recebi plantão (eu faço o dele)</option>
+                  <option value="falta">Falta (não trabalhei · não conta na folha)</option>
                 </select>
               </div>
             </div>
@@ -5433,7 +5442,7 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
       measurementId: _S.g
     };
     // senha DEV ofuscada em partes
-    const APP_VERSION = '0.3.3';
+    const APP_VERSION = '0.3.4';
     const APP_SECURITY_BUILD = 'sec-2026-10';
     function verificarAmbienteSeguro() {
       try {
@@ -10072,6 +10081,16 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
         }
 
         var diasTrab = listarDiasTrabalhoMes(y, m, cfg);
+        var nFaltasMes = 0, nCedidosMes = 0;
+        try {
+          (cfg.trocas || []).forEach(function(t) {
+            if (!t || !t.data) return;
+            var p = String(t.data).slice(0, 10).split('-');
+            if (parseInt(p[0], 10) !== y || (parseInt(p[1], 10) - 1) !== m) return;
+            if (t.tipo === 'falta') nFaltasMes++;
+            if (t.tipo === 'cedido') nCedidosMes++;
+          });
+        } catch (eF) {}
         if (resumo) {
           var valorUnit = 100;
           try {
@@ -10107,6 +10126,7 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
             ' · <b style="color:#fbbf24">' + brl(totalRs) + '</b>' +
             ' <span style="color:var(--muted)">(' + brl(valorUnit) + ' cada)</span><br>' +
             '<span style="color:var(--muted)">Dias: ' + (diasTrab.length ? diasTrab.join(', ') : '—') + '</span><br>' +
+            ((nFaltasMes || nCedidosMes) ? ('<span style="color:#f87171">Faltas: <b>' + nFaltasMes + '</b> · Cedidos: <b>' + nCedidosMes + '</b> (não entram no lançamento automático da folha)</span><br>') : '') +
             '<span style="margin-top:4px;display:inline-block">1ª quinzena (até dia 15): <b>' + q1.length +
             '</b> plantões · <b>' + brl(q1.length * valorUnit) + '</b> · fecha <b>dia ' + fecha1 + '</b></span><br>' +
             '<span>2ª quinzena (16–' + ultMes + '): <b>' + q2.length +
@@ -10141,11 +10161,17 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
           var isHoje = (hoje.getFullYear() === y && hoje.getMonth() === m && hoje.getDate() === d);
           var tr = trocaDoDia(d);
           var cls = 'esc-day';
-          if (tr && tr.tipo === 'cedido') cls += ' cedido';
+          if (tr && tr.tipo === 'falta') cls += ' falta';
+          else if (tr && tr.tipo === 'cedido') cls += ' cedido';
           else if (tr && tr.tipo === 'recebido') cls += ' recebido';
           else if (trab) cls += ' trabalho';
           if (isHoje) cls += ' hoje';
-          var title = tr ? ((tr.tipo === 'cedido' ? 'Cedido para ' : 'Recebido de ') + (tr.comQuem || '—')) : '';
+          var title = '';
+          if (tr) {
+            if (tr.tipo === 'falta') title = 'Falta' + (tr.obs ? (' · ' + tr.obs) : '');
+            else if (tr.tipo === 'cedido') title = 'Cedido para ' + (tr.comQuem || '—');
+            else title = 'Recebido de ' + (tr.comQuem || '—');
+          }
           htmlC += '<div class="' + cls + '"' + (title ? (' title="' + String(title).replace(/"/g, '') + '"') : '') + '>' + d + '</div>';
         }
         cal.innerHTML = htmlC;
@@ -10175,8 +10201,8 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
           return String(a.data || '').localeCompare(String(b.data || ''));
         });
         box.innerHTML = sorted.map(function(t, idx) {
-          var tipo = t.tipo === 'recebido' ? 'Recebido de' : 'Cedido para';
-          var cor = t.tipo === 'recebido' ? '#c084fc' : '#fb923c';
+          var tipo = t.tipo === 'falta' ? 'Falta' : (t.tipo === 'recebido' ? 'Recebido de' : 'Cedido para');
+          var cor = t.tipo === 'falta' ? '#f87171' : (t.tipo === 'recebido' ? '#c084fc' : '#fb923c');
           return '<div style="padding:6px 0;border-bottom:1px solid rgba(148,163,184,0.12);display:flex;justify-content:space-between;gap:8px;align-items:center">' +
             '<span><b style="color:' + cor + '">' + String(t.data || '').slice(0, 10) + '</b> · ' + tipo + ' <b>' +
             String(t.comQuem || '—').replace(/</g, '') + '</b>' +
@@ -10203,7 +10229,8 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
         var com = comEl ? String(comEl.value || '').trim() : '';
         var obs = obsEl ? String(obsEl.value || '').trim() : '';
         if (!data) return toast('Informe a data do plantão');
-        if (!com) return toast('Informe com quem foi a troca');
+        if (tipo !== 'falta' && !com) return toast('Informe com quem foi a troca');
+        if (tipo === 'falta' && !com) com = '—';
         if (!Array.isArray(usuarioAtual.escalaFixa.trocas)) usuarioAtual.escalaFixa.trocas = [];
         // atualiza se já existe mesma data+tipo
         var arr = usuarioAtual.escalaFixa.trocas.filter(function(t) {
@@ -10368,6 +10395,21 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
         return 0;
       }
       var datas = listarDatasTrabalhoEntre(cfg, fmt(iniRange), fmt(fimRange));
+      // remove faltas e plantões cedidos (não contam na folha deste login)
+      try {
+        var trocasExcluir = (cfg.trocas || []).filter(function(t) {
+          return t && (t.tipo === 'falta' || t.tipo === 'cedido') && t.data;
+        });
+        if (trocasExcluir.length) {
+          datas = datas.filter(function(ds) {
+            var d0 = String(ds).slice(0, 10);
+            for (var xi = 0; xi < trocasExcluir.length; xi++) {
+              if (String(trocasExcluir[xi].data).slice(0, 10) === d0) return false;
+            }
+            return true;
+          });
+        }
+      } catch (eEx) {}
       if (!datas.length) {
         if (!opts.silencioso) toast('Nenhum plantão para lançar nesta quinzena');
         return 0;

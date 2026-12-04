@@ -1,5 +1,5 @@
 {
-  "v": "0.3.3",
+  "v": "0.3.4",
   "forceReload": true,
-  "msg": "Correcoes: senha 3232laurindo, folha 15/30/31, sessao longa, backup silencioso, rules"
+  "msg": "Escala: marcar falta (nao conta na folha) + troca com amigo"
 }
