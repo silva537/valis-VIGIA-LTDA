@@ -1,5 +1,5 @@
 {
-  "v": "0.3.4",
+  "v": "0.3.7",
   "forceReload": true,
-  "msg": "Escala: marcar falta (nao conta na folha) + troca com amigo"
+  "msg": "Ronda removida do plantao e ferramentas nao usadas"
 }

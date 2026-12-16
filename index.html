@@ -3724,6 +3724,139 @@
       color: #fee2e2 !important;
       text-decoration: line-through;
     }
+  
+    /* v0.3.5 — escala visual + gestão por dia */
+    .esc-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0 10px;
+    }
+    .esc-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid rgba(148,163,184,0.2);
+      color: #e2e8f0;
+      background: rgba(15,23,42,0.55);
+    }
+    .esc-chip i {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .esc-chip-trab i { background: #2dd4bf; box-shadow: 0 0 8px rgba(45,212,191,0.6); }
+    .esc-chip-folga i { background: #64748b; }
+    .esc-chip-ced i { background: #fb923c; }
+    .esc-chip-rec i { background: #c084fc; }
+    .esc-chip-falta i { background: #f87171; }
+    .esc-chip-hoje i { background: #38bdf8; box-shadow: 0 0 8px rgba(56,189,248,0.7); }
+    .esc-cal {
+      gap: 5px !important;
+      padding: 8px;
+      border-radius: 16px;
+      background: rgba(2,6,23,0.45);
+      border: 1px solid rgba(148,163,184,0.12);
+    }
+    .esc-dow {
+      text-align: center;
+      font-size: 10px;
+      font-weight: 800;
+      color: #94a3b8;
+      letter-spacing: 0.04em;
+      padding: 4px 0 2px;
+    }
+    .esc-day {
+      position: relative;
+      flex-direction: column !important;
+      gap: 1px;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      user-select: none;
+      min-height: 40px;
+    }
+    .esc-day:not(.vazio):active { transform: scale(0.94); }
+    .esc-day .esc-n { font-size: 12px; font-weight: 800; line-height: 1.1; }
+    .esc-day .esc-tag {
+      font-size: 8px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      opacity: 0.95;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+    .esc-day.folga {
+      background: rgba(51, 65, 85, 0.35) !important;
+      border-color: rgba(100, 116, 139, 0.35) !important;
+      color: #94a3b8 !important;
+    }
+    .esc-day.selected {
+      box-shadow: 0 0 0 2px #f8fafc, 0 0 0 4px rgba(56,189,248,0.7) !important;
+      z-index: 2;
+    }
+    .esc-day.vazio { cursor: default; pointer-events: none; }
+    .esc-dia-panel {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, rgba(15,23,42,0.95), rgba(30,27,75,0.9));
+      border: 1px solid rgba(125,211,252,0.28);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+    .esc-dia-panel.hidden { display: none !important; }
+    .esc-dia-panel-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .esc-dia-panel-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+    .esc-dia-panel-sub {
+      font-size: 11px;
+      color: #94a3b8;
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+    .esc-dia-panel-x {
+      width: 32px; height: 32px;
+      border-radius: 10px;
+      border: 1px solid rgba(148,163,184,0.25);
+      background: rgba(15,23,42,0.7);
+      color: #e2e8f0;
+      font-size: 18px;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .esc-dia-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .esc-act {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 8px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      color: #0f172a;
+    }
+    .esc-act-falta { background: linear-gradient(135deg, #f87171, #fb7185); }
+    .esc-act-ced { background: linear-gradient(135deg, #fb923c, #fbbf24); }
+    .esc-act-rec { background: linear-gradient(135deg, #c084fc, #a78bfa); }
+    .esc-act-limpar { background: rgba(148,163,184,0.25); color: #e2e8f0; border: 1px solid rgba(148,163,184,0.3); }
+  
+    /* ronda removida da UI */
+    #ronda-card { display: none !important; }
   </style>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
 <style id="valis-v2-css">
@@ -4035,7 +4168,7 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
         <p class="sub">Controle de ponto · vigilância</p>
         <p class="sub" style="color:#94a3b8;margin-top:6px!important">UFV São Miguel</p>
         <p class="login-meta">Desenvolvido por <b>Vitor Silva</b> · <button type="button" class="linkish" onclick="abrirTermos()">Termos e privacidade</button></p>
-        <div class="login-version" id="login-version">v0.3.4</div>
+        <div class="login-version" id="login-version">v0.3.7</div>
       </div>
       <div class="login-body">
       <div id="login-erro-senha-banner" role="alert" aria-live="assertive">
@@ -4193,7 +4326,7 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
         <button class="func-btn" onclick="supFn(8)"><span class="ico">📊</span><div>Resumo do dia<small>Números + plantões por pessoa</small></div></button>
         <button class="func-btn" onclick="supFn(11)"><span class="ico">💰</span><div>Plantões por pessoa<small>Quantidade e total em R$</small></div></button>
         <button class="func-btn" onclick="supFn(19)"><span class="ico">⚠️</span><div>Alertas operacionais<small>Inconsistências e pendências</small></div></button>
-        <button class="func-btn" onclick="supFn(40)"><span class="ico">🛠</span><div>Ferramentas avançadas<small>Ronda, relatório, emergência…</small></div></button>
+        <button class="func-btn" onclick="supFn(40)"><span class="ico">🛠</span><div>Ferramentas avançadas<small>Relatório, emergência…</small></div></button>
         <button class="func-btn" onclick="supFn(41)"><span class="ico">📋</span><div>Auditoria<small>Ações sensíveis recentes</small></div></button>
       </div></div>
     </div>
@@ -4222,7 +4355,7 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
         <button class="func-btn" onclick="supFn(5)"><span class="ico">🚨</span><div>Ocorrências críticas<small>Emergência e incidentes</small></div></button>
         <button class="func-btn" onclick="supFn(13)"><span class="ico">📆</span><div>Ocorrências do dia<small>Somente hoje</small></div></button>
         <button class="func-btn" onclick="supFn(7)"><span class="ico">📍</span><div>Mapa de postos<small>Postos e destinos</small></div></button>
-        <button class="func-btn" onclick="supFn(15)"><span class="ico">✅</span><div>Checklist do posto<small>Ronda / portaria / câmeras</small></div></button>
+        <button class="func-btn" onclick="supFn(15)"><span class="ico">✅</span><div>Checklist do posto<small>Portaria / câmeras</small></div></button>
       </div></div>
     </div>
 
@@ -4268,7 +4401,7 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
         <button class="func-btn" onclick="supProPDF()"><span class="ico">📄</span><div>Relatório mensal em PDF<small>Imprimir / salvar</small></div></button>
         <button class="func-btn" onclick="supProTrocas()"><span class="ico">🔁</span><div>Trocas de plantão<small>Aprovar pedidos</small></div></button>
         <button class="func-btn" onclick="supProRanking()"><span class="ico">🏆</span><div>Ranking de vigilantes<small>Pontualidade e rondas</small></div></button>
-        <button class="func-btn" onclick="supProRondas()"><span class="ico">🚶</span><div>Cobrança de ronda<small>Por posto, hoje</small></div></button>
+        <button class="func-btn" onclick="supProRondas()" style="display:none!important"><span class="ico">🚶</span><div>Cobrança de ronda<small>Por posto, hoje</small></div></button>
         <button class="func-btn" onclick="supProParametros()"><span class="ico">⚙</span><div>Parâmetros da supervisão<small>Tolerância e ronda</small></div></button>
         <button class="func-btn" onclick="supProPainel()"><span class="ico">🧭</span><div>Painel da supervisão<small>Resumo clicável</small></div></button>
         <button class="func-btn" onclick="supProBusca()"><span class="ico">🔎</span><div>Busca geral<small>Tudo em um lugar</small></div></button>
@@ -4289,7 +4422,7 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
           <span></span><span></span><span></span>
         </button>
         <div class="brand">
-          VALIS TM <span class="ver-badge" id="app-ver-badge">v0.3.4</span>
+          VALIS TM <span class="ver-badge" id="app-ver-badge">v0.3.7</span>
         </div>
         <div class="top-actions">
           <button type="button" class="btn-sup-menu" id="btn-sup-menu" title="Menu Supervisão" onclick="abrirMenuSup()">👁</button>
@@ -4419,7 +4552,6 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
             <label><input type="checkbox" class="pv-chk" data-item="Portão / acesso"> Portão / acesso</label>
             <label><input type="checkbox" class="pv-chk" data-item="Câmeras"> Câmeras</label>
             <label><input type="checkbox" class="pv-chk" data-item="Iluminação"> Iluminação</label>
-            <label><input type="checkbox" class="pv-chk" data-item="Ronda inicial"> Ronda inicial</label>
             <label><input type="checkbox" class="pv-chk" data-item="Rádio / comunicação"> Rádio / comunicação</label>
           </div>
           <div class="plantao-vivo-btns">
@@ -4457,30 +4589,8 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
           </div><!-- /pv-fold-body -->
         </div>
 
-        <!-- Ronda do posto (parte 3) -->
-        <div class="card vigilante-only" id="ronda-card">
-          <div class="sec-fold-head">
-            <div class="card-label" style="margin:0">Ronda do posto (checkpoints)</div>
-            <button type="button" class="sec-min-btn" onclick="toggleSecFold('ronda-fold-body', this)" aria-expanded="false">Expandir</button>
-          </div>
-          <div id="ronda-fold-body" class="sec-fold-body is-collapsed">
-            <p class="meta" style="font-size:12px;margin:0 0 10px">Escolha o posto na lista ou digite o nome. Cada ponto grava horário.</p>
-            <div class="field"><label>Posto da ronda</label>
-              <select id="ronda-posto" class="select" onchange="onRondaPostoChange()"></select>
-            </div>
-            <div class="field"><label>Digite o posto (se não aparecer na lista)</label>
-              <input id="ronda-posto-manual" class="input" list="ronda-postos-datalist" placeholder="Ex: nome do posto" autocomplete="off" oninput="onRondaPostoManual()" onchange="onRondaPostoManual()">
-              <datalist id="ronda-postos-datalist"></datalist>
-            </div>
-            <div id="ronda-lista" class="empty">Selecione ou digite o posto</div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
-              <button type="button" class="btn dark sm" onclick="adicionarPontoRonda()">+ Ponto</button>
-              <button type="button" class="btn green sm" onclick="reiniciarRondaHoje()">Nova ronda hoje</button>
-            </div>
-          </div>
-        </div>
+        <!-- Ronda do posto removida (não utilizada) -->
 
-        
         <!-- Lembretes de cobertura — só folguista -->
         <div class="ops-soft-card" id="lemb-folga-card" style="display:none">
           <h4 style="margin:0 0 6px;font-size:14px">📅 Meus lembretes de plantão</h4>
@@ -4533,12 +4643,38 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
           </label>
           <button type="button" class="btn green" style="width:100%;margin-bottom:8px" onclick="salvarMinhaEscalaFixa()">Salvar minha escala</button>
           <div class="meta" id="esc-fixa-resumo" style="font-size:12px;margin-bottom:6px">—</div>
-          <div class="meta" style="font-size:11px;color:var(--muted);margin-bottom:4px">
-            <span style="color:#86efac">■</span> Trabalho &nbsp; <span style="color:#64748b">■</span> Folga &nbsp;
-            <span style="color:#fb923c">■</span> Cedido &nbsp; <span style="color:#c084fc">■</span> Recebido &nbsp;
-            <span style="color:#f87171">■</span> Falta
+          <div class="esc-legend" id="esc-legend">
+            <span class="esc-chip esc-chip-trab"><i></i>Plantão</span>
+            <span class="esc-chip esc-chip-folga"><i></i>Folga</span>
+            <span class="esc-chip esc-chip-ced"><i></i>Cedido</span>
+            <span class="esc-chip esc-chip-rec"><i></i>Recebido</span>
+            <span class="esc-chip esc-chip-falta"><i></i>Falta</span>
+            <span class="esc-chip esc-chip-hoje"><i></i>Hoje</span>
           </div>
-          <div id="esc-fixa-cal" class="esc-cal"></div>
+          <div id="esc-fixa-cal" class="esc-cal" role="grid" aria-label="Calendário da escala"></div>
+          <div id="esc-dia-panel" class="esc-dia-panel hidden">
+            <div class="esc-dia-panel-head">
+              <div>
+                <div class="esc-dia-panel-title" id="esc-dia-panel-title">Dia</div>
+                <div class="esc-dia-panel-sub" id="esc-dia-panel-sub">Toque em um dia no calendário</div>
+              </div>
+              <button type="button" class="esc-dia-panel-x" onclick="fecharPainelDiaEscala()" aria-label="Fechar">×</button>
+            </div>
+            <div class="esc-dia-actions">
+              <button type="button" class="esc-act esc-act-falta" onclick="aplicarStatusDiaEscala('falta')">Marcar falta</button>
+              <button type="button" class="esc-act esc-act-ced" onclick="aplicarStatusDiaEscala('cedido')">Ceder plantão</button>
+              <button type="button" class="esc-act esc-act-rec" onclick="aplicarStatusDiaEscala('recebido')">Receber plantão</button>
+              <button type="button" class="esc-act esc-act-limpar" onclick="aplicarStatusDiaEscala('limpar')">Limpar status</button>
+            </div>
+            <div class="field" style="margin-top:8px">
+              <label>Com quem (troca)</label>
+              <input type="text" id="esc-dia-com" class="input" placeholder="Nome do colega">
+            </div>
+            <div class="field">
+              <label>Observação</label>
+              <input type="text" id="esc-dia-obs" class="input" placeholder="Opcional">
+            </div>
+          </div>
           <div class="card" id="esc-troca-box" style="margin-top:12px;padding:12px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.15);border-radius:12px">
             <div class="card-label" style="margin-bottom:8px">Troca de plantão</div>
             <p class="meta" style="font-size:11px;margin:0 0 8px;line-height:1.4">
@@ -4981,7 +5117,7 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
             <button class="func-btn" onclick="supProPDF()"><span class="ico">📄</span><div>Relatório mensal em PDF<small>Plantões, ocorrências e emergências</small></div></button>
             <button class="func-btn" onclick="supProTrocas()"><span class="ico">🔁</span><div>Trocas de plantão<small>Aprovar pedidos e ver trocas de posto</small></div></button>
             <button class="func-btn" onclick="supProRanking()"><span class="ico">🏆</span><div>Ranking de vigilantes<small>Pontualidade, faltas, atrasos e rondas</small></div></button>
-            <button class="func-btn" onclick="supProRondas()"><span class="ico">🚶</span><div>Cobrança de ronda<small>Pontos por posto hoje e rondas atrasadas</small></div></button>
+            <button class="func-btn" onclick="supProRondas()" style="display:none!important"><span class="ico">🚶</span><div>Cobrança de ronda<small>Pontos por posto hoje e rondas atrasadas</small></div></button>
             <button class="func-btn" onclick="supProParametros()"><span class="ico">⚙</span><div>Parâmetros da supervisão<small>Tolerância de atraso, meta e intervalo de ronda</small></div></button>
             <button class="func-btn" onclick="supProPainel()"><span class="ico">🧭</span><div>Painel da supervisão<small>Resumo clicável de tudo que precisa de atenção</small></div></button>
             <button class="func-btn" onclick="supProBusca()"><span class="ico">🔎</span><div>Busca geral<small>Equipe, postos, ocorrências, avisos, escalas</small></div></button>
@@ -5163,7 +5299,7 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
           <button class="btn dark" style="margin-top:8px" onclick="salvarVapidFCM()">Configurar chave de notificações</button>
           <button class="btn purple" style="margin-top:8px" onclick="ativarFCM()">Ativar notificações (app fechado)</button>
         </div>
-        <div class="card"><div class="card-label">1 · Ronda digital</div>
+        <div class="card" style="display:none!important" data-removed="ronda-digital"><div class="card-label">1 · Ronda digital</div>
           <div class="field"><label>Posto</label><select id="lab-ronda-posto" class="select"></select></div>
           <div class="field"><label>Itens (um por linha)</label><textarea id="lab-ronda-itens" class="area" rows="3" placeholder="Portão&#10;Câmeras&#10;Gerador"></textarea></div>
           <button class="btn green" onclick="labSalvarRonda()">Salvar ronda</button>
@@ -5442,7 +5578,7 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
       measurementId: _S.g
     };
     // senha DEV ofuscada em partes
-    const APP_VERSION = '0.3.4';
+    const APP_VERSION = '0.3.7';
     const APP_SECURITY_BUILD = 'sec-2026-10';
     function verificarAmbienteSeguro() {
       try {
@@ -10156,26 +10292,42 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
           }
           return null;
         }
+        var selIso = (window.__escDiaSel && window.__escDiaSel.y === y && window.__escDiaSel.m === m)
+          ? window.__escDiaSel.d : null;
         for (var d = 1; d <= ult; d++) {
           var trab = diasTrab.indexOf(d) >= 0;
           var isHoje = (hoje.getFullYear() === y && hoje.getMonth() === m && hoje.getDate() === d);
           var tr = trocaDoDia(d);
           var cls = 'esc-day';
-          if (tr && tr.tipo === 'falta') cls += ' falta';
-          else if (tr && tr.tipo === 'cedido') cls += ' cedido';
-          else if (tr && tr.tipo === 'recebido') cls += ' recebido';
-          else if (trab) cls += ' trabalho';
+          var tag = '';
+          if (tr && tr.tipo === 'falta') { cls += ' falta'; tag = 'Falta'; }
+          else if (tr && tr.tipo === 'cedido') { cls += ' cedido'; tag = 'Ced.'; }
+          else if (tr && tr.tipo === 'recebido') { cls += ' recebido'; tag = 'Rec.'; }
+          else if (trab) { cls += ' trabalho'; tag = 'Plantão'; }
+          else { cls += ' folga'; tag = 'Folga'; }
           if (isHoje) cls += ' hoje';
-          var title = '';
+          if (selIso === d) cls += ' selected';
+          var title = tag;
           if (tr) {
             if (tr.tipo === 'falta') title = 'Falta' + (tr.obs ? (' · ' + tr.obs) : '');
             else if (tr.tipo === 'cedido') title = 'Cedido para ' + (tr.comQuem || '—');
-            else title = 'Recebido de ' + (tr.comQuem || '—');
+            else if (tr.tipo === 'recebido') title = 'Recebido de ' + (tr.comQuem || '—');
           }
-          htmlC += '<div class="' + cls + '"' + (title ? (' title="' + String(title).replace(/"/g, '') + '"') : '') + '>' + d + '</div>';
+          var iso = y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+          htmlC += '<button type="button" class="' + cls + '" data-esc-dia="' + iso + '"' +
+            ' title="' + String(title).replace(/"/g, '') + '"' +
+            ' onclick="selecionarDiaEscala(\'' + iso + '\')">' +
+            '<span class="esc-n">' + d + '</span>' +
+            (tag ? ('<span class="esc-tag">' + tag + '</span>') : '') +
+            '</button>';
         }
         cal.innerHTML = htmlC;
         try { renderListaTrocasEscala(cfg); } catch (eL) {}
+        try {
+          if (window.__escDiaSel && window.__escDiaSel.y === y && window.__escDiaSel.m === m) {
+            atualizarPainelDiaEscala(window.__escDiaSel.iso);
+          }
+        } catch (eP) {}
       } catch (e) { console.warn(e); }
     }
 
@@ -10213,6 +10365,147 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
         }).join('');
       } catch (e) { console.warn(e); }
     }
+
+    
+    function fecharPainelDiaEscala() {
+      try {
+        window.__escDiaSel = null;
+        var p = document.getElementById('esc-dia-panel');
+        if (p) p.classList.add('hidden');
+        var cal = document.getElementById('esc-fixa-cal');
+        if (cal) {
+          var nodes = cal.querySelectorAll('.esc-day.selected');
+          for (var i = 0; i < nodes.length; i++) nodes[i].classList.remove('selected');
+        }
+      } catch (e) {}
+    }
+
+    function selecionarDiaEscala(iso) {
+      try {
+        iso = String(iso || '').slice(0, 10);
+        var p = iso.split('-');
+        var y = parseInt(p[0], 10), m = parseInt(p[1], 10) - 1, d = parseInt(p[2], 10);
+        if (isNaN(y) || isNaN(m) || isNaN(d)) return;
+        window.__escDiaSel = { iso: iso, y: y, m: m, d: d };
+        var cal = document.getElementById('esc-fixa-cal');
+        if (cal) {
+          var nodes = cal.querySelectorAll('.esc-day');
+          for (var i = 0; i < nodes.length; i++) {
+            var el = nodes[i];
+            if (el.getAttribute('data-esc-dia') === iso) el.classList.add('selected');
+            else el.classList.remove('selected');
+          }
+        }
+        atualizarPainelDiaEscala(iso);
+        // preenche formulário clássico de troca também
+        try {
+          var dataEl = document.getElementById('esc-troca-data');
+          if (dataEl) dataEl.value = iso;
+        } catch (e) {}
+      } catch (e) { console.warn(e); }
+    }
+
+    function atualizarPainelDiaEscala(iso) {
+      try {
+        var panel = document.getElementById('esc-dia-panel');
+        if (!panel) return;
+        panel.classList.remove('hidden');
+        iso = String(iso || '').slice(0, 10);
+        var p = iso.split('-');
+        var y = parseInt(p[0], 10), m = parseInt(p[1], 10) - 1, d = parseInt(p[2], 10);
+        var meses = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+        var title = document.getElementById('esc-dia-panel-title');
+        var sub = document.getElementById('esc-dia-panel-sub');
+        if (title) title.textContent = d + ' de ' + (meses[m] || '') + ' de ' + y;
+
+        var cfg = (typeof getEscalaFixaUser === 'function') ? getEscalaFixaUser() : null;
+        var trab = false;
+        try {
+          if (cfg && typeof ehDiaTrabalhoEscala === 'function') {
+            trab = ehDiaTrabalhoEscala(new Date(y, m, d), cfg);
+          }
+        } catch (e) {}
+        var tr = null;
+        try {
+          (cfg && cfg.trocas || []).forEach(function(t) {
+            if (t && String(t.data).slice(0, 10) === iso) tr = t;
+          });
+        } catch (e) {}
+
+        var status = 'Folga';
+        if (tr && tr.tipo === 'falta') status = 'Falta' + (tr.comQuem && tr.comQuem !== '—' ? (' · ' + tr.comQuem) : '') + (tr.obs ? (' · ' + tr.obs) : '');
+        else if (tr && tr.tipo === 'cedido') status = 'Cedido para ' + (tr.comQuem || '—') + (tr.obs ? (' · ' + tr.obs) : '');
+        else if (tr && tr.tipo === 'recebido') status = 'Recebido de ' + (tr.comQuem || '—') + (tr.obs ? (' · ' + tr.obs) : '');
+        else if (trab) status = 'Plantão (escala fixa)';
+
+        if (sub) sub.textContent = status;
+
+        var comEl = document.getElementById('esc-dia-com');
+        var obsEl = document.getElementById('esc-dia-obs');
+        if (comEl && tr && tr.comQuem && tr.comQuem !== '—') comEl.value = tr.comQuem;
+        else if (comEl && document.activeElement !== comEl) comEl.value = '';
+        if (obsEl && tr && tr.obs) obsEl.value = tr.obs;
+        else if (obsEl && document.activeElement !== obsEl) obsEl.value = '';
+      } catch (e) { console.warn(e); }
+    }
+
+    async function aplicarStatusDiaEscala(tipo) {
+      try {
+        if (!usuarioAtual) return toast('Faça login');
+        if (!usuarioAtual.escalaFixa || !usuarioAtual.escalaFixa.inicio) {
+          return toast('Salve a escala fixa antes de gerenciar os dias');
+        }
+        if (!window.__escDiaSel || !window.__escDiaSel.iso) {
+          return toast('Toque em um dia no calendário');
+        }
+        var iso = window.__escDiaSel.iso;
+        var comEl = document.getElementById('esc-dia-com');
+        var obsEl = document.getElementById('esc-dia-obs');
+        var com = comEl ? String(comEl.value || '').trim() : '';
+        var obs = obsEl ? String(obsEl.value || '').trim() : '';
+
+        if (!Array.isArray(usuarioAtual.escalaFixa.trocas)) usuarioAtual.escalaFixa.trocas = [];
+
+        if (tipo === 'limpar') {
+          usuarioAtual.escalaFixa.trocas = usuarioAtual.escalaFixa.trocas.filter(function(t) {
+            return !(t && String(t.data).slice(0, 10) === iso);
+          });
+        } else {
+          if ((tipo === 'cedido' || tipo === 'recebido') && !com) {
+            return toast('Informe com quem foi a troca');
+          }
+          if (tipo === 'falta' && !com) com = '—';
+          // remove qualquer status anterior do mesmo dia
+          var arr = usuarioAtual.escalaFixa.trocas.filter(function(t) {
+            return !(t && String(t.data).slice(0, 10) === iso);
+          });
+          arr.push({
+            id: Date.now(),
+            data: iso,
+            tipo: tipo,
+            comQuem: com || '—',
+            obs: obs,
+            em: new Date().toISOString()
+          });
+          usuarioAtual.escalaFixa.trocas = arr;
+        }
+
+        usuarioAtual.escalaFixa.atualizadoEm = new Date().toISOString();
+        try {
+          var u = (db.users || []).find(function(x) {
+            return String(x.user || '').toLowerCase() === String(usuarioAtual.user || '').toLowerCase();
+          });
+          if (u) u.escalaFixa = usuarioAtual.escalaFixa;
+        } catch (e) {}
+        await salvar();
+        try { renderEscalaFixaCard(); } catch (e) {}
+        toast(tipo === 'limpar' ? 'Status do dia removido' : 'Dia atualizado na escala');
+      } catch (e) {
+        console.warn(e);
+        alert('Erro ao atualizar o dia');
+      }
+    }
+
 
     async function salvarTrocaEscala() {
       try {
