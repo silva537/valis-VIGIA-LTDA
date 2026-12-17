@@ -3857,6 +3857,389 @@
   
     /* ronda removida da UI */
     #ronda-card { display: none !important; }
+  
+    /* v0.3.8 — plantao HUD futurista */
+    #plantao-vivo-card.plantao-vivo-card,
+    .plantao-vivo-card#plantao-vivo-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 22px !important;
+      border: 1px solid rgba(56, 189, 248, 0.28) !important;
+      background:
+        radial-gradient(120% 80% at 10% -10%, rgba(56,189,248,0.16), transparent 50%),
+        radial-gradient(90% 70% at 100% 0%, rgba(167,139,250,0.14), transparent 45%),
+        linear-gradient(160deg, rgba(8,15,30,0.98), rgba(15,23,42,0.96)) !important;
+      box-shadow:
+        0 0 0 1px rgba(15,23,42,0.8),
+        0 18px 50px rgba(0,0,0,0.35),
+        inset 0 1px 0 rgba(255,255,255,0.04) !important;
+    }
+    .pv-hud-shell { position: relative; z-index: 1; }
+    .pv-hud-glow {
+      pointer-events: none;
+      position: absolute;
+      inset: -40% -20% auto -20%;
+      height: 120px;
+      background: radial-gradient(circle at 50% 0%, rgba(56,189,248,0.22), transparent 70%);
+      filter: blur(8px);
+    }
+    .pv-hud-head {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 10px;
+      margin-bottom: 10px !important;
+    }
+    .pv-hud-identity {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .pv-hud-ring {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(15,23,42,0.9);
+      border: 2px solid rgba(148,163,184,0.35);
+      box-shadow: inset 0 0 12px rgba(0,0,0,0.4);
+      flex-shrink: 0;
+      position: relative;
+    }
+    .pv-hud-ring-core {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #64748b;
+      box-shadow: 0 0 10px rgba(100,116,139,0.5);
+    }
+    #plantao-vivo-card.is-live .pv-hud-ring {
+      border-color: rgba(74,222,128,0.75);
+      animation: pvPulseRing 2s ease-in-out infinite;
+    }
+    #plantao-vivo-card.is-live .pv-hud-ring-core {
+      background: #4ade80;
+      box-shadow: 0 0 16px rgba(74,222,128,0.85);
+    }
+    #plantao-vivo-card.is-almoco .pv-hud-ring {
+      border-color: rgba(251,191,36,0.8);
+    }
+    #plantao-vivo-card.is-almoco .pv-hud-ring-core {
+      background: #fbbf24;
+      box-shadow: 0 0 16px rgba(251,191,36,0.8);
+    }
+    @keyframes pvPulseRing {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(74,222,128,0.35), inset 0 0 12px rgba(0,0,0,0.4); }
+      50% { box-shadow: 0 0 0 10px rgba(74,222,128,0), inset 0 0 12px rgba(0,0,0,0.4); }
+    }
+    .pv-hud-title {
+      font-size: 13px !important;
+      font-weight: 900 !important;
+      letter-spacing: 0.12em !important;
+      color: #e0f2fe !important;
+    }
+    .pv-hud-sub {
+      font-size: 10px;
+      color: #64748b;
+      margin-top: 2px;
+      font-weight: 600;
+    }
+    .pv-hud-head-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    #plantao-vivo-card .plantao-vivo-badge {
+      border-radius: 999px !important;
+      padding: 5px 10px !important;
+      font-size: 10px !important;
+      font-weight: 900 !important;
+      letter-spacing: 0.06em;
+      border: 1px solid rgba(148,163,184,0.3);
+      background: rgba(15,23,42,0.85);
+      color: #94a3b8;
+    }
+    #plantao-vivo-card .plantao-vivo-badge.idle { color: #94a3b8; }
+    #plantao-vivo-card .plantao-vivo-badge:not(.idle):not(.almoco):not(.fim) {
+      color: #052e16;
+      background: linear-gradient(135deg, #4ade80, #22d3ee);
+      border-color: transparent;
+      box-shadow: 0 0 18px rgba(74,222,128,0.35);
+    }
+    #plantao-vivo-card .plantao-vivo-badge.almoco {
+      color: #422006;
+      background: linear-gradient(135deg, #fbbf24, #fb923c);
+      border-color: transparent;
+    }
+    #plantao-vivo-card .plantao-vivo-badge.fim {
+      color: #e2e8f0;
+      background: rgba(71,85,105,0.7);
+    }
+    #pv-timer-live {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 28px !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.08em;
+      color: #67e8f9 !important;
+      text-shadow: 0 0 20px rgba(34,211,238,0.35);
+      margin: 4px 0 8px !important;
+      font-variant-numeric: tabular-nums;
+    }
+    #plantao-vivo-card.is-live #pv-timer-live { color: #4ade80 !important; text-shadow: 0 0 22px rgba(74,222,128,0.4); }
+    #plantao-vivo-card.is-almoco #pv-timer-live { color: #fbbf24 !important; }
+    .pv-hud-meta {
+      font-size: 12px !important;
+      line-height: 1.45 !important;
+      color: #94a3b8 !important;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(2,6,23,0.45);
+      border: 1px solid rgba(148,163,184,0.12);
+      margin-bottom: 12px !important;
+    }
+    #plantao-vivo-card .pv-posto-btn,
+    #plantao-vivo-card .plantao-vivo-select.pv-posto-btn {
+      width: 100%;
+      border-radius: 14px !important;
+      border: 1px solid rgba(56,189,248,0.35) !important;
+      background: rgba(15,23,42,0.85) !important;
+      color: #e2e8f0 !important;
+      padding: 12px 14px !important;
+      font-weight: 700 !important;
+      text-align: left;
+      box-shadow: inset 0 0 0 1px rgba(56,189,248,0.08);
+    }
+    #plantao-vivo-card .plantao-vivo-geo {
+      margin-top: 8px !important;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(15,23,42,0.55);
+      border: 1px dashed rgba(56,189,248,0.25);
+      color: #7dd3fc !important;
+      font-size: 11px !important;
+    }
+    #plantao-vivo-card .plantao-vivo-btns {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px !important;
+      margin-top: 12px;
+    }
+    #plantao-vivo-card .btn-pl-in,
+    #plantao-vivo-card .btn-pl-out,
+    #plantao-vivo-card .btn-pl-almoco,
+    #plantao-vivo-card .btn-pl-volta {
+      border: none !important;
+      border-radius: 14px !important;
+      min-height: 52px !important;
+      font-size: 12px !important;
+      font-weight: 900 !important;
+      letter-spacing: 0.04em;
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.25);
+    }
+    #plantao-vivo-card .btn-pl-in {
+      background: linear-gradient(135deg, #22c55e, #14b8a6) !important;
+      color: #052e16 !important;
+    }
+    #plantao-vivo-card .btn-pl-out {
+      background: linear-gradient(135deg, #f43f5e, #fb7185) !important;
+      color: #fff1f2 !important;
+    }
+    #plantao-vivo-card .btn-pl-almoco.full,
+    #plantao-vivo-card .btn-pl-volta.full {
+      grid-column: 1 / -1;
+    }
+    #plantao-vivo-card .btn-pl-almoco {
+      background: linear-gradient(135deg, #f59e0b, #fbbf24) !important;
+      color: #422006 !important;
+    }
+    #plantao-vivo-card .btn-pl-volta {
+      background: linear-gradient(135deg, #38bdf8, #818cf8) !important;
+      color: #0f172a !important;
+    }
+    #plantao-vivo-card .btn-pl-in:disabled,
+    #plantao-vivo-card .btn-pl-out:disabled,
+    #plantao-vivo-card .btn-pl-almoco:disabled,
+    #plantao-vivo-card .btn-pl-volta:disabled {
+      opacity: 0.4;
+      filter: grayscale(0.3);
+      box-shadow: none !important;
+    }
+    .pv-btn-ico { font-size: 12px; opacity: 0.9; }
+    #plantao-vivo-card .pv-checklist {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(2,6,23,0.4);
+      border: 1px solid rgba(148,163,184,0.12);
+    }
+    #plantao-vivo-card .pv-extra-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+  
+    /* v0.3.9 — extrato HUD futurista */
+    #tab-extrato.tab-extrato-hud {
+      position: relative;
+    }
+    .ex-hud-hero {
+      margin-bottom: 14px;
+      padding: 14px 14px 10px;
+      border-radius: 20px;
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      background:
+        radial-gradient(120% 90% at 0% 0%, rgba(52,211,153,0.16), transparent 55%),
+        radial-gradient(90% 80% at 100% 0%, rgba(56,189,248,0.12), transparent 50%),
+        linear-gradient(155deg, rgba(8,15,30,0.98), rgba(15,23,42,0.94));
+      box-shadow: 0 14px 40px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.04);
+    }
+    .ex-hud-hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+    .ex-hud-kicker {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: #6ee7b7;
+      margin-bottom: 4px;
+    }
+    .ex-hud-title {
+      margin: 0 !important;
+      font-size: 22px !important;
+      font-weight: 900 !important;
+      letter-spacing: 0.08em;
+      color: #ecfdf5 !important;
+    }
+    .ex-hud-sub {
+      font-size: 11px;
+      color: #94a3b8;
+      margin-top: 3px;
+      font-weight: 600;
+    }
+    .ex-hud-orb {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid rgba(52,211,153,0.45);
+      background: rgba(15,23,42,0.85);
+      box-shadow: 0 0 24px rgba(52,211,153,0.25);
+      flex-shrink: 0;
+    }
+    .ex-hud-orb span {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 16px rgba(52,211,153,0.9);
+      animation: exOrbPulse 2.2s ease-in-out infinite;
+    }
+    @keyframes exOrbPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.15); opacity: 0.85; }
+    }
+    #tab-extrato .ex-hud-kpis {
+      gap: 10px;
+    }
+    #tab-extrato .ex-kpi-money,
+    #tab-extrato .ex-kpi-count {
+      border-radius: 18px !important;
+      border: 1px solid rgba(148,163,184,0.16) !important;
+      background: linear-gradient(160deg, rgba(15,23,42,0.95), rgba(2,6,23,0.9)) !important;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.22);
+      padding: 14px !important;
+    }
+    #tab-extrato .ex-kpi-money {
+      border-color: rgba(52,211,153,0.35) !important;
+      background:
+        radial-gradient(80% 60% at 100% 0%, rgba(52,211,153,0.12), transparent 50%),
+        linear-gradient(160deg, rgba(15,23,42,0.96), rgba(2,6,23,0.92)) !important;
+    }
+    #tab-extrato .ex-kpi-count {
+      border-color: rgba(56,189,248,0.3) !important;
+      background:
+        radial-gradient(80% 60% at 100% 0%, rgba(56,189,248,0.12), transparent 50%),
+        linear-gradient(160deg, rgba(15,23,42,0.96), rgba(2,6,23,0.92)) !important;
+    }
+    #tab-extrato .ex-kpi-money .k-val {
+      color: #6ee7b7 !important;
+      font-size: 22px !important;
+      font-weight: 900 !important;
+      text-shadow: 0 0 18px rgba(52,211,153,0.25);
+    }
+    #tab-extrato .ex-kpi-count .k-val {
+      color: #7dd3fc !important;
+      font-size: 22px !important;
+      font-weight: 900 !important;
+    }
+    #tab-extrato .ex-kpi-btn {
+      margin-top: 10px !important;
+      width: 100%;
+      border-radius: 12px !important;
+    }
+    #tab-extrato .ex-hud-card {
+      border-radius: 20px !important;
+      border: 1px solid rgba(125,211,252,0.2) !important;
+      background:
+        radial-gradient(100% 80% at 0% 0%, rgba(56,189,248,0.08), transparent 50%),
+        linear-gradient(165deg, rgba(15,23,42,0.96), rgba(8,15,30,0.94)) !important;
+      box-shadow: 0 12px 36px rgba(0,0,0,0.25);
+    }
+    #tab-extrato .ex-hud-card-label {
+      color: #e2e8f0 !important;
+      letter-spacing: 0.03em;
+    }
+    #tab-extrato .ex-hud-primary {
+      border-radius: 14px !important;
+      font-weight: 900 !important;
+      min-height: 46px;
+      background: linear-gradient(135deg, #34d399, #2dd4bf) !important;
+      color: #052e16 !important;
+      border: none !important;
+      box-shadow: 0 8px 22px rgba(52,211,153,0.28);
+    }
+    #tab-extrato .ex-hud-section {
+      margin-top: 18px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #64748b;
+    }
+    #tab-extrato .ex-hud-archive {
+      border-color: rgba(167,139,250,0.25) !important;
+      background:
+        radial-gradient(100% 80% at 100% 0%, rgba(167,139,250,0.1), transparent 50%),
+        linear-gradient(165deg, rgba(15,23,42,0.96), rgba(8,15,30,0.94)) !important;
+    }
+    #tab-extrato #ex-lista .item,
+    #tab-extrato #ex-lista > div {
+      border-radius: 14px;
+    }
+    #tab-extrato #folha-auto-config-box {
+      border-radius: 14px !important;
+      border: 1px solid rgba(148,163,184,0.15) !important;
+      background: rgba(2,6,23,0.45) !important;
+    }
+    #tab-extrato #ex-arquivadas .card,
+    #tab-extrato #ex-arquivadas > div {
+      border-radius: 14px;
+    }
   </style>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
 <style id="valis-v2-css">
@@ -4168,7 +4551,7 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
         <p class="sub">Controle de ponto · vigilância</p>
         <p class="sub" style="color:#94a3b8;margin-top:6px!important">UFV São Miguel</p>
         <p class="login-meta">Desenvolvido por <b>Vitor Silva</b> · <button type="button" class="linkish" onclick="abrirTermos()">Termos e privacidade</button></p>
-        <div class="login-version" id="login-version">v0.3.7</div>
+        <div class="login-version" id="login-version">v0.3.9</div>
       </div>
       <div class="login-body">
       <div id="login-erro-senha-banner" role="alert" aria-live="assertive">
@@ -4422,7 +4805,7 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
           <span></span><span></span><span></span>
         </button>
         <div class="brand">
-          VALIS TM <span class="ver-badge" id="app-ver-badge">v0.3.7</span>
+          VALIS TM <span class="ver-badge" id="app-ver-badge">v0.3.9</span>
         </div>
         <div class="top-actions">
           <button type="button" class="btn-sup-menu" id="btn-sup-menu" title="Menu Supervisão" onclick="abrirMenuSup()">👁</button>
@@ -4531,20 +4914,34 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
         </div>
 
         <div class="plantao-vivo-card" id="plantao-vivo-card">
-          <div class="plantao-vivo-head">
-            <div class="titulo">MODO PLANTÃO ATIVO</div>
-            <span class="plantao-vivo-badge idle" id="pv-badge">INATIVO</span>
-            <button type="button" class="sec-min-btn" id="pv-fold-btn" onclick="toggleSecFold('pv-fold-body', this)" aria-expanded="true">Minimizar</button>
-          </div>
-          <div class="plantao-vivo-meta" id="pv-meta" style="margin-bottom:8px">
-            Selecione o posto e faça o check-in (manual ou automático por GPS).
+          <div class="pv-hud-shell">
+            <div class="pv-hud-glow" aria-hidden="true"></div>
+            <div class="plantao-vivo-head pv-hud-head">
+              <div class="pv-hud-identity">
+                <div class="pv-hud-ring" id="pv-hud-ring" aria-hidden="true">
+                  <span class="pv-hud-ring-core"></span>
+                </div>
+                <div>
+                  <div class="titulo pv-hud-title">PLANTÃO AO VIVO</div>
+                  <div class="pv-hud-sub">Central de operação · GPS · ponto</div>
+                </div>
+              </div>
+              <div class="pv-hud-head-right">
+                <span class="plantao-vivo-badge idle" id="pv-badge">INATIVO</span>
+                <button type="button" class="sec-min-btn" id="pv-fold-btn" onclick="toggleSecFold('pv-fold-body', this)" aria-expanded="true">Minimizar</button>
+              </div>
+            </div>
+            <div class="pv-hud-timer" id="pv-timer-live">--:--:--</div>
+            <div class="plantao-vivo-meta pv-hud-meta" id="pv-meta">
+              Selecione o posto e faça o check-in (manual ou automático por GPS).
+            </div>
           </div>
           <div id="pv-fold-body" class="sec-fold-body">
           <select class="plantao-vivo-select" id="pv-posto" onchange="pvSelecionarPosto()" style="position:absolute;opacity:0;pointer-events:none;height:0;width:0;overflow:hidden">
             <option value="">— Selecione o posto —</option>
           </select>
           <button type="button" class="plantao-vivo-select pv-posto-btn" id="pv-posto-btn" onclick="abrirSeletorPosto({troca:false})">
-            <span id="pv-posto-btn-label">— Toque para escolher o posto —</span>
+            <span id="pv-posto-btn-label">◉ Selecionar posto de serviço</span>
           </button>
           <div class="plantao-vivo-geo" id="pv-geo">GPS: aguardando…</div>
           <div class="pv-checklist" id="pv-checklist">
@@ -4555,10 +4952,10 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
             <label><input type="checkbox" class="pv-chk" data-item="Rádio / comunicação"> Rádio / comunicação</label>
           </div>
           <div class="plantao-vivo-btns">
-            <button type="button" class="btn-pl-in" id="pv-btn-in" onclick="pvCheckIn(false)">● Check-in (Entrada)</button>
-            <button type="button" class="btn-pl-out" id="pv-btn-out" onclick="pvCheckOut(false)" disabled>○ Check-out (Saída)</button>
-            <button type="button" class="btn-pl-almoco full" id="pv-btn-almoco" onclick="pvAlmocoInicio()" disabled>○ Saída almoço / janta</button>
-            <button type="button" class="btn-pl-volta full" id="pv-btn-volta" onclick="pvAlmocoVolta()" disabled>○ Volta almoço / janta</button>
+            <button type="button" class="btn-pl-in" id="pv-btn-in" onclick="pvCheckIn(false)"><span class="pv-btn-ico">▶</span> INICIAR PLANTÃO</button>
+            <button type="button" class="btn-pl-out" id="pv-btn-out" onclick="pvCheckOut(false)" disabled><span class="pv-btn-ico">■</span> ENCERRAR PLANTÃO</button>
+            <button type="button" class="btn-pl-almoco full" id="pv-btn-almoco" onclick="pvAlmocoInicio()" disabled><span class="pv-btn-ico">⏸</span> PAUSA · ALMOÇO</button>
+            <button type="button" class="btn-pl-volta full" id="pv-btn-volta" onclick="pvAlmocoVolta()" disabled><span class="pv-btn-ico">⏵</span> RETOMAR SERVIÇO</button>
           </div>
           <div class="pv-checklist" id="pv-checklist-saida" style="display:none">
             <div class="meta" style="font-size:11px;font-weight:700;color:#e2e8f0;margin-bottom:6px">Checklist de saída</div>
@@ -4878,28 +5275,37 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
       </section>
 
       <!-- EXTRATO & FOLHA -->
-      <section id="tab-extrato" class="tab">
-        <div class="title">Extrato</div>
-        <div class="br-flag-strip"></div>
-        <div class="ops-kpi-row">
-          <div class="ops-kpi money">
+      <section id="tab-extrato" class="tab tab-extrato-hud">
+        <div class="ex-hud-hero">
+          <div class="ex-hud-hero-top">
+            <div>
+              <div class="ex-hud-kicker">FINANCEIRO · OPERAÇÃO</div>
+              <div class="title ex-hud-title">EXTRATO</div>
+              <div class="ex-hud-sub">Folha, plantões e arquivo de pagamento</div>
+            </div>
+            <div class="ex-hud-orb" aria-hidden="true"><span></span></div>
+          </div>
+          <div class="br-flag-strip"></div>
+        </div>
+        <div class="ops-kpi-row ex-hud-kpis">
+          <div class="ops-kpi money ex-kpi-money">
             <div class="k-lbl">Total da folha</div>
             <div class="k-val" id="ex-total">R$ 0,00</div>
-          <button type="button" class="btn dark sm" style="margin-top:8px;width:100%" onclick="exportarFolhaPDF()">Exportar folha (imprimir/PDF)</button>
-            <div class="k-sub">Valor acumulado</div>
+            <div class="k-sub">Valor acumulado na folha atual</div>
+            <button type="button" class="btn dark sm ex-kpi-btn" onclick="exportarFolhaPDF()">Exportar PDF</button>
           </div>
-          <div class="ops-kpi count">
+          <div class="ops-kpi count ex-kpi-count">
             <div class="k-lbl">Plantões</div>
             <div class="k-val"><span id="ex-qtd">0</span></div>
-            <div class="k-sub">Na folha atual</div>
+            <div class="k-sub">Registrados nesta folha</div>
           </div>
         </div>
-        <div class="card">
-          <div class="card-label" style="display:flex;justify-content:space-between;align-items:center">
-            <span>Folha atual</span>
+        <div class="card ex-hud-card">
+          <div class="card-label ex-hud-card-label" style="display:flex;justify-content:space-between;align-items:center">
+            <span>◈ Folha atual</span>
             <button class="btn dark sm" onclick="exportarExtratoCSV()">📊 CSV</button>
           </div>
-          <button class="btn green" onclick="fecharFolha()">✓ Recebi / Fechar Folha Atual</button>
+          <button class="btn green ex-hud-primary" onclick="fecharFolha()">✓ Recebi / Fechar Folha Atual</button>
           <button type="button" class="btn dark" id="btn-limpar-dup-plantao" style="margin-top:8px;width:100%;display:none" onclick="limparPlantaoesDuplicados()">🧹 Limpar plantões duplicados (gestão)</button>
           <div class="meta" style="font-size:11px;color:var(--muted);margin-top:6px;line-height:1.4">
             Confirma pagamento e arquiva os plantões. Se fechar por engano, use <b>Restaurar plantões</b> em Folhas anteriores.
@@ -4907,14 +5313,14 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
           <div id="folha-auto-config-box" class="card" style="margin-top:12px;padding:12px;display:none">
             <div class="card-label">Fechamento automático</div>
             <div class="meta" style="font-size:11px;color:var(--muted);margin-bottom:8px;line-height:1.4">
-              Nos dias definidos (ex.: 5 e último dia do mês), ao abrir o app a folha do vigilante é arquivada como paga. Use 31 para o último dia (28/29/30/31 conforme o mês).
+              Nos dias definidos (ex.: 15, 30 e 31), ao abrir o app a folha do vigilante é arquivada como paga. Use 31 para o último dia do mês quando couber.
               Continua podendo restaurar manualmente.
             </div>
             <label style="display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:8px">
               <input type="checkbox" id="folha-auto-ativo"> Ativar fechamento automático
             </label>
             <div class="field"><label>Dias do mês (separados por vírgula)</label>
-              <input id="folha-auto-dias" class="input" placeholder="5,31" value="5,31">
+              <input id="folha-auto-dias" class="input" placeholder="15,30,31" value="15,30,31">
             </div>
             <button type="button" class="btn dark sm" style="width:auto" onclick="salvarConfigFolhaAutoUI()">Salvar datas</button>
             <div class="meta" id="folha-auto-status" style="margin-top:8px;font-size:11px;color:var(--muted)"></div>
@@ -4941,11 +5347,11 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
             </div>
           </div>
         </div>
-        <div class="ops-section-label">Arquivo</div>
-        <div class="card">
-          <div class="card-label">Folhas anteriores arquivadas</div>
+        <div class="ops-section-label ex-hud-section">Arquivo histórico</div>
+        <div class="card ex-hud-card ex-hud-archive">
+          <div class="card-label">◈ Folhas anteriores arquivadas</div>
           <div class="meta" style="font-size:11px;color:var(--muted);margin-bottom:8px">
-            Cada folha pode ser restaurada para a lista atual ou marcada como paga/pendente.
+            Restaure uma folha para a lista atual ou marque como paga / pendente.
           </div>
           <div id="ex-arquivadas" class="empty">Nenhuma folha arquivada</div>
         </div>
@@ -5578,7 +5984,7 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
       measurementId: _S.g
     };
     // senha DEV ofuscada em partes
-    const APP_VERSION = '0.3.7';
+    const APP_VERSION = '0.3.9';
     const APP_SECURITY_BUILD = 'sec-2026-10';
     function verificarAmbienteSeguro() {
       try {
@@ -17501,13 +17907,28 @@ async function backupPlantaoesAuto(motivo) {
         else if (st === 'finalizado') { badge.textContent = 'FINALIZADO'; badge.classList.add('fim'); }
         else { badge.textContent = 'INATIVO'; badge.classList.add('idle'); }
       }
+      try {
+        var cardPv = document.getElementById('plantao-vivo-card');
+        if (cardPv) {
+          cardPv.classList.toggle('is-live', st === 'ativo');
+          cardPv.classList.toggle('is-almoco', st === 'almoco');
+          cardPv.classList.toggle('is-idle', !st || st === 'idle' || st === 'finalizado');
+        }
+      } catch (eHud) {}
 
       var tempo = '';
+      var tempoPlain = '--:--:--';
       if (sess.checkIn && (st === 'ativo' || st === 'almoco')) {
-        tempo = 'Tempo decorrido: <b>' + pvFmtDuracao(Date.now() - new Date(sess.checkIn).getTime()) + '</b>';
+        tempoPlain = pvFmtDuracao(Date.now() - new Date(sess.checkIn).getTime());
+        tempo = 'Tempo decorrido: <b>' + tempoPlain + '</b>';
       } else if (sess.checkIn && sess.checkOut) {
-        tempo = 'Duração: <b>' + pvFmtDuracao(new Date(sess.checkOut).getTime() - new Date(sess.checkIn).getTime()) + '</b>';
+        tempoPlain = pvFmtDuracao(new Date(sess.checkOut).getTime() - new Date(sess.checkIn).getTime());
+        tempo = 'Duração: <b>' + tempoPlain + '</b>';
       }
+      try {
+        var tLive = document.getElementById('pv-timer-live');
+        if (tLive) tLive.textContent = tempoPlain;
+      } catch (eT) {}
 
       var linhas = [];
       if (sess.postoNome) linhas.push('Posto: <b>' + sess.postoNome + '</b>');
