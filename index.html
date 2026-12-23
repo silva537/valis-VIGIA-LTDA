@@ -4712,7 +4712,7 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
         <p class="sub">Controle de ponto · vigilância</p>
         <p class="sub" style="color:#94a3b8;margin-top:6px!important">UFV São Miguel</p>
         <p class="login-meta">Desenvolvido por <b>Vitor Silva</b> · <button type="button" class="linkish" onclick="abrirTermos()">Termos e privacidade</button></p>
-        <div class="login-version" id="login-version">v0.3.11</div>
+        <div class="login-version" id="login-version">v0.3.12</div>
       </div>
       <div class="login-body">
       <div id="login-erro-senha-banner" role="alert" aria-live="assertive">
@@ -4966,7 +4966,7 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
           <span></span><span></span><span></span>
         </button>
         <div class="brand">
-          VALIS TM <span class="ver-badge" id="app-ver-badge">v0.3.11</span>
+          VALIS TM <span class="ver-badge" id="app-ver-badge">v0.3.12</span>
         </div>
         <div class="top-actions">
           <button type="button" class="btn-sup-menu" id="btn-sup-menu" title="Menu Supervisão" onclick="abrirMenuSup()">👁</button>
@@ -6157,7 +6157,7 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
       measurementId: _S.g
     };
     // senha DEV ofuscada em partes
-    const APP_VERSION = '0.3.11';
+    const APP_VERSION = '0.3.12';
     const APP_SECURITY_BUILD = 'sec-2026-10';
     function verificarAmbienteSeguro() {
       try {
@@ -10933,14 +10933,32 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
         var box = document.getElementById('esc-troca-lista');
         if (!box) return;
         var list = (cfg && cfg.trocas) ? cfg.trocas : getTrocasEscalaArr();
+        // Só lista trocas/faltas de HOJE em diante — dias passados ficam só no calendário (cor) e no painel ao tocar o dia
+        var hoje0 = new Date();
+        hoje0.setHours(0, 0, 0, 0);
+        var hojeIso = hoje0.getFullYear() + '-' + String(hoje0.getMonth() + 1).padStart(2, '0') + '-' + String(hoje0.getDate()).padStart(2, '0');
+        var futuras = (list || []).filter(function(t) {
+          var ds = String(t && t.data || '').slice(0, 10);
+          return ds && ds >= hojeIso;
+        });
+        var passadas = (list || []).length - futuras.length;
         if (!list.length) {
           box.innerHTML = '<span style="color:var(--muted)">Nenhuma troca registrada.</span>';
           return;
         }
-        var sorted = list.slice().sort(function(a, b) {
+        if (!futuras.length) {
+          box.innerHTML = '<span style="color:var(--muted)">Nenhuma troca futura. ' +
+            (passadas ? (passadas + ' registro(s) passado(s) ficam só no calendário — toque no dia para ver.') : '') +
+            '</span>';
+          return;
+        }
+        var sorted = futuras.slice().sort(function(a, b) {
           return String(a.data || '').localeCompare(String(b.data || ''));
         });
-        box.innerHTML = sorted.map(function(t, idx) {
+        box.innerHTML = (passadas
+          ? ('<div style="font-size:11px;color:var(--muted);margin-bottom:6px">' + passadas +
+             ' dia(s) passado(s) ocultos aqui · veja a cor no calendário e toque no dia</div>')
+          : '') + sorted.map(function(t, idx) {
           var tipo = t.tipo === 'falta' ? 'Falta' : (t.tipo === 'recebido' ? 'Recebido de' : 'Cedido para');
           var cor = t.tipo === 'falta' ? '#f87171' : (t.tipo === 'recebido' ? '#c084fc' : '#fb923c');
           return '<div style="padding:6px 0;border-bottom:1px solid rgba(148,163,184,0.12);display:flex;justify-content:space-between;gap:8px;align-items:center">' +
