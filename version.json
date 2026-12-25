@@ -1,5 +1,5 @@
 {
-  "v": "0.3.12",
+  "v": "0.3.14",
   "forceReload": true,
-  "msg": "Lista de trocas: esconde dias passados; calendario e clique no dia mantem"
+  "msg": "Resumo do dia no topo com atualização automática; folha fecha no dia 15 e último dia; folha fica pendente; aviso de 15 s"
 }

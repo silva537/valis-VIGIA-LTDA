@@ -6,6 +6,17 @@ service cloud.firestore {
       return request.auth != null;
     }
 
+    // Cargo vem do "custom claim" gravado pelo script sincronizar-papeis.js
+    function papel() {
+      return ('role' in request.auth.token) ? request.auth.token.role : '';
+    }
+    function ehTop() {
+      return signedIn() && papel() in ['admin', 'dev'];
+    }
+    function ehStaff() {
+      return signedIn() && papel() in ['supervisor', 'supervisao', 'admin', 'dev'];
+    }
+
     function writeNotHuge() {
       return request.resource == null
         || request.resource.size() < 900000;
@@ -17,7 +28,6 @@ service cloud.firestore {
         'aviso',
         'manutencao',
         'plantoes_backup',
-        'plantoes_backup_safe',
         'dev_log',
         'cadastros_pendentes',
         'solicitacoes',
@@ -27,13 +37,19 @@ service cloud.firestore {
       ];
     }
 
+    // Documentos que só a gestão pode alterar (antes, qualquer usuário logado podia)
+    function docSoAdminDev(docId) { return docId in ['manutencao', 'version']; }
+    function docSoStaff(docId) { return docId in ['aviso']; }
+
     match /{document=**} {
       allow read, write: if false;
     }
 
     match /valis/{docId} {
       allow read: if signedIn() && valisDocAllowed(docId);
-      allow create, update: if signedIn() && valisDocAllowed(docId) && writeNotHuge();
+      allow create, update: if signedIn() && valisDocAllowed(docId) && writeNotHuge()
+        && (!docSoAdminDev(docId) || ehTop())
+        && (!docSoStaff(docId) || ehStaff());
       allow delete: if false;
     }
 
@@ -46,13 +62,10 @@ service cloud.firestore {
       allow create: if signedIn()
         && request.resource.data.uid == request.auth.uid;
       allow read: if signedIn()
-        && (resource.data.uid == request.auth.uid
-            || (request.auth.token.role in ['dev', 'admin', 'supervisor', 'supervisao']));
+        && (resource.data.uid == request.auth.uid || ehStaff());
       allow update: if signedIn()
-        && (resource.data.uid == request.auth.uid
-            || (request.auth.token.role in ['dev', 'admin', 'supervisor', 'supervisao']));
-      allow delete: if signedIn()
-        && request.auth.token.role in ['dev', 'admin'];
+        && (resource.data.uid == request.auth.uid || ehStaff());
+      allow delete: if ehTop();
     }
   }
 }

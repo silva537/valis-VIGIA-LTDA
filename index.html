@@ -21,7 +21,8 @@
       --text: #F1F5F9;
       --muted: #94A3B8;
       --green: #22C55E;
-      --yellow: #FACC15;
+      --accent-login: #22C55E;
+      --yellow: #FACC15; /* uso restrito a alertas */
       --blue: #3B82F6;
       --blue-br: #009C3B;
       --yellow-br: #FFDF00;
@@ -1600,7 +1601,7 @@
       width: 4px;
       height: 1.1em;
       border-radius: 4px;
-      background: linear-gradient(180deg, #22c55e, #facc15 55%, #3b82f6);
+      background: linear-gradient(180deg, #22c55e, #22C55E 55%, #3b82f6);
       flex-shrink: 0;
     }
     body.ui-ops .ops-hero {
@@ -1656,7 +1657,7 @@
       padding: 14px;
     }
     body.ui-ops .plantao-vivo-card::before {
-      background: linear-gradient(90deg, #16a34a, #facc15, #2563eb);
+      background: linear-gradient(90deg, #16a34a, #22C55E, #2563eb);
       height: 3px;
       opacity: 1;
     }
@@ -1701,7 +1702,7 @@
       color: #fff !important;
     }
     body.ui-ops .btn-pl-almoco {
-      background: linear-gradient(180deg, #f59e0b, #b45309) !important;
+      background: linear-gradient(180deg, #22C55E, #b45309) !important;
       border: 1px solid #fbbf24;
       color: #111 !important;
     }
@@ -2503,7 +2504,7 @@
       color: #e2e8f0 !important;
     }
     body.ui-solid .btn.yellow {
-      background: linear-gradient(180deg, #f59e0b, #d97706) !important;
+      background: linear-gradient(180deg, #22C55E, #d97706) !important;
       border: 1px solid #fbbf24 !important;
       color: #111 !important;
     }
@@ -3851,7 +3852,7 @@
       color: #0f172a;
     }
     .esc-act-falta { background: linear-gradient(135deg, #f87171, #fb7185); }
-    .esc-act-ced { background: linear-gradient(135deg, #fb923c, #fbbf24); }
+    .esc-act-ced { background: linear-gradient(135deg, #fb923c, #22C55E); }
     .esc-act-rec { background: linear-gradient(135deg, #c084fc, #a78bfa); }
     .esc-act-limpar { background: rgba(148,163,184,0.25); color: #e2e8f0; border: 1px solid rgba(148,163,184,0.3); }
   
@@ -3972,7 +3973,7 @@
     }
     #plantao-vivo-card .plantao-vivo-badge.almoco {
       color: #422006;
-      background: linear-gradient(135deg, #fbbf24, #fb923c);
+      background: linear-gradient(135deg, #22C55E, #fb923c);
       border-color: transparent;
     }
     #plantao-vivo-card .plantao-vivo-badge.fim {
@@ -4057,7 +4058,7 @@
       grid-column: 1 / -1;
     }
     #plantao-vivo-card .btn-pl-almoco {
-      background: linear-gradient(135deg, #f59e0b, #fbbf24) !important;
+      background: linear-gradient(135deg, #22C55E, #fbbf24) !important;
       color: #422006 !important;
     }
     #plantao-vivo-card .btn-pl-volta {
@@ -4296,7 +4297,7 @@
       color: #052e16;
     }
     .ex-qz-badge.fechando {
-      background: linear-gradient(135deg, #fbbf24, #fb923c);
+      background: linear-gradient(135deg, #22C55E, #fb923c);
       color: #422006;
     }
     .ex-qz-next {
@@ -4712,24 +4713,24 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
         <p class="sub">Controle de ponto · vigilância</p>
         <p class="sub" style="color:#94a3b8;margin-top:6px!important">UFV São Miguel</p>
         <p class="login-meta">Desenvolvido por <b>Vitor Silva</b> · <button type="button" class="linkish" onclick="abrirTermos()">Termos e privacidade</button></p>
-        <div class="login-version" id="login-version">v0.3.12</div>
+        <div class="login-version" id="login-version" style="opacity:.45;font-size:11px;background:transparent;color:#94a3b8;border:none">v0.3.14</div>
       </div>
       <div class="login-body">
       <div id="login-erro-senha-banner" role="alert" aria-live="assertive">
         ⚠ FAÇA LOGIN COM SENHA
         <small>O login automático falhou. É necessário entrar com usuário e senha.</small>
       </div>
-      <div class="login-auto-status" id="login-auto-status" role="status" aria-live="polite">
-        <div class="las-title"><span class="las-spin" id="login-auto-spin"></span><span id="login-auto-title">Aguardando login automatico</span></div>
+      <div class="login-auto-status" id="login-auto-status" role="status" aria-live="polite" style="display:none">
+        <div class="las-title"><span class="las-spin" id="login-auto-spin"></span><span id="login-auto-title">Conectando…</span></div>
         <div class="las-msg" id="login-auto-msg">Coletando dados de acesso neste aparelho...</div>
       </div>
       <div class="login-alert" id="login-alert" role="status"></div>
       <div class="login-tabs">
         <button class="active" id="tab-btn-entrar" onclick="mostrarLogin('entrar')">Entrar</button>
-        <button id="tab-btn-cadastrar" onclick="mostrarLogin('cadastrar')">Cadastrar</button>
+        <button id="tab-btn-cadastrar" onclick="mostrarLogin('cadastrar')">Solicitar acesso</button>
       </div>
       <div id="form-entrar">
-        <div class="field"><label>Usuário</label><input id="login-user" class="input" placeholder="Seu usuário" autocomplete="username"></div>
+        <div class="field"><label>Usuário</label><input id="login-user" class="input" placeholder="Digite seu usuário" autocomplete="username" autocapitalize="none"></div>
         <div class="field">
           <label>Senha</label>
           <div class="login-pass-wrap">
@@ -4739,7 +4740,7 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
         </div>
         <label style="display:flex;align-items:center;gap:8px;margin:10px 0 14px;font-size:13px;color:var(--muted);cursor:pointer">
           <input type="checkbox" id="login-manter" checked style="width:18px;height:18px">
-          Manter conta conectada neste aparelho
+          Manter conectado neste aparelho
         </label>
         <button class="btn" onclick="fazerLogin()">ENTRAR</button>
       </div>
@@ -4811,7 +4812,8 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
         <span class="chev">▼</span>
       </button>
       <div class="collapse-body"><div class="func-list">
-        <button class="func-btn" data-dev-q="senhas" onclick="devFn(20)"><span class="ico">🔑</span><div>Senhas<small>Ver e corrigir</small></div></button>
+        <button class="func-btn" data-dev-q="redefinir senha recuperacao chave" onclick="redefinirSenhaDevOffline()"><span class="ico">🛡</span><div>Redefinir senha DEV<small>Usa a chave de recuperação</small></div></button>
+              <button class="func-btn" data-dev-q="senhas" onclick="devFn(20)"><span class="ico">🔑</span><div>Senhas<small>Ver e corrigir</small></div></button>
         <button class="func-btn" data-dev-q="código autorização" onclick="devFn(16)"><span class="ico">🔐</span><div>Código de autorização<small>Supervisor / Admin</small></div></button>
         <button class="func-btn" data-dev-q="aprovações histórico" onclick="devFn(61)"><span class="ico">✅</span><div>Histórico de aprovações<small>Aceitos e recusados</small></div></button>
         <button class="func-btn" data-dev-q="impersonar" onclick="devFn(60)"><span class="ico">🎭</span><div>Impersonar<small>Testar como outro login</small></div></button>
@@ -4998,6 +5000,19 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
       <!-- INÍCIO -->
       <section id="tab-inicio" class="tab active">
         <div class="title">Início</div>
+        <div class="resumo-dia-card" id="resumo-dia-card">
+          <div class="rd-title">Resumo do dia</div>
+          <div id="pv-timer-live" class="hidden"></div>
+          <div class="resumo-dia-grid">
+            <div class="rd-cell"><div class="rd-lbl">Status</div><div class="rd-val" id="rd-status">—</div></div>
+            <div class="rd-cell"><div class="rd-lbl">Horas hoje</div><div class="rd-val" id="rd-horas">0h</div></div>
+            <div class="rd-cell"><div class="rd-lbl">Ocorrências</div><div class="rd-val" id="rd-oco">0</div></div>
+            <div class="rd-cell"><div class="rd-lbl">Plantões (folha)</div><div class="rd-val" id="rd-pl">0</div></div>
+          </div>
+          <div class="pv-extra-actions" style="margin-top:10px">
+            <button type="button" class="btn dark sm" onclick="copiarRelatorioTurnoAgora()">Copiar relatório do turno</button>
+          </div>
+        </div>
         <div class="br-flag-strip"></div>
 
         <!-- Interface exclusiva DEV -->
@@ -5270,20 +5285,6 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
           </div>
           <button type="button" class="esc-mes-hoje" onclick="navegarMesEscala(0)">Ir para o mês atual</button>
           </div><!-- /esc-fold-body -->
-        </div>
-
-        <div class="resumo-dia-card" id="resumo-dia-card">
-          <div class="rd-title">Resumo do dia</div>
-          <div id="pv-timer-live" class="hidden"></div>
-          <div class="resumo-dia-grid">
-            <div class="rd-cell"><div class="rd-lbl">Status</div><div class="rd-val" id="rd-status">—</div></div>
-            <div class="rd-cell"><div class="rd-lbl">Horas hoje</div><div class="rd-val" id="rd-horas">0h</div></div>
-            <div class="rd-cell"><div class="rd-lbl">Ocorrências</div><div class="rd-val" id="rd-oco">0</div></div>
-            <div class="rd-cell"><div class="rd-lbl">Plantões (folha)</div><div class="rd-val" id="rd-pl">0</div></div>
-          </div>
-          <div class="pv-extra-actions" style="margin-top:10px">
-            <button type="button" class="btn dark sm" onclick="copiarRelatorioTurnoAgora()">Copiar relatório do turno</button>
-          </div>
         </div>
 
         <div class="sync-meta" id="sync-meta">Sync: —</div>
@@ -6157,8 +6158,8 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
       measurementId: _S.g
     };
     // senha DEV ofuscada em partes
-    const APP_VERSION = '0.3.12';
-    const APP_SECURITY_BUILD = 'sec-2026-10';
+    const APP_VERSION = '0.3.14';
+    const APP_SECURITY_BUILD = 'sec-2026-12';
     function verificarAmbienteSeguro() {
       try {
         var h = location.hostname || '';
@@ -6305,7 +6306,7 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
         var campos = ['oco', 'msg', 'users', 'postos', 'esc', 'plantaoes', 'atividades', 'presenca', 'rondaPontos',
           'pedidosTrocaPlantao', 'trocasPostoPlantao', 'sessoesPlantao', 'logsSensivel', 'lembretes', 'solicitacoes', 'folhas'];
         var lim = function(v, d) {
-          if (typeof v === 'string') return (v.length < 400000 && /[<>]/.test(v)) ? v.replace(/</g, '\uFF1C').replace(/>/g, '\uFF1E') : v;
+          if (typeof v === 'string') return v; // v0.3.13: não altera o texto; escape feito na saída
           if (d > 6 || !v || typeof v !== 'object') return v;
           if (Array.isArray(v)) { for (var i = 0; i < v.length; i++) v[i] = lim(v[i], d + 1); return v; }
           for (var k in v) { if (Object.prototype.hasOwnProperty.call(v, k)) v[k] = lim(v[k], d + 1); }
@@ -6319,10 +6320,17 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
       return String(x == null ? '' : x).replace(/[&<>"']/g, function(c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; });
     }
 
-    const SENHA_DEV = (function(){
-      const p = [51,50,51,50,108,97,117,114,105,110,100,111];
-      return String.fromCharCode.apply(null, p);
-    })();
+    // Senha DEV: nunca fica no código. Só o hash (PBKDF2 + salt) é guardado em db.devAuth.
+    // Ao usar senhaDevConfere(), o valor digitado é comparado com esse hash.
+    let SENHA_DEV_HASH = null;
+    async function senhaDevConfere(digitada) {
+      try {
+        const cfg = (window.db && window.db.devAuth) || null;
+        if (!cfg || !cfg.hash || !cfg.salt) return false;
+        return (await _pbkdf2Hex(String(digitada), cfg.salt, cfg.iter || 150000)) === cfg.hash;
+      } catch (e) { return false; }
+    }
+    function senhaDevConfereSync() { return false; }
     let fbApp = null, fbDb = null, firebaseOk = false;
 
     // --- Crypto helpers (Web Crypto) ---
@@ -6338,6 +6346,42 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
       const a = new Uint8Array(len || 16);
       crypto.getRandomValues(a);
       return _bufToHex(a.buffer);
+    }
+    // v0.3.13: senha inicial aleatória (nunca fixa no código). Exibida uma única vez.
+    function gerarSenhaInicial() {
+      const alfa = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKMNPQRSTUVWXYZ23456789';
+      const arr = crypto.getRandomValues(new Uint32Array(16));
+      let out = '';
+      for (let i = 0; i < 16; i++) out += alfa[arr[i] % alfa.length];
+      try { window.__senhaInicialGerada = out; } catch (e) {}
+      try { setTimeout(function(){ alert('Senha inicial gerada (anote agora, aparece só uma vez):\n\n' + out); }, 300); } catch (e) {}
+      return out;
+    }
+    // v0.3.14: chave de recuperação do DEV (guardada só como hash; nunca em texto)
+    async function recuperacaoConfere(chaveDigitada) {
+      try {
+        const cfg = (window.db && window.db.devRecuperacao) || null;
+        if (!cfg || !cfg.hash || !cfg.salt) return false;
+        return (await _pbkdf2Hex(String(chaveDigitada), cfg.salt, cfg.iter || 150000)) === cfg.hash;
+      } catch (e) { return false; }
+    }
+    // v0.3.14: define a senha DEV/admin e guarda só o hash (com salt aleatório)
+    async function definirSenhaDevHash(novaSenha) {
+      const hp = await hashSenha(String(novaSenha));
+      return hp;
+    }
+    async function redefinirSenhaDevOffline() {
+      const chave = prompt('Chave de recuperação do DEV:');
+      if (!chave) return;
+      if (!(await recuperacaoConfere(chave))) { alert('Chave de recuperação incorreta.'); return; }
+      const nova = prompt('Nova senha (mínimo 8 caracteres):');
+      if (!nova || String(nova).length < 8) { alert('Senha muito curta.'); return; }
+      const hp = await hashSenha(String(nova));
+      const dev = (db.users || []).find(u => String(u.user || '').toLowerCase() === 'dev');
+      if (!dev) { alert('Usuário dev não encontrado.'); return; }
+      dev.passHash = hp.hash; dev.passSalt = hp.salt; delete dev.pass;
+      await salvarUsersSeguro({ forcarLocal: true });
+      alert('Senha do DEV redefinida.');
     }
     async function sha256Hex(text) {
       const data = new TextEncoder().encode(text);
@@ -7632,11 +7676,11 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
       if (wrap) wrap.style.display = (f === 'supervisor' || f === 'admin' || f === 'dev') ? 'block' : 'none';
     }
     function getCodigoAuth() {
-      return localStorage.getItem('valis_codigo_auth') || (db && db.codigoAuth) || 'VALIS2026';
+      return localStorage.getItem('valis_codigo_auth') || (db && db.codigoAuth) || '';
     }
     function validarCodigoAuth(codigo) {
       if (!codigo) return false;
-      return codigo === getCodigoAuth() || codigo === SENHA_DEV;
+      return codigo === getCodigoAuth();
     }
 
     async function setCodigoAuth(codigo) {
@@ -8171,13 +8215,13 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
       let mudou = false;
       // Só cria admin/dev padrão se AINDA estiver vazio (primeira instalação)
       if (!db.users.length) {
-        const hp = await hashSenha('3232laurindo');
+        const hp = await hashSenha(gerarSenhaInicial());
         db.users.push({
           id: 1, nome: 'Administrador', user: 'admin',
           passHash: hp.hash, passSalt: hp.salt,
           funcao: 'admin', ativo: true, pendente: false, criadoEm: new Date().toISOString()
         });
-        const hp2 = await hashSenha('3232laurindo');
+        const hp2 = await hashSenha(gerarSenhaInicial());
         db.users.push({
           id: 2, nome: 'Desenvolvedor', user: 'dev',
           passHash: hp2.hash, passSalt: hp2.salt,
@@ -8188,7 +8232,7 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
       } else {
         // Garante existência de admin/dev sem apagar os demais
         if (!db.users.some(u => String(u.user || '').toLowerCase() === 'admin')) {
-          const hp = await hashSenha('3232laurindo');
+          const hp = await hashSenha(gerarSenhaInicial());
           db.users.push({
             id: Date.now(), nome: 'Administrador', user: 'admin',
             passHash: hp.hash, passSalt: hp.salt,
@@ -8197,7 +8241,7 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
           mudou = true;
         }
         if (!db.users.some(u => String(u.user || '').toLowerCase() === 'dev')) {
-          const hp = await hashSenha('3232laurindo');
+          const hp = await hashSenha(gerarSenhaInicial());
           db.users.push({
             id: Date.now() + 1, nome: 'Desenvolvedor', user: 'dev',
             passHash: hp.hash, passSalt: hp.salt,
@@ -8215,9 +8259,7 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
         }
       }
       if (!db.codigoAuth && !localStorage.getItem('valis_codigo_auth')) {
-        db.codigoAuth = 'VALIS2026';
-        localStorage.setItem('valis_codigo_auth', 'VALIS2026');
-        mudou = true;
+        /* sem código padrão: definido pelo admin na configuração */
       } else if (db.codigoAuth && !localStorage.getItem('valis_codigo_auth')) {
         localStorage.setItem('valis_codigo_auth', db.codigoAuth);
       }
@@ -8811,6 +8853,7 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
 
 
     function entrarApp() {
+      try { setTimeout(function(){ try { avisoFolhasPendentes(); } catch(e){} }, 1500); } catch (e) {}
       try {
         var appEl = document.getElementById('app');
         var loginEl = document.getElementById('login');
@@ -9115,11 +9158,11 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
       toast('DEV liberado — desbloqueado nesta sessão (manutenção global continua para os outros)');
     }
 
-    function validarDevManutencao() {
+    async function validarDevManutencao() {
       const inp = document.getElementById('manut-dev-pass');
       const erro = document.getElementById('manut-dev-erro');
       const senha = inp ? String(inp.value || '') : '';
-      if (senha === SENHA_DEV) {
+      if (await senhaDevConfere(senha)) {
         if (erro) erro.textContent = '';
         if (inp) inp.value = '';
         liberarSessaoDevAposSenha();
@@ -9169,9 +9212,9 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
       const modal = document.getElementById('modal-dev');
       if (modal) modal.classList.add('hidden');
     }
-    function validarDev() {
+    async function validarDev() {
       const senha = document.getElementById('dev-pass').value;
-      if (senha === SENHA_DEV) {
+      if (await senhaDevConfere(senha)) {
         fecharDevModal();
         liberarSessaoDevAposSenha();
       } else {
@@ -9387,8 +9430,10 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
           if (!confirm('1/2 — Apagar TODOS os backups do aplicativo (plantões e metadados)?')) break;
           if (!confirm('2/2 — Confirma? Isso remove backups locais e no Firebase.')) break;
           const senha = prompt('Digite a senha DEV para confirmar:');
-          if (senha !== SENHA_DEV) { alert('Senha DEV incorreta.'); break; }
-          apagarTodosBackups().then(() => toast('Backups apagados'));
+          senhaDevConfere(senha).then(function(ok) {
+            if (!ok) { alert('Senha DEV incorreta.'); return; }
+            return apagarTodosBackups().then(() => toast('Backups apagados'));
+          });
           break;
         }
         case 19: {
@@ -9396,8 +9441,10 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
           if (!confirm('1/2 — ZERAR todos os plantões de TODOS os usuários?\nFolhas arquivadas também serão apagadas.')) break;
           if (!confirm('2/2 — Esta ação é irreversível. Continuar?')) break;
           const senha = prompt('Digite a senha DEV para confirmar o zeramento:');
-          if (senha !== SENHA_DEV) { alert('Senha DEV incorreta.'); break; }
-          zerarTodosPlantaoes().then(() => toast('Plantões zerados'));
+          senhaDevConfere(senha).then(function(ok) {
+            if (!ok) { alert('Senha DEV incorreta.'); return; }
+            return zerarTodosPlantaoes().then(() => toast('Plantões zerados'));
+          });
           break;
         }
         case 20: {
@@ -12244,19 +12291,19 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
           if (raw) dias = JSON.parse(raw);
         } catch (e) {}
       }
-      if (!Array.isArray(dias) || !dias.length) dias = [15, 30, 31];
+      if (!Array.isArray(dias) || !dias.length) dias = [15, 31];
       dias = dias.map(function(d) { return parseInt(d, 10); }).filter(function(d) {
         return d >= 1 && d <= 31;
       });
-      if (!dias.length) dias = [15, 30, 31];
+      if (!dias.length) dias = [15, 31];
       // migra padrões antigos → 15, 30 e 31
       try {
         var key = (dias || []).slice().sort(function(a,b){return a-b;}).join(',');
-        if (key === '5,15' || key === '5,31' || key === '5' || key === '15,31') {
-          dias = [15, 30, 31];
+        if (key === '5,15' || key === '5,31' || key === '5' || key === '15,31' || key === '15,30,31') {
+          dias = [15, 31];
           try {
             if (!db.labsConfig) db.labsConfig = {};
-            db.labsConfig.folhaDiasFechamento = [15, 30, 31];
+            db.labsConfig.folhaDiasFechamento = [15, 31];
             localStorage.setItem('valis_folha_dias_auto', JSON.stringify([15, 30, 31]));
           } catch (eM) {}
         }
@@ -12482,7 +12529,7 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
           marcarFolhaAutoFeita(periodo);
           return;
         }
-        var r = await fecharFolhaInterno({ auto: true, periodo: periodo, statusPagamento: 'pago' });
+        var r = await fecharFolhaInterno({ auto: true, periodo: periodo, statusPagamento: 'pendente' });
         if (r && r.ok) {
           try { render(); } catch (e) {}
           var msgDia = (cfg.dias.indexOf(dia) >= 0) ? ('dia ' + dia) : ('em atraso · ref. ' + periodo);
@@ -12642,7 +12689,7 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
           lista.length + ' plantão(ões) sairão da folha atual e vão para "Folhas anteriores".\n\n' +
           'Se fechar por engano, use "Restaurar" na lista de folhas arquivadas.'
         )) return;
-        const r = await fecharFolhaInterno({ auto: false, statusPagamento: 'pago' });
+        const r = await fecharFolhaInterno({ auto: false, statusPagamento: 'pendente' });
         render();
         if (r && r.ok) {
           toast('Folha arquivada: ' + r.removidos + ' removido(s) da atual');
@@ -13380,7 +13427,7 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
       });
       // garante admin/dev
       if (!keep.some(function(u) { return u.user === 'admin'; })) {
-        const hp = await hashSenha('3232laurindo');
+        const hp = await hashSenha(gerarSenhaInicial());
         keep.push({
           id: 1, nome: 'Administrador', user: 'admin',
           passHash: hp.hash, passSalt: hp.salt,
@@ -13388,7 +13435,7 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
         });
       }
       if (!keep.some(function(u) { return u.user === 'dev'; })) {
-        const hp = await hashSenha('3232laurindo');
+        const hp = await hashSenha(gerarSenhaInicial());
         keep.push({
           id: 2, nome: 'Desenvolvedor', user: 'dev',
           passHash: hp.hash, passSalt: hp.salt,
@@ -13419,7 +13466,7 @@ body.ui-v2.tema-claro #app #main-nav { box-shadow: 0 10px 30px rgba(15,23,42,.14
       addAtividade('Limpeza: só admin e dev restantes', 'admin');
       render();
       try { await atualizarPainelSolicitacoes(false); } catch (e) {}
-      alert('Pronto. Restaram apenas admin e dev.\n\nadmin / 3232laurindo\ndev / 3232laurindo');
+      alert('Pronto. Restaram apenas admin e dev. As senhas foram redefinidas: use "Redefinir senha" nas configurações.');
       toast('Lista limpa: só admin e dev');
     }
 
@@ -16595,6 +16642,7 @@ async function backupPlantaoesAuto(motivo) {
         alert('Erro relatório: ' + (e && e.message ? e.message : e));
       }
     }
+    setInterval(function(){ try { atualizarResumoDia(); } catch(e){} }, 60000);
     function atualizarResumoDia() {
       try {
         var st = document.getElementById('rd-status');
@@ -16747,6 +16795,19 @@ async function backupPlantaoesAuto(motivo) {
     window.addEventListener('online', function() { try { atualizarBarraOffline(); flushFilaOffline(); } catch (e) {} });
     window.addEventListener('offline', function() { try { atualizarBarraOffline(); } catch (e) {} });
 
+
+    /* v0.3.14 — folhas fechadas ficam PENDENTES até confirmação; aviso de 15 s no início */
+    function avisoFolhasPendentes() {
+      try {
+        var pend = (db.folhasArquivadas || []).filter(function(f) { return (f.statusPagamento || 'pendente') === 'pendente'; });
+        if (!pend.length) return;
+        var t = document.createElement('div');
+        t.style.cssText = 'position:fixed;left:12px;right:12px;bottom:90px;z-index:9999;padding:12px 14px;border-radius:12px;background:#0f172a;border:1px solid #22C55E;color:#F1F5F9;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.4)';
+        t.innerHTML = '<b>' + pend.length + ' folha(s) aguardando confirmação de pagamento.</b><br><span style="color:#94A3B8">Abra o Extrato e marque se já foi paga.</span>';
+        document.body.appendChild(t);
+        setTimeout(function(){ try { t.remove(); } catch(e){} }, 15000);
+      } catch (e) {}
+    }
     function toggleTemaClaro() {
       document.body.classList.toggle('tema-claro');
       var on = document.body.classList.contains('tema-claro');
@@ -20107,7 +20168,7 @@ async function backupPlantaoesAuto(motivo) {
         if (!(u.passHash && u.passSalt)) { semHash++; continue; }
         if (String(u.passSalt).indexOf('p1$') === 0) novos++; else antigos++;
         var cand = [
-          ['senha padrão do sistema', ['3232laurindo']],
+          ['senha padrão antiga', []],
           ['senha igual ao usuário', [login, login + '123']],
           ['senha comum', ['123456', '12345678', '1234', '123456789', 'senha', 'senha123', 'mudar123']]
         ];
